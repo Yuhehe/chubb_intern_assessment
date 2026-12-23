@@ -113,7 +113,7 @@ uv run python evaluation/compare_models.py scans
 
 - Have a person check the scan answers and a sample of the review list.
 - Match competitor quotes to the same client in our own data, as a second view of the price gap.
-- Try it: re-check half of the valid quotes on the list and compare their bind rate with the rest.
+- Flag dear prices on a random half of new quotes and compare their bind rate with the other half.
 - Use separate steps to locate and classify products if new layouts cause errors.
 
 ## Development

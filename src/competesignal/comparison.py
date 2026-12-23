@@ -324,8 +324,9 @@ def _describe(
     review = compared[dear & compared["open"]]
     valid = review["still_valid"]
     metrics.count("review_lines", "open lines on the review list", len(review))
-    metrics.count("review_valid", "of those, quotes the client can still accept", valid.sum())
-    metrics.count("review_expired", "of those, quotes past their validity date", (~valid).sum())
+    metrics.count("review_quotes", "quotes that hold those lines", review["quote_id"].nunique())
+    metrics.count("review_valid", "of those, lines the client can still accept", valid.sum())
+    metrics.count("review_expired", "of those, lines past their validity date", (~valid).sum())
     for (country, currency), group in review.groupby(["country", "currency"]):
         name = f"in {country} on the review list"
         metrics.count(f"review.{country}.lines", f"open lines {name}", len(group))

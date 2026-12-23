@@ -26,6 +26,7 @@ def data():
             "industry_label": ["Retail Trade"] * 7,
             "coverage_limit": [1000] * 7,
             "tax_amount": [1.0] * 7,
+            "quote_id": list("ABCDEFG"),
             "quote_valid_until": ["2026-12-31"] * 7,
             "net_premium": [80.0, 85.0, 100.0, 105.0, 150.0, 160.0, 999.0],
             "status": ["Bound", "Bound", "Bound", "Lapsed", "Lapsed", "Quoted", "Bound"],

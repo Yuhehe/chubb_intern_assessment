@@ -63,7 +63,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 <div class="tiles">
   <div class="panel">Competitor documents read<strong>{{ reading.read }} of {{ reading.found }}</strong><span class="muted">{{ comparison.competitor_lines }} coverage lines</span></div>
   <div class="panel">Our lines with a benchmark<strong>{{ "{:,}".format(comparison.compared_lines) }}</strong><span class="muted">of {{ "{:,}".format(comparison.our_lines) }}</span></div>
-  <div class="panel">Open quotes to look at now<strong>{{ "{:,}".format(still_valid) }}</strong><span class="muted">still valid, more than {{ "%g"|format(review_above * 100) }}% dearer; {{ "{:,}".format(review.rows|length - still_valid) }} more have expired</span></div>
+  <div class="panel">Open lines to look at now<strong>{{ "{:,}".format(still_valid) }}</strong><span class="muted">still valid, more than {{ "%g"|format(review_above * 100) }}% dearer; {{ "{:,}".format(review.rows|length - still_valid) }} more have expired</span></div>
   <div class="panel">Competitor lines to check<strong>{{ to_review }}</strong><span class="muted">something in the document needs a person</span></div>
 </div>
 
