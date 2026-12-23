@@ -1,0 +1,16 @@
+# Relative paths are resolved from the folder that holds this file.
+[paths]
+master_data = "business_package_quote_master_data.xlsx"
+competitor_docs = "competitor_docs"
+cache_dir = ".cache/llm"
+output_dir = "output"
+
+[llm]
+# LiteLLM model name: "<provider>/<model>". Changing provider only needs a change here and a key in .env.
+model = "anthropic/claude-opus-5-5"
+reasoning_effort = "medium"
+max_tokens = 16000
+timeout_seconds = 600
+# Extra attempts after a temporary error or an answer that does not fit the schema.
+max_retries = 3
+max_concurrency = 4

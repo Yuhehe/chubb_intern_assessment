@@ -1,0 +1,44 @@
+"""Settings from config.toml, and API keys from .env."""
+
+import tomllib
+from pathlib import Path
+
+from dotenv import load_dotenv
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class _Section(BaseModel):
+    # A misspelt setting should fail loudly instead of being ignored.
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class Paths(_Section):
+    master_data: Path
+    competitor_docs: Path
+    cache_dir: Path
+    output_dir: Path
+
+
+class LLMSettings(_Section):
+    model: str
+    reasoning_effort: str | None = None
+    max_tokens: int = Field(gt=0)
+    timeout_seconds: float = Field(gt=0)
+    max_retries: int = Field(ge=0)
+    max_concurrency: int = Field(gt=0)
+
+
+class Settings(_Section):
+    paths: Paths
+    llm: LLMSettings
+
+
+def load_settings(config_path: Path) -> Settings:
+    config_path = config_path.resolve()
+    if not config_path.is_file():
+        raise FileNotFoundError(f"Config file not found: {config_path}")
+    root = config_path.parent
+    load_dotenv(root / ".env")
+    raw = tomllib.loads(config_path.read_text(encoding="utf-8"))
+    raw["paths"] = {name: root / value for name, value in raw.get("paths", {}).items()}
+    return Settings.model_validate(raw)
