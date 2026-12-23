@@ -46,6 +46,8 @@ What the figures can and cannot show:
 - They show what happened together, not what caused it. Do not promise that a price change will \
 raise the bind rate by some amount, and avoid words such as "because", "react" or "drives".
 - Bind rates are ours. Nothing is known about how often competitors win.
+- An open quote may still be valid or may have expired. The client can accept a valid one now. An \
+expired one needs a new quote or should be closed.
 - There are no claims or cost figures, so whether a lower price is still profitable is unknown. Do \
 not recommend cutting prices across the board. Name the quotes to look at first.
 - A competitor benchmark built on few lines is weak. Say so where it matters.

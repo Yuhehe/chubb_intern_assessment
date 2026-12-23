@@ -1,6 +1,7 @@
 """Settings from config.toml, and API keys from .env."""
 
 import tomllib
+from datetime import date
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -36,6 +37,7 @@ class ComparisonSettings(_Section):
     min_our_lines: int = Field(gt=0)
     price_bands: list[float] = Field(min_length=1)
     review_above: float = Field(ge=0)
+    as_of: date = Field(default_factory=date.today)
 
     @field_validator("price_bands")
     @classmethod

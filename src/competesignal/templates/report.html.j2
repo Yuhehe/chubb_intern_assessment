@@ -63,7 +63,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 <div class="tiles">
   <div class="panel">Competitor documents read<strong>{{ reading.read }} of {{ reading.found }}</strong><span class="muted">{{ comparison.competitor_lines }} coverage lines</span></div>
   <div class="panel">Our lines with a benchmark<strong>{{ "{:,}".format(comparison.compared_lines) }}</strong><span class="muted">of {{ "{:,}".format(comparison.our_lines) }}</span></div>
-  <div class="panel">Open quotes to look at<strong>{{ "{:,}".format(review.rows|length) }}</strong><span class="muted">more than {{ "%g"|format(review_above * 100) }}% dearer than competitors</span></div>
+  <div class="panel">Open quotes to look at now<strong>{{ "{:,}".format(still_valid) }}</strong><span class="muted">still valid, more than {{ "%g"|format(review_above * 100) }}% dearer; {{ "{:,}".format(review.rows|length - still_valid) }} more have expired</span></div>
   <div class="panel">Competitor lines to check<strong>{{ to_review }}</strong><span class="muted">something in the document needs a person</span></div>
 </div>
 
@@ -146,7 +146,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </div>
 
 <h2>Open quotes to look at first</h2>
-<p class="muted">Open lines more than {{ "%g"|format(review_above * 100) }}% dearer than the competitor benchmark, largest difference first. The full list is in review_list.csv.</p>
+<p class="muted">Open lines more than {{ "%g"|format(review_above * 100) }}% dearer than the competitor benchmark. Quotes that are still valid come first, then the largest difference. The full list is in review_list.csv.</p>
 <div class="panel" id="review"></div>
 
 <h2>What competitors quoted</h2>
@@ -174,7 +174,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 
 <script>
 const SHOWN = 200;
-const FILTERS = ["country", "product_line", "status", "insurer", "check_status"];
+const FILTERS = ["country", "product_line", "still_valid", "status", "insurer", "check_status"];
 
 function show(value, key) {
   if (value === null) return "";

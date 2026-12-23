@@ -19,8 +19,9 @@ REVIEW_COLUMNS = {
     "product_line": "Product",
     "industry_label": "Industry",
     "gap": "Dearer by",
-    "status": "Status",
+    "still_valid": "Still valid",
     "quote_valid_until": "Valid until",
+    "status": "Status",
     "assigned_sales_rep": "Sales rep",
     "currency": "Currency",
     "net_premium": "Our premium",
@@ -102,7 +103,11 @@ def write_report(
         or 1,
         countries=sorted({position.country for position in comparison.positions}),
         products=[line.value for line in OUR_PRODUCT_LINES],
-        review=_table(review, REVIEW_COLUMNS),
+        still_valid=int(review["still_valid"].sum()),
+        review=_table(
+            review.assign(still_valid=review["still_valid"].map({True: "Yes", False: "No"})),
+            REVIEW_COLUMNS,
+        ),
         competitors=_table(competitors, COMPETITOR_COLUMNS),
     )
     path.parent.mkdir(parents=True, exist_ok=True)

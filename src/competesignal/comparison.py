@@ -127,6 +127,8 @@ def compare(
     usable = competitors[competitors["price_is_comparable"].astype(bool)]
     lines = _add_benchmark(ours, usable, settings)
     labels = band_labels(settings.price_bands)
+    valid_until = pd.to_datetime(lines["quote_valid_until"])
+    lines["still_valid"] = valid_until >= pd.Timestamp(settings.as_of)
     compared = lines[lines["enough_data"]].copy()
     compared["band"] = pd.cut(
         compared["gap"], [-1.0, *settings.price_bands, float("inf")], labels=labels
@@ -148,7 +150,8 @@ def compare(
     )
     comparison.metrics = _describe(lines, compared, comparison, labels, settings)
     review = compared[compared["open"] & (compared["gap"] > settings.review_above)]
-    return comparison, review.sort_values(["gap", "net_premium"], ascending=False)
+    order = ["still_valid", "gap", "net_premium"]
+    return comparison, review.sort_values(order, ascending=False)
 
 
 def _add_benchmark(
@@ -318,14 +321,25 @@ def _describe(
     metrics.add("review_above", "threshold of the review list", settings.review_above, threshold)
     if len(compared):
         metrics.percent("dear_share", "share of our lines above that threshold", float(dear.mean()))
-    metrics.count("review_lines", "open lines on the review list", (dear & compared["open"]).sum())
-    for (country, currency), group in compared[dear & compared["open"]].groupby(
-        ["country", "currency"]
-    ):
+    review = compared[dear & compared["open"]]
+    valid = review["still_valid"]
+    metrics.count("review_lines", "open lines on the review list", len(review))
+    metrics.count("review_valid", "of those, quotes the client can still accept", valid.sum())
+    metrics.count("review_expired", "of those, quotes past their validity date", (~valid).sum())
+    for (country, currency), group in review.groupby(["country", "currency"]):
         name = f"in {country} on the review list"
         metrics.count(f"review.{country}.lines", f"open lines {name}", len(group))
         total = float(group["net_premium"].sum())
         metrics.money(f"review.{country}.premium", f"premium of lines {name}", total, currency)
+        current = group[group["still_valid"]]
+        metrics.count(f"review.{country}.valid", f"still valid lines {name}", len(current))
+        total = float(current["net_premium"].sum())
+        metrics.money(
+            f"review.{country}.valid_premium",
+            f"premium of still valid lines {name}",
+            total,
+            currency,
+        )
 
     metrics.percent(
         "benchmark_error",

@@ -11,6 +11,7 @@ SETTINGS = ComparisonSettings(
     min_our_lines=2,
     price_bands=[-0.1, 0.1, 0.3],
     review_above=0.1,
+    as_of="2026-12-23",
 )
 
 
@@ -25,6 +26,7 @@ def data():
             "industry_label": ["Retail Trade"] * 7,
             "coverage_limit": [1000] * 7,
             "tax_amount": [1.0] * 7,
+            "quote_valid_until": ["2026-12-31"] * 7,
             "net_premium": [80.0, 85.0, 100.0, 105.0, 150.0, 160.0, 999.0],
             "status": ["Bound", "Bound", "Bound", "Lapsed", "Lapsed", "Quoted", "Bound"],
         }
@@ -121,3 +123,13 @@ def test_checks_compare_cheaper_and_dearer_lines():
     assert first.holds is True
     names = [check.name for check in comparison.checks]
     assert "Same limit as the competitor" in names and "Industry: Retail Trade" in names
+
+
+def test_quotes_that_are_still_valid_come_first():
+    ours, competitors = data()
+    ours["status"] = "Quoted"
+    ours["quote_valid_until"] = ["2026-12-31"] * 4 + ["2026-12-23", "2026-12-22", "2026-12-31"]
+    comparison, review = compare(ours, competitors, SETTINGS)
+    assert review["net_premium"].tolist() == [150, 160]  # The dearer one has expired
+    texts = {metric.id: metric.text for metric in comparison.metrics}
+    assert (texts["review_valid"], texts["review_expired"]) == ("1", "1")
