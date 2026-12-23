@@ -32,6 +32,7 @@ class LLMSettings(_Section):
 
 class ComparisonSettings(_Section):
     min_competitor_lines: int = Field(gt=0)
+    min_industry_lines: int = Field(gt=0)
     min_our_lines: int = Field(gt=0)
     price_bands: list[float] = Field(min_length=1)
     review_above: float = Field(ge=0)

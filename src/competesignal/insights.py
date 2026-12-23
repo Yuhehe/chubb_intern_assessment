@@ -49,7 +49,8 @@ raise the bind rate by some amount, and avoid words such as "because", "react" o
 - There are no claims or cost figures, so whether a lower price is still profitable is unknown. Do \
 not recommend cutting prices across the board. Name the quotes to look at first.
 - A competitor benchmark built on few lines is weak. Say so where it matters.
-- Differences in limit and deductible are not taken into account.
+- The benchmark allows for country, product and industry. It does not allow for limit, deductible \
+or client size, because larger clients may simply cost more to cover.
 
 Write plain English for busy readers. Use short sentences and no jargon. Say "open" for quotes \
 that are neither accepted nor lost.

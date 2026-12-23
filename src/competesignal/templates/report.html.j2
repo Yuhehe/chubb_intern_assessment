@@ -81,7 +81,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 {% endfor %}
 
 <h2>Bind rate by price difference</h2>
-<p class="muted">Our premium against the competitor median for the same country and product. This shows what happened together, not what caused it.</p>
+<p class="muted">Our premium against the competitor benchmark for the same country, product and industry. This shows what happened together, not what caused it.</p>
 <div class="panel scroll">
 <table>
   <thead><tr><th>Our price</th><th>Bind rate, all lines</th><th></th><th class="num">Bound or lapsed only</th><th class="num">Lines</th><th class="num">Still open</th></tr></thead>
@@ -104,7 +104,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </div>
 
 <h2>Our median price against competitors</h2>
-<p class="muted">Left of the line: we are cheaper. Right of the line: we are dearer.</p>
+<p class="muted">Median difference, allowing for industry. Left of the line: we are cheaper. Right of the line: we are dearer.</p>
 <div class="panel scroll">
 <table>
   <thead><tr><th>Product</th>{% for country in countries %}<th>{{ country }}</th>{% endfor %}</tr></thead>
@@ -116,7 +116,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
     {% if position is not defined or position.gap is none %}
     <td class="muted">Too little data{% if position is defined %} ({{ position.competitor_lines }}){% endif %}</td>
     {% else %}
-    <td data-tip="{{ country }} {{ product }}: ours {{ position.currency }} {{ "{:,.0f}".format(position.our_median) }}, competitors {{ position.currency }} {{ "{:,.0f}".format(position.competitor_median) }} from {{ position.competitor_lines }} lines. Our bind rate {{ position.bind_rate|percent }}.">
+    <td data-tip="{{ country }} {{ product }}: ours {{ position.currency }} {{ "{:,.0f}".format(position.our_median) }}, competitors {{ position.currency }} {{ "{:,.0f}".format(position.competitor_median) }} (middle half {{ "{:,.0f}".format(position.competitor_low) }} to {{ "{:,.0f}".format(position.competitor_high) }}) from {{ position.competitor_lines }} lines. Our bind rate {{ position.bind_rate|percent }}.">
       {{ position.gap|signed_percent }} <span class="muted">({{ position.competitor_lines }} lines)</span>
       {% set width = (position.gap|abs / largest_gap * 100)|round(1) %}
       <span class="gap"><span>{% if position.gap < 0 %}<i class="cheaper" style="width: {{ width }}%"></i>{% endif %}</span><span>{% if position.gap > 0 %}<i class="dearer" style="width: {{ width }}%"></i>{% endif %}</span></span>
@@ -129,8 +129,24 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </table>
 </div>
 
+<h2>Does the pattern hold?</h2>
+<p class="muted">Our bind rate when we are cheaper, close or dearer (more than {{ "%g"|format(review_above * 100) }}% either way), in different views of the data.{% if comparison.benchmark_error is not none %} On competitor premiums it has not seen, the benchmark is typically {{ comparison.benchmark_error|percent }} off.{% endif %}</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>View</th><th class="num">Cheaper</th><th class="num">Close</th><th class="num">Dearer</th><th class="num">Lines</th><th>Dearer binds less</th></tr></thead>
+  <tbody>
+  {% for check in comparison.checks %}
+  <tr><td>{{ check.name }}</td>
+    {% for rate in (check.cheaper, check.close, check.dearer) %}<td class="num">{{ "–" if rate is none else rate|percent }}</td>{% endfor %}
+    <td class="num">{{ "{:,}".format(check.lines) }}</td>
+    <td>{{ "Too few lines" if check.holds is none else ("Yes" if check.holds else "No") }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
 <h2>Open quotes to look at first</h2>
-<p class="muted">Open lines more than {{ "%g"|format(review_above * 100) }}% dearer than the competitor median, largest difference first. The full list is in review_list.csv.</p>
+<p class="muted">Open lines more than {{ "%g"|format(review_above * 100) }}% dearer than the competitor benchmark, largest difference first. The full list is in review_list.csv.</p>
 <div class="panel" id="review"></div>
 
 <h2>What competitors quoted</h2>

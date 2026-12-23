@@ -17,13 +17,14 @@ REVIEW_COLUMNS = {
     "insured_name": "Client",
     "country": "Country",
     "product_line": "Product",
+    "industry_label": "Industry",
     "gap": "Dearer by",
     "status": "Status",
     "quote_valid_until": "Valid until",
     "assigned_sales_rep": "Sales rep",
     "currency": "Currency",
     "net_premium": "Our premium",
-    "competitor_median": "Competitor median",
+    "competitor_benchmark": "Competitor benchmark",
 }
 COMPETITOR_COLUMNS = {
     "insurer": "Insurer",
