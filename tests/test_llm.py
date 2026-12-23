@@ -15,9 +15,11 @@ class Quote(BaseModel):
     premium: float | None
 
 
-def make_client(tmp_path, **changes):
+def make_client(tmp_path, model="anthropic/claude-opus-5-5", **changes):
     settings = {
-        "model": "anthropic/claude-opus-5-5",
+        "read_model": model,
+        "reread_model": model,
+        "write_model": model,
         "reasoning_effort": "medium",
         "max_tokens": 4000,
         "timeout_seconds": 10,
@@ -25,7 +27,7 @@ def make_client(tmp_path, **changes):
         "max_concurrency": 2,
         **changes,
     }
-    return LLMClient(LLMSettings(**settings), tmp_path / "cache", tmp_path / "usage.jsonl")
+    return LLMClient(model, LLMSettings(**settings), tmp_path / "cache", tmp_path / "usage.jsonl")
 
 
 def ask(client, content="a document"):

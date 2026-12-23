@@ -34,7 +34,7 @@ def check_llm(settings: Settings) -> None:
         next((path for path in files if path.suffix.lower() in suffixes), None)
         for suffixes in ({".txt"}, {".png", ".jpg", ".jpeg"})
     ]
-    client = make_client(settings)
+    client = make_client(settings, settings.llm.read_model)
     system = (
         "Read the insurance quotation. Copy text exactly as printed. "
         "If it holds several quotes, use the first one.\n"

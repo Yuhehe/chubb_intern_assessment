@@ -1,5 +1,6 @@
 """The steps of the pipeline. Each one reads files and writes files, so it can run on its own."""
 
+from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
@@ -7,7 +8,7 @@ import pandas as pd
 from competesignal.comparison import Comparison, compare
 from competesignal.competitor_lines import build_lines, to_table
 from competesignal.config import Settings
-from competesignal.documents import find_files, pick_sample, read_document
+from competesignal.documents import Document, find_files, pick_sample, read_document
 from competesignal.extraction import (
     Extraction,
     evidence_for,
@@ -64,27 +65,21 @@ def run_extract(settings: Settings, sample: int | None = None) -> None:
         documents = pick_sample(documents, sample)
     print(f"Reading {len(documents)} of {len(files)} documents")
 
-    client = make_client(settings)
-    extractions, results = [], []
-    for document, result in client.ask_many(documents, lambda d: extract_document(client, d)):
-        if isinstance(result, Exception):
-            failures.append(f"{document.name}: {result}")
-            continue
-        results.append(result)
-        try:
-            evidence = evidence_for(document)
-        except Exception as error:  # noqa: BLE001 - for example a damaged image
-            failures.append(f"{document.name}: the answer could not be checked: {error}")
-            continue
-        extractions.append(
-            Extraction(
-                source_file=document.name,
-                method=document.method,
-                model=result.model,
-                answer=result.value,
-                problems=find_problems(result.value, evidence),
-            )
-        )
+    first = _read(make_client(settings, settings.llm.read_model), documents)
+    doubtful = [d for d in documents if first[d.name].needs_second_look]
+    second = {}
+    if doubtful:
+        print(f"{len(doubtful)} answers failed a check, reading them again with the larger model")
+        second = _read(make_client(settings, settings.llm.reread_model), doubtful)
+
+    extractions = []
+    for document in documents:
+        attempts = [a[document.name] for a in (second, first) if document.name in a]
+        usable = [attempt.extraction for attempt in attempts if attempt.extraction]
+        if usable:  # On a tie, min() keeps the larger model's answer, which comes first.
+            extractions.append(min(usable, key=lambda extraction: len(extraction.problems)))
+        else:
+            failures.append(f"{document.name}: {attempts[0].error}")
     for failure in failures:
         print(f"  FAILED {failure}")
     if not extractions:
@@ -94,12 +89,58 @@ def run_extract(settings: Settings, sample: int | None = None) -> None:
         found=len(files),
         selected=len(documents),
         read=len(extractions),
+        reread=len(doubtful),
         failures=failures,
-        cost=_step_cost("Read documents", results),
+        costs=[
+            _step_cost(step, results)
+            for step, attempts in (
+                ("Read documents", first),
+                ("Read doubtful documents again", second),
+            )
+            if (results := [a.result for a in attempts.values() if a.result])
+        ],
     )
     _output(settings, READING).write_text(summary.model_dump_json(indent=2), encoding="utf-8")
     lines = sum(len(extraction.answer.lines) for extraction in extractions)
-    print(f"{len(extractions)} documents read, {lines} coverage lines, {_price(summary.cost)}")
+    print(f"{len(extractions)} documents read, {lines} coverage lines")
+    for cost in summary.costs:
+        print(f"  {cost.step}: {cost.calls} calls, {_price(cost)}")
+
+
+@dataclass
+class _Attempt:
+    """One model's reading of one document."""
+
+    result: LLMResult | None = None
+    extraction: Extraction | None = None
+    error: str = ""
+
+    @property
+    def needs_second_look(self) -> bool:
+        return self.extraction is None or bool(self.extraction.problems)
+
+
+def _read(client: LLMClient, documents: list[Document]) -> dict[str, _Attempt]:
+    attempts = {}
+    for document, result in client.ask_many(documents, lambda d: extract_document(client, d)):
+        if isinstance(result, Exception):
+            attempts[document.name] = _Attempt(error=str(result))
+            continue
+        try:
+            evidence = evidence_for(document)
+        except Exception as error:  # noqa: BLE001 - for example a damaged image
+            message = f"the answer could not be checked: {error}"
+            attempts[document.name] = _Attempt(result=result, error=message)
+            continue
+        extraction = Extraction(
+            source_file=document.name,
+            method=document.method,
+            model=result.model,
+            answer=result.value,
+            problems=find_problems(result.value, evidence),
+        )
+        attempts[document.name] = _Attempt(result=result, extraction=extraction)
+    return attempts
 
 
 def run_normalize(settings: Settings) -> None:
@@ -140,7 +181,7 @@ def run_compare(settings: Settings) -> None:
 def run_insights(settings: Settings) -> None:
     """Let the LLM write conclusions from the figures."""
     comparison = _load(settings, COMPARISON, Comparison)
-    result = write_insights(make_client(settings), comparison)
+    result = write_insights(make_client(settings, settings.llm.write_model), comparison)
     insights = fill_figures(result.value, comparison)
     _output(settings, INSIGHTS).write_text(insights.model_dump_json(indent=2), encoding="utf-8")
     cost = _step_cost("Write conclusions", [result])
@@ -159,7 +200,7 @@ def run_report(settings: Settings) -> None:
         review=pd.read_csv(_input(settings, REVIEW_LIST)),
         competitors=pd.read_csv(_input(settings, COMPETITOR_LINES)),
         reading=reading,
-        costs=[reading.cost, _load(settings, INSIGHTS_COST, StepCost)],
+        costs=[*reading.costs, _load(settings, INSIGHTS_COST, StepCost)],
         review_above=settings.comparison.review_above,
     )
     print(f"Open {path}")
@@ -194,8 +235,9 @@ STEPS = {
 }
 
 
-def make_client(settings: Settings) -> LLMClient:
-    return LLMClient(settings.llm, settings.paths.cache_dir, _output(settings, "llm_usage.jsonl"))
+def make_client(settings: Settings, model: str) -> LLMClient:
+    log = _output(settings, "llm_usage.jsonl")
+    return LLMClient(model, settings.llm, settings.paths.cache_dir, log)
 
 
 def _output(settings: Settings, name: str) -> Path:

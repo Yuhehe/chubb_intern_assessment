@@ -77,12 +77,13 @@ def compare(answer: ExtractedDocument, expected: dict) -> tuple[int, list[str]]:
             continue
         for field, want in values.items():
             check(f"{product} {field}", getattr(line, field), want)
+        check(f"{product} currency", line.currency, values["premium"][:3])
         for field in ("insurer", "insured_name", "broker_name", "effective_date", "expiry_date"):
             check(f"{product} {field}", getattr(line, field), expected[field])
     return compared, differences
 
 
 def _core(value: str) -> str:
-    """Compare amounts by currency and number only: 'AUD 1,000 Each Loss' equals 'AUD 1,000'."""
-    amount = re.match(r"^([A-Z]{3} ?[\d,]+)", value)
+    """Compare amounts by number only: 'AUD 1,000 Each Loss' equals '1,000'."""
+    amount = re.match(r"^(?:[A-Z]{3} ?)?(\d[\d,]*)(?: |$)", value)
     return re.sub(r"\s+", " ", amount[1] if amount else value).strip().casefold()

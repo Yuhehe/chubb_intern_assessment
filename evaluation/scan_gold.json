@@ -1,318 +1,577 @@
 {
- "au/all_others/grand_engineering_pty_ltd_quotation.pdf": [
-  {
-   "premium": "20,500",
-   "limit": "5,000,000",
-   "deductible": "1,000",
-   "effective_date": "2026-07-24"
-  }
- ],
- "au/all_others/ironbark_electronics_pty_ltd_quotation.pdf": [
-  {
-   "premium": "7,700",
-   "limit": "500,000",
-   "deductible": "10,000",
-   "effective_date": "2026-06-27"
-  }
- ],
- "au/all_others/pioneer_partners_holdings_pty_ltd_quotation.jpg": [
-  {
-   "premium": "7,100",
-   "limit": "1,000,000",
-   "deductible": "10,000",
-   "effective_date": "05 Nov 2026"
-  }
- ],
- "au/all_others/silver_partners_pty_ltd_quotation.jpg": [
-  {
-   "premium": "5,200",
-   "limit": "500,000",
-   "deductible": "2,500",
-   "effective_date": "09 Jul 2026"
-  }
- ],
- "au/all_others/union_marine_pty_ltd_quotation.png": [
-  {
-   "premium": "17,700",
-   "limit": "1,000,000",
-   "deductible": "5,000",
-   "effective_date": "01/10/2026"
-  }
- ],
- "au/barrier_reef/cascade_sons_pty_ltd_quotation.png": [
-  {
-   "premium": "12,600",
-   "limit": "500,000",
-   "deductible": "5,000",
-   "effective_date": "21/08/2026"
-  }
- ],
- "au/barrier_reef/prime_brothers_group_pty_ltd_quotation.pdf": [
-  {
-   "premium": "5,400",
-   "limit": "500,000",
-   "deductible": "5,000",
-   "effective_date": "27 Nov 2026"
-  }
- ],
- "au/broker_roundups/golden_phoenix_plastics_group_pty_ltd_broker_comparison.pdf": [
-  {
-   "premium": "13,000",
-   "limit": "5,000,000",
-   "deductible": "1,000",
-   "effective_date": "2026-05-26"
-  },
-  {
-   "premium": "12,600",
-   "limit": "2,000,000",
-   "deductible": "5,000",
-   "effective_date": "2026-05-28"
-  },
-  {
-   "premium": "12,500",
-   "limit": "2,000,000",
-   "deductible": "2,500",
-   "effective_date": "2026-12-15"
-  },
-  {
-   "premium": "13,300",
-   "limit": "2,000,000",
-   "deductible": "1,000",
-   "effective_date": "2026-08-28"
-  },
-  {
-   "premium": "11,200",
-   "limit": "1,000,000",
-   "deductible": "1,000",
-   "effective_date": "2026-12-27"
-  }
- ],
- "au/kangaroo_hop/meridian_meal_group_pty_ltd_quotation.jpg": [
-  {
-   "premium": "11,000",
-   "limit": "500,000",
-   "deductible": "2,500",
-   "effective_date": "04 Dec 2026"
-  }
- ],
- "au/kangaroo_hop/victory_partners_holdings_pty_ltd_quotation.pdf": [
-  {
-   "premium": "17,100",
-   "limit": "2,000,000",
-   "deductible": "2,500",
-   "effective_date": "27 Oct 2026"
-  }
- ],
- "au/koala_comfort/pacific_hardware_holdings_pty_ltd_quotation.pdf": [
-  {
-   "premium": "11,400",
-   "limit": "1,000,000",
-   "deductible": "10,000",
-   "effective_date": "17/06/2026"
-  }
- ],
- "au/koala_comfort/victory_plastics_pty_ltd_quotation.png": [
-  {
-   "premium": "12,400",
-   "limit": "5,000,000",
-   "deductible": "10,000",
-   "effective_date": "27 Oct 2026"
-  }
- ],
- "au/vegemite_shield/royal_packaging_holdings_pty_ltd_quotation.jpg": [
-  {
-   "premium": "11,100",
-   "limit": "2,000,000",
-   "deductible": "2,500",
-   "effective_date": "30/10/2026"
-  }
- ],
- "hk/all_others/blue_ocean_brothers_ltd_quotation.pdf": [
-  {
-   "premium": "11,400",
-   "limit": "1,000,000",
-   "deductible": "5,000",
-   "effective_date": "01/08/2026"
-  }
- ],
- "hk/all_others/silver_apparel_holdings_ltd_quotation.jpg": [
-  {
-   "premium": "11,600",
-   "limit": "500,000",
-   "deductible": "1,000",
-   "effective_date": "2026-06-23"
-  }
- ],
- "hk/all_others/silver_foods_holdings_ltd_quotation.jpg": [
-  {
-   "premium": "6,500",
-   "limit": "1,000,000",
-   "deductible": "5,000",
-   "effective_date": "2026-05-16"
-  }
- ],
- "hk/all_others/victory_hardware_holdings_ltd_quotation.pdf": [
-  {
-   "premium": "13,400",
-   "limit": "2,000,000",
-   "deductible": "2,500",
-   "effective_date": "11/08/2026"
-  }
- ],
- "hk/broker_roundups/eastern_timber_holdings_ltd_broker_comparison.pdf": [
-  {
-   "premium": "4,300",
-   "limit": "5,000,000",
-   "deductible": "10,000",
-   "effective_date": "2026-11-01"
-  },
-  {
-   "premium": "5,400",
-   "limit": "5,000,000",
-   "deductible": "1,000",
-   "effective_date": "2026-07-07"
-  },
-  {
-   "premium": "5,500",
-   "limit": "5,000,000",
-   "deductible": "2,500",
-   "effective_date": "2026-06-09"
-  },
-  {
-   "premium": "4,400",
-   "limit": "1,000,000",
-   "deductible": "5,000",
-   "effective_date": "2026-11-03"
-  }
- ],
- "hk/broker_roundups/ironbark_packaging_company_limited_broker_comparison.pdf": [
-  {
-   "premium": "11,100",
-   "limit": "500,000",
-   "deductible": "10,000",
-   "effective_date": "2026-09-10"
-  },
-  {
-   "premium": "10,900",
-   "limit": "5,000,000",
-   "deductible": "2,500",
-   "effective_date": "2026-08-06"
-  },
-  {
-   "premium": "9,100",
-   "limit": "5,000,000",
-   "deductible": "5,000",
-   "effective_date": "2026-07-14"
-  }
- ],
- "hk/broker_roundups/sunrise_trading_holdings_ltd_broker_comparison.pdf": [
-  {
-   "premium": "10,700",
-   "limit": "500,000",
-   "deductible": "1,000",
-   "effective_date": "2026-08-18"
-  },
-  {
-   "premium": "14,000",
-   "limit": "500,000",
-   "deductible": "2,500",
-   "effective_date": "2026-12-16"
-  },
-  {
-   "premium": "14,100",
-   "limit": "500,000",
-   "deductible": "10,000",
-   "effective_date": "2026-07-12"
-  }
- ],
- "hk/egg_tart/heritage_textiles_ltd_quotation.pdf": [
-  {
-   "premium": "27,100",
-   "limit": "500,000",
-   "deductible": "2,500",
-   "effective_date": "17 Dec 2026"
-  }
- ],
- "hk/lion_rock/vantage_partners_limited_quotation.jpg": [
-  {
-   "premium": "17,400",
-   "limit": "5,000,000",
-   "deductible": "1,000",
-   "effective_date": "2026-06-17"
-  }
- ],
- "hk/victoria_harbour/heritage_partners_company_limited_quotation.png": [
-  {
-   "premium": "13,900",
-   "limit": "1,000,000",
-   "deductible": "5,000",
-   "effective_date": "24 Oct 2026"
-  }
- ],
- "hk/victoria_harbour/lucky_printing_holdings_ltd_quotation.pdf": [
-  {
-   "premium": "20,600",
-   "limit": "2,000,000",
-   "deductible": "1,000",
-   "effective_date": "22/11/2026"
-  }
- ],
- "my/all_others/golden_ventures_enterprise_quotation.pdf": [
-  {
-   "premium": "12,200",
-   "limit": "1,000,000",
-   "deductible": "2,500",
-   "effective_date": "23/06/2026"
-  }
- ],
- "my/all_others/prime_contractors_trading_sdn_bhd_quotation.pdf": [
-  {
-   "premium": "4,400",
-   "limit": "2,000,000",
-   "deductible": "1,000",
-   "effective_date": "31/07/2026"
-  }
- ],
- "my/all_others/sunrise_sons_enterprise_quotation.jpg": [
-  {
-   "premium": "15,400",
-   "limit": "1,000,000",
-   "deductible": "2,500",
-   "effective_date": "06/09/2026"
-  }
- ],
- "my/all_others/vantage_electronics_enterprise_quotation.png": [
-  {
-   "premium": "12,000",
-   "limit": "1,000,000",
-   "deductible": "2,500",
-   "effective_date": "01/12/2026"
-  }
- ],
- "my/broker_roundups/wattle_packaging_trading_sdn_bhd_broker_comparison.pdf": [
-  {
-   "premium": "6,200",
-   "limit": "2,000,000",
-   "deductible": "5,000",
-   "effective_date": "2026-12-06"
-  },
-  {
-   "premium": "5,700",
-   "limit": "2,000,000",
-   "deductible": "1,000",
-   "effective_date": "2026-11-13"
-  },
-  {
-   "premium": "5,500",
-   "limit": "1,000,000",
-   "deductible": "1,000",
-   "effective_date": "2026-07-02"
-  },
-  {
-   "premium": "5,400",
-   "limit": "1,000,000",
-   "deductible": "5,000",
-   "effective_date": "2026-10-19"
-  }
- ]
+ "au/all_others/grand_engineering_pty_ltd_quotation.pdf": {
+  "kind": "plain",
+  "lines": [
+   {
+    "insurer": "Uluru Sunrise Guarantee Co.",
+    "insured_name": "Grand Engineering Pty. Ltd.",
+    "product_line": "Property / Fire",
+    "industry_label": "Food Manufacturing",
+    "premium": "20,500",
+    "limit": "5,000,000",
+    "deductible": "1,000",
+    "effective_date": "2026-07-24"
+   }
+  ]
+ },
+ "au/all_others/ironbark_electronics_pty_ltd_quotation.pdf": {
+  "kind": "handwritten",
+  "lines": [
+   {
+    "insurer": "Uluru Sunrise Guarantee Co.",
+    "insured_name": "Ironbark Electronics Pty Ltd",
+    "product_line": "Burglary",
+    "industry_label": "Logistics & Transport",
+    "premium": "7,700",
+    "limit": "500,000",
+    "deductible": "10,000",
+    "effective_date": "2026-06-27"
+   }
+  ]
+ },
+ "au/all_others/pioneer_partners_holdings_pty_ltd_quotation.jpg": {
+  "kind": "tilted",
+  "lines": [
+   {
+    "insurer": "Opera House Mutual",
+    "insured_name": "Pioneer & Partners Holdings Pty Ltd",
+    "product_line": "Burglary",
+    "industry_label": "Healthcare Services",
+    "premium": "7,100",
+    "limit": "1,000,000",
+    "deductible": "10,000",
+    "effective_date": "05 Nov 2026"
+   }
+  ]
+ },
+ "au/all_others/silver_partners_pty_ltd_quotation.jpg": {
+  "kind": "tilted",
+  "lines": [
+   {
+    "insurer": "Outback Trail Underwriters",
+    "insured_name": "Silver & Partners Pty Ltd",
+    "product_line": "Burglary",
+    "industry_label": "Retail Trade",
+    "premium": "5,200",
+    "limit": "500,000",
+    "deductible": "2,500",
+    "effective_date": "09 Jul 2026"
+   }
+  ]
+ },
+ "au/all_others/union_marine_pty_ltd_quotation.png": {
+  "kind": "email",
+  "lines": [
+   {
+    "insurer": "OPERA HOUSE MUTUAL",
+    "insured_name": "Union Marine Pty. Ltd.",
+    "product_line": "Workmen's Compensation",
+    "industry_label": "Construction",
+    "premium": "17,700",
+    "limit": "1,000,000",
+    "deductible": "5,000",
+    "effective_date": "01/10/2026"
+   }
+  ]
+ },
+ "au/barrier_reef/cascade_sons_pty_ltd_quotation.png": {
+  "kind": "email",
+  "lines": [
+   {
+    "insurer": "BARRIER REEF MUTUAL ASSURANCE",
+    "insured_name": "Cascade & Sons Pty Ltd",
+    "product_line": "Business Interruption",
+    "industry_label": "Food Manufacturing",
+    "premium": "12,600",
+    "limit": "500,000",
+    "deductible": "5,000",
+    "effective_date": "21/08/2026"
+   }
+  ]
+ },
+ "au/barrier_reef/prime_brothers_group_pty_ltd_quotation.pdf": {
+  "kind": "plain",
+  "lines": [
+   {
+    "insurer": "Barrier Reef Mutual Assurance",
+    "insured_name": "Prime & Brothers Group Pty. Ltd.",
+    "product_line": "Burglary",
+    "industry_label": "Financial Services",
+    "premium": "5,400",
+    "limit": "500,000",
+    "deductible": "5,000",
+    "effective_date": "27 Nov 2026"
+   }
+  ]
+ },
+ "au/broker_roundups/golden_phoenix_plastics_group_pty_ltd_broker_comparison.pdf": {
+  "kind": "table",
+  "lines": [
+   {
+    "insurer": "Kangaroo Hop Assurance",
+    "insured_name": "Golden Phoenix Plastics Group Pty. Ltd.",
+    "product_line": "Public Liability",
+    "industry_label": "Construction",
+    "premium": "13,000",
+    "limit": "5,000,000",
+    "deductible": "1,000",
+    "effective_date": "2026-05-26"
+   },
+   {
+    "insurer": "Kangaroo Hop Assurance",
+    "insured_name": "Golden Phoenix Plastics Group Pty. Ltd.",
+    "product_line": "Public Liability",
+    "industry_label": "Construction",
+    "premium": "12,600",
+    "limit": "2,000,000",
+    "deductible": "5,000",
+    "effective_date": "2026-05-28"
+   },
+   {
+    "insurer": "Outback Trail Underwriters",
+    "insured_name": "Golden Phoenix Plastics Group Pty Ltd",
+    "product_line": "Public Liability",
+    "industry_label": "Construction",
+    "premium": "12,500",
+    "limit": "2,000,000",
+    "deductible": "2,500",
+    "effective_date": "2026-12-15"
+   },
+   {
+    "insurer": "Boomerang Insurance Group",
+    "insured_name": "Golden Phoenix Plastics Group Pty. Ltd.",
+    "product_line": "Public Liability",
+    "industry_label": "Construction",
+    "premium": "13,300",
+    "limit": "2,000,000",
+    "deductible": "1,000",
+    "effective_date": "2026-08-28"
+   },
+   {
+    "insurer": "Opera House Mutual",
+    "insured_name": "Golden Phoenix Plastics Group Pty. Ltd.",
+    "product_line": "Public Liability",
+    "industry_label": "Construction",
+    "premium": "11,200",
+    "limit": "1,000,000",
+    "deductible": "1,000",
+    "effective_date": "2026-12-27"
+   }
+  ]
+ },
+ "au/kangaroo_hop/meridian_meal_group_pty_ltd_quotation.jpg": {
+  "kind": "tilted",
+  "lines": [
+   {
+    "insurer": "Kangaroo Hop Assurance",
+    "insured_name": "Meridian Meal Group Pty. Ltd.",
+    "product_line": "Workmen's Compensation",
+    "industry_label": "Financial Services",
+    "premium": "11,000",
+    "limit": "500,000",
+    "deductible": "2,500",
+    "effective_date": "04 Dec 2026"
+   }
+  ]
+ },
+ "au/kangaroo_hop/victory_partners_holdings_pty_ltd_quotation.pdf": {
+  "kind": "handwritten",
+  "lines": [
+   {
+    "insurer": "Kangaroo Hop Assurance",
+    "insured_name": "Victory & Partners Holdings Pty Ltd",
+    "product_line": "Property / Fire",
+    "industry_label": "Retail Trade",
+    "premium": "17,100",
+    "limit": "2,000,000",
+    "deductible": "2,500",
+    "effective_date": "27 Oct 2026"
+   }
+  ]
+ },
+ "au/koala_comfort/pacific_hardware_holdings_pty_ltd_quotation.pdf": {
+  "kind": "handwritten",
+  "lines": [
+   {
+    "insurer": "KOALA COMFORT INSURANCE",
+    "insured_name": "Pacific Hardware Holdings Pty Ltd",
+    "product_line": "Public Liability",
+    "industry_label": "Healthcare Services",
+    "premium": "11,400",
+    "limit": "1,000,000",
+    "deductible": "10,000",
+    "effective_date": "17/06/2026"
+   }
+  ]
+ },
+ "au/koala_comfort/victory_plastics_pty_ltd_quotation.png": {
+  "kind": "email",
+  "lines": [
+   {
+    "insurer": "Koala Comfort Insurance",
+    "insured_name": "Victory Plastics Pty. Ltd.",
+    "product_line": "Business Interruption",
+    "industry_label": "Food & Beverage Service",
+    "premium": "12,400",
+    "limit": "5,000,000",
+    "deductible": "10,000",
+    "effective_date": "27 Oct 2026"
+   }
+  ]
+ },
+ "au/vegemite_shield/royal_packaging_holdings_pty_ltd_quotation.jpg": {
+  "kind": "tilted",
+  "lines": [
+   {
+    "insurer": "VEGEMITE SHIELD INSURANCE",
+    "insured_name": "Royal Packaging Holdings Pty. Ltd.",
+    "product_line": "Business Interruption",
+    "industry_label": "Financial Services",
+    "premium": "11,100",
+    "limit": "2,000,000",
+    "deductible": "2,500",
+    "effective_date": "30/10/2026"
+   }
+  ]
+ },
+ "hk/all_others/blue_ocean_brothers_ltd_quotation.pdf": {
+  "kind": "plain",
+  "lines": [
+   {
+    "insurer": "DING DING TRAM INSURANCE",
+    "insured_name": "Blue Ocean and Brothers Ltd",
+    "product_line": "Public Liability",
+    "industry_label": "Logistics & Transport",
+    "premium": "11,400",
+    "limit": "1,000,000",
+    "deductible": "5,000",
+    "effective_date": "01/08/2026"
+   }
+  ]
+ },
+ "hk/all_others/silver_apparel_holdings_ltd_quotation.jpg": {
+  "kind": "chinese",
+  "lines": [
+   {
+    "insurer": "旋風集團保險",
+    "insured_name": "Silver Apparel Holdings Ltd",
+    "product_line": "Business Interruption",
+    "industry_label": "Healthcare Services",
+    "premium": "11,600",
+    "limit": "500,000",
+    "deductible": "1,000",
+    "effective_date": "2026-06-23"
+   }
+  ]
+ },
+ "hk/all_others/silver_foods_holdings_ltd_quotation.jpg": {
+  "kind": "chinese",
+  "lines": [
+   {
+    "insurer": "熊貓保險有限公司",
+    "insured_name": "Silver Foods Holdings Limited",
+    "product_line": "Burglary",
+    "industry_label": "Food & Beverage Service",
+    "premium": "6,500",
+    "limit": "1,000,000",
+    "deductible": "5,000",
+    "effective_date": "2026-05-16"
+   }
+  ]
+ },
+ "hk/all_others/victory_hardware_holdings_ltd_quotation.pdf": {
+  "kind": "handwritten",
+  "lines": [
+   {
+    "insurer": "JUNK BOAT ASSURANCE",
+    "insured_name": "Victory Hardware Holdings Ltd",
+    "product_line": "Business Interruption",
+    "industry_label": "Healthcare Services",
+    "premium": "13,400",
+    "limit": "2,000,000",
+    "deductible": "2,500",
+    "effective_date": "11/08/2026"
+   }
+  ]
+ },
+ "hk/broker_roundups/eastern_timber_holdings_ltd_broker_comparison.pdf": {
+  "kind": "table",
+  "lines": [
+   {
+    "insurer": "Bauhinia Mutual Insurance",
+    "insured_name": "Eastern Timber Holdings Ltd",
+    "product_line": "Burglary",
+    "industry_label": "IT & Software Services",
+    "premium": "4,300",
+    "limit": "5,000,000",
+    "deductible": "10,000",
+    "effective_date": "2026-11-01"
+   },
+   {
+    "insurer": "Ding Ding Tram Insurance",
+    "insured_name": "Eastern Timber Holdings Ltd",
+    "product_line": "Burglary",
+    "industry_label": "IT & Software Services",
+    "premium": "5,400",
+    "limit": "5,000,000",
+    "deductible": "1,000",
+    "effective_date": "2026-07-07"
+   },
+   {
+    "insurer": "Egg Tart Insurance Group",
+    "insured_name": "Eastern Timber Holdings Limited",
+    "product_line": "Burglary",
+    "industry_label": "IT & Software Services",
+    "premium": "5,500",
+    "limit": "5,000,000",
+    "deductible": "2,500",
+    "effective_date": "2026-06-09"
+   },
+   {
+    "insurer": "Ding Ding Tram Insurance",
+    "insured_name": "Eastern Timber Holdings Limited",
+    "product_line": "Burglary",
+    "industry_label": "IT & Software Services",
+    "premium": "4,400",
+    "limit": "1,000,000",
+    "deductible": "5,000",
+    "effective_date": "2026-11-03"
+   }
+  ]
+ },
+ "hk/broker_roundups/ironbark_packaging_company_limited_broker_comparison.pdf": {
+  "kind": "table",
+  "lines": [
+   {
+    "insurer": "Junk Boat Assurance",
+    "insured_name": "Ironbark Packaging Company Limited",
+    "product_line": "Public Liability",
+    "industry_label": "Food Manufacturing",
+    "premium": "11,100",
+    "limit": "500,000",
+    "deductible": "10,000",
+    "effective_date": "2026-09-10"
+   },
+   {
+    "insurer": "Ding Ding Tram Insurance",
+    "insured_name": "Ironbark Packaging Company Limited",
+    "product_line": "Public Liability",
+    "industry_label": "Food Manufacturing",
+    "premium": "10,900",
+    "limit": "5,000,000",
+    "deductible": "2,500",
+    "effective_date": "2026-08-06"
+   },
+   {
+    "insurer": "Peak Tram Guarantee Co.",
+    "insured_name": "Ironbark Packaging Company Limited",
+    "product_line": "Public Liability",
+    "industry_label": "Food Manufacturing",
+    "premium": "9,100",
+    "limit": "5,000,000",
+    "deductible": "5,000",
+    "effective_date": "2026-07-14"
+   }
+  ]
+ },
+ "hk/broker_roundups/sunrise_trading_holdings_ltd_broker_comparison.pdf": {
+  "kind": "table",
+  "lines": [
+   {
+    "insurer": "Bauhinia Mutual Insurance",
+    "insured_name": "Sunrise Trading Holdings Limited",
+    "product_line": "Workmen's Compensation",
+    "industry_label": "Food & Beverage Service",
+    "premium": "10,700",
+    "limit": "500,000",
+    "deductible": "1,000",
+    "effective_date": "2026-08-18"
+   },
+   {
+    "insurer": "Egg Tart Insurance Group",
+    "insured_name": "Sunrise Trading Holdings Ltd",
+    "product_line": "Workmen's Compensation",
+    "industry_label": "Food & Beverage Service",
+    "premium": "14,000",
+    "limit": "500,000",
+    "deductible": "2,500",
+    "effective_date": "2026-12-16"
+   },
+   {
+    "insurer": "Junk Boat Assurance",
+    "insured_name": "Sunrise Trading Holdings Limited",
+    "product_line": "Workmen's Compensation",
+    "industry_label": "Food & Beverage Service",
+    "premium": "14,100",
+    "limit": "500,000",
+    "deductible": "10,000",
+    "effective_date": "2026-07-12"
+   }
+  ]
+ },
+ "hk/egg_tart/heritage_textiles_ltd_quotation.pdf": {
+  "kind": "handwritten",
+  "lines": [
+   {
+    "insurer": "Egg Tart Insurance Group",
+    "insured_name": "Heritage Textiles Limited",
+    "product_line": "Property / Fire",
+    "industry_label": "Construction",
+    "premium": "27,100",
+    "limit": "500,000",
+    "deductible": "2,500",
+    "effective_date": "17 Dec 2026"
+   }
+  ]
+ },
+ "hk/lion_rock/vantage_partners_limited_quotation.jpg": {
+  "kind": "tilted",
+  "lines": [
+   {
+    "insurer": "Lion Rock Underwriters",
+    "insured_name": "Vantage & Partners Limited",
+    "product_line": "Property / Fire",
+    "industry_label": "Food & Beverage Service",
+    "premium": "17,400",
+    "limit": "5,000,000",
+    "deductible": "1,000",
+    "effective_date": "2026-06-17"
+   }
+  ]
+ },
+ "hk/victoria_harbour/heritage_partners_company_limited_quotation.png": {
+  "kind": "email",
+  "lines": [
+   {
+    "insurer": "Victoria Harbour Mutual",
+    "insured_name": "Heritage & Partners Company Limited",
+    "product_line": "Business Interruption",
+    "industry_label": "Healthcare Services",
+    "premium": "13,900",
+    "limit": "1,000,000",
+    "deductible": "5,000",
+    "effective_date": "24 Oct 2026"
+   }
+  ]
+ },
+ "hk/victoria_harbour/lucky_printing_holdings_ltd_quotation.pdf": {
+  "kind": "plain",
+  "lines": [
+   {
+    "insurer": "VICTORIA HARBOUR MUTUAL",
+    "insured_name": "Lucky Printing Holdings Limited",
+    "product_line": "Property / Fire",
+    "industry_label": "Food Manufacturing",
+    "premium": "20,600",
+    "limit": "2,000,000",
+    "deductible": "1,000",
+    "effective_date": "22/11/2026"
+   }
+  ]
+ },
+ "my/all_others/golden_ventures_enterprise_quotation.pdf": {
+  "kind": "handwritten",
+  "lines": [
+   {
+    "insurer": "Kinabalu Peak Mutual",
+    "insured_name": "Golden Ventures Enterprise",
+    "product_line": "Property / Fire",
+    "industry_label": "IT & Software Services",
+    "premium": "12,200",
+    "limit": "1,000,000",
+    "deductible": "2,500",
+    "effective_date": "23/06/2026"
+   }
+  ]
+ },
+ "my/all_others/prime_contractors_trading_sdn_bhd_quotation.pdf": {
+  "kind": "plain",
+  "lines": [
+   {
+    "insurer": "Kinabalu Peak Mutual",
+    "insured_name": "Prime Contractors Trading Sdn. Bhd.",
+    "product_line": "Burglary",
+    "industry_label": "Retail Trade",
+    "premium": "4,400",
+    "limit": "2,000,000",
+    "deductible": "1,000",
+    "effective_date": "31/07/2026"
+   }
+  ]
+ },
+ "my/all_others/sunrise_sons_enterprise_quotation.jpg": {
+  "kind": "tilted",
+  "lines": [
+   {
+    "insurer": "Kinabalu Peak Mutual",
+    "insured_name": "Sunrise and Sons Enterprise",
+    "product_line": "Workmen's Compensation",
+    "industry_label": "Construction",
+    "premium": "15,400",
+    "limit": "1,000,000",
+    "deductible": "2,500",
+    "effective_date": "06/09/2026"
+   }
+  ]
+ },
+ "my/all_others/vantage_electronics_enterprise_quotation.png": {
+  "kind": "email",
+  "lines": [
+   {
+    "insurer": "Teh Tarik Insurance Group",
+    "insured_name": "Vantage Electronics Enterprise",
+    "product_line": "Public Liability",
+    "industry_label": "Construction",
+    "premium": "12,000",
+    "limit": "1,000,000",
+    "deductible": "2,500",
+    "effective_date": "01/12/2026"
+   }
+  ]
+ },
+ "my/broker_roundups/wattle_packaging_trading_sdn_bhd_broker_comparison.pdf": {
+  "kind": "table",
+  "lines": [
+   {
+    "insurer": "Proton Drive Assurance",
+    "insured_name": "Wattle Packaging Trading Sdn. Bhd.",
+    "product_line": "Burglary",
+    "industry_label": "Logistics & Transport",
+    "premium": "6,200",
+    "limit": "2,000,000",
+    "deductible": "5,000",
+    "effective_date": "2026-12-06"
+   },
+   {
+    "insurer": "Durian Shield Insurance",
+    "insured_name": "Wattle Packaging Trading Sdn. Bhd.",
+    "product_line": "Burglary",
+    "industry_label": "Logistics & Transport",
+    "premium": "5,700",
+    "limit": "2,000,000",
+    "deductible": "1,000",
+    "effective_date": "2026-11-13"
+   },
+   {
+    "insurer": "Batik Pattern Underwriters",
+    "insured_name": "Wattle Packaging Trading Sdn Bhd",
+    "product_line": "Burglary",
+    "industry_label": "Logistics & Transport",
+    "premium": "5,500",
+    "limit": "1,000,000",
+    "deductible": "1,000",
+    "effective_date": "2026-07-02"
+   },
+   {
+    "insurer": "Kinabalu Peak Mutual",
+    "insured_name": "Wattle Packaging Trading Sdn. Bhd.",
+    "product_line": "Burglary",
+    "industry_label": "Logistics & Transport",
+    "premium": "5,400",
+    "limit": "1,000,000",
+    "deductible": "5,000",
+    "effective_date": "2026-10-19"
+   }
+  ]
+ }
 }

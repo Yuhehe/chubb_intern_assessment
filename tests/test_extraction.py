@@ -116,7 +116,7 @@ def test_same_cover_from_several_insurers_is_fine_in_a_roundup():
 
 def test_patterns_agree_with_a_correct_answer():
     compared, differences = compare(answer(), read_with_patterns(TEXT))
-    assert compared == 24 and differences == []
+    assert compared == 26 and differences == []
 
 
 def test_patterns_catch_swapped_policy_numbers_and_dates():

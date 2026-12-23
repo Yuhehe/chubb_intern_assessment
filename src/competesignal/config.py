@@ -20,7 +20,9 @@ class Paths(_Section):
 
 
 class LLMSettings(_Section):
-    model: str
+    read_model: str
+    reread_model: str
+    write_model: str
     reasoning_effort: str | None = None
     max_tokens: int = Field(gt=0)
     timeout_seconds: float = Field(gt=0)

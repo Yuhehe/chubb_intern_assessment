@@ -60,7 +60,8 @@ class LLMResult[T: BaseModel]:
 
 
 class LLMClient:
-    def __init__(self, settings: LLMSettings, cache_dir: Path, usage_log: Path):
+    def __init__(self, model: str, settings: LLMSettings, cache_dir: Path, usage_log: Path):
+        self.model = model
         self.settings = settings
         self.cache_dir = cache_dir
         self.usage_log = usage_log
@@ -81,7 +82,7 @@ class LLMClient:
         `check` raises ValueError for an answer that fits the schema but is still wrong.
         """
         request = {
-            "model": self.settings.model,
+            "model": self.model,
             "messages": [
                 {"role": "system", "content": system},
                 {"role": "user", "content": content},
@@ -122,7 +123,7 @@ class LLMClient:
             choice = response.choices[0]
             text = choice.message.content or ""
             usage = {
-                "model": self.settings.model,
+                "model": self.model,
                 "cached": False,
                 "input_tokens": response.usage.prompt_tokens,
                 "output_tokens": response.usage.completion_tokens,
@@ -176,16 +177,16 @@ class LLMClient:
             return list(zip(items, pool.map(attempt, items), strict=True))
 
     def _require_credentials(self) -> None:
-        check = litellm.validate_environment(self.settings.model)
+        check = litellm.validate_environment(self.model)
         missing = check["missing_keys"]
         # A key left blank in .env counts as missing.
-        if self.settings.model.startswith("anthropic/") and not (
+        if self.model.startswith("anthropic/") and not (
             os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
         ):
             missing = ["ANTHROPIC_API_KEY"]
         if missing:
             raise MissingCredentialsError(
-                f"No API key for {self.settings.model}. "
+                f"No API key for {self.model}. "
                 f"Copy .env.example to .env and set {' or '.join(missing)}."
             )
 
@@ -198,7 +199,7 @@ class LLMClient:
             "task": task,
             "item": item,
             "status": status,
-            "model": self.settings.model,
+            "model": self.model,
             **details,
         }
         with self._log_lock:

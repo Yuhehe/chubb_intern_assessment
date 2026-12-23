@@ -67,8 +67,9 @@ class ReadingSummary(BaseModel):
     found: int
     selected: int
     read: int
+    reread: int
     failures: list[str]
-    cost: StepCost
+    costs: list[StepCost]
 
 
 def write_report(

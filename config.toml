@@ -6,13 +6,18 @@ cache_dir = ".cache/llm"
 output_dir = "output"
 
 [llm]
-# LiteLLM model name: "<provider>/<model>". Changing provider only needs a change here and a key in .env.
-model = "anthropic/claude-opus-5-5"
+# LiteLLM model names: "<provider>/<model>". Another provider also needs its key in .env.
+# Reads every document. As accurate as the larger model on our test set, at about 4% of the cost.
+read_model = "anthropic/claude-haiku-5-5"
+# Reads a document again when the first answer fails a check.
+reread_model = "anthropic/claude-opus-5-5"
+# Writes the conclusions.
+write_model = "anthropic/claude-opus-5-5"
 reasoning_effort = "medium"
 max_tokens = 16000
 timeout_seconds = 600
 # Extra attempts after a temporary error or an answer that does not fit the schema.
-max_retries = 3
+max_retries = 6
 max_concurrency = 8
 
 [comparison]

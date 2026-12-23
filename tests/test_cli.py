@@ -101,7 +101,7 @@ def test_full_run_writes_a_page_with_filled_in_figures(project, fake_claude):
 
     (project / "competitor_docs" / "hk" / "someone_new" / "quote.png").unlink()
     (project / "competitor_docs" / "hk" / "someone_new" / "quote.txt").write_text(
-        " ".join(str(value) for value in line.values()), encoding="utf-8"
+        " | ".join(str(value) for value in line.values()), encoding="utf-8"
     )
     workbook = next(ROOT.glob("*.xlsx"))
     shutil.copy(workbook, project)
@@ -114,3 +114,11 @@ def test_full_run_writes_a_page_with_filled_in_figures(project, fake_claude):
     page = (project / "output" / "report.html").read_text(encoding="utf-8")
     assert "34,010 lines" in page
     assert "Someone New" in page and "<b>Jade" not in page
+
+
+def test_a_doubtful_answer_is_read_again_by_the_larger_model(project, fake_claude, capsys):
+    (project / "competitor_docs" / "hk" / "someone_new" / "quote.png").unlink()
+    fake_claude.answer(EMPTY_ANSWER)
+    assert main(["--config", str(project / "config.toml"), "extract"]) == 0
+    assert [r["model"] for r in fake_claude.requests] == ["claude-haiku-5-5", "claude-opus-5-5"]
+    assert "Read doubtful documents again: 1 calls" in capsys.readouterr().out
