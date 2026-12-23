@@ -5,22 +5,16 @@ Both sides are compared before tax: our `net_premium` with the competitors' `pre
 adjusted for how competitors price the client's industry.
 """
 
-from dataclasses import dataclass, field
-
+import numpy as np
 import pandas as pd
 from pydantic import BaseModel
 
+from competesignal.bind_rates import BindRate, bind_rates
 from competesignal.config import ComparisonSettings
 from competesignal.master import OPEN_STATUSES
+from competesignal.metrics import Metric, Metrics, difference, slug
 
 GROUP = ["country", "product_line"]
-
-
-class Metric(BaseModel):
-    id: str
-    description: str
-    value: float | str
-    text: str  # The value as shown to a reader
 
 
 class Position(BaseModel):
@@ -66,35 +60,30 @@ class Check(BaseModel):
         return self.dearer < self.cheaper
 
 
+class BenchmarkTest(BaseModel):
+    """Typical error of the benchmark on competitor premiums.
+
+    Much better on seen than on unseen premiums would mean that it only fits this sample.
+    """
+
+    seen: float | None
+    unseen: float | None  # Each document is left out in turn
+    unseen_without_industry: float | None
+    unseen_shuffled_industries: float | None
+
+
 class Comparison(BaseModel):
     positions: list[Position]
     bands: list[Band]
     checks: list[Check]
+    bind_rates: list[BindRate]
     industries: dict[str, float]
-    benchmark_error: float | None
+    benchmark: BenchmarkTest | None
     metrics: list[Metric]
     our_lines: int
     compared_lines: int
     competitor_lines: int
     comparable_competitor_lines: int
-
-
-@dataclass
-class _Metrics:
-    items: list[Metric] = field(default_factory=list)
-
-    def add(self, id: str, description: str, value: float | str | None, text: str) -> None:
-        if value is not None:
-            self.items.append(Metric(id=id, description=description, value=value, text=text))
-
-    def count(self, id: str, description: str, value: int) -> None:
-        self.add(id, description, int(value), f"{int(value):,}")
-
-    def percent(self, id: str, description: str, value: float | None) -> None:
-        self.add(id, description, value, "" if value is None else f"{value:.1%}")
-
-    def money(self, id: str, description: str, value: float, currency: str) -> None:
-        self.add(id, description, value, f"{currency} {value:,.0f}")
 
 
 def band_labels(edges: list[float]) -> list[str]:
@@ -140,8 +129,9 @@ def compare(
         positions=positions,
         bands=_bands(compared, labels, settings.min_our_lines),
         checks=checks,
-        industries=_industry_factors(usable, settings),
-        benchmark_error=_benchmark_error(usable, settings) if len(compared) else None,
+        bind_rates=bind_rates(lines, settings),
+        industries=_levels_and_factors(usable, settings)[1].to_dict(),
+        benchmark=_test_benchmark(usable, settings) if len(compared) else None,
         metrics=[],
         our_lines=len(lines),
         compared_lines=len(compared),
@@ -159,53 +149,95 @@ def _add_benchmark(
 ) -> pd.DataFrame:
     """Add what competitors would charge for each of our lines.
 
-    The benchmark is the competitor median for the same country and product, times a factor for
+    The benchmark is the competitors' level for the same country and product, times a factor for
     the client's industry. There are too few competitor lines for a median per industry as well.
     """
-    medians = usable.groupby(group, as_index=False).agg(
+    levels, factors = _levels_and_factors(usable, settings, group)
+    segments = usable.groupby(group, as_index=False).agg(
         competitor_lines=("premium_net", "size"), competitor_median=("premium_net", "median")
     )
-    medians["enough_data"] = medians["competitor_lines"] >= settings.min_competitor_lines
-    lines = ours.merge(medians, on=group, how="left", validate="many_to_one")
+    segments["enough_data"] = segments["competitor_lines"] >= settings.min_competitor_lines
+    segments = segments.merge(levels.rename("competitor_level").reset_index(), on=group)
+    lines = ours.merge(segments, on=group, how="left", validate="many_to_one")
     lines["enough_data"] = lines["enough_data"].eq(True)
-    factors = lines["industry_label"].map(_industry_factors(usable, settings, group))
-    lines["competitor_benchmark"] = lines["competitor_median"] * factors.fillna(1.0)
+    lines["competitor_benchmark"] = lines["competitor_level"] * _factor(lines, factors)
     lines["gap"] = lines["net_premium"] / lines["competitor_benchmark"] - 1
     lines["bound"] = lines["status"].eq("Bound")
     lines["open"] = lines["status"].isin(OPEN_STATUSES)
     return lines
 
 
-def _industry_factors(
+_SETTLED = 0.001  # Stop when no factor moves by more than about 0.1%
+_MAX_ROUNDS = 10
+
+
+def _levels_and_factors(
     usable: pd.DataFrame, settings: ComparisonSettings, group=GROUP
-) -> dict[str, float]:
-    """How competitors price each industry against their median for the country and product."""
-    segments = usable.groupby(group)["premium_net"]
-    enough = segments.transform("size") >= settings.min_competitor_lines
-    relative = (usable["premium_net"] / segments.transform("median"))[enough]
-    by_industry = relative.groupby(usable["industry_label"])
-    counts = by_industry.size()
-    return by_industry.median()[counts >= settings.min_industry_lines].to_dict()
+) -> tuple[pd.Series, pd.Series]:
+    """Split competitor premiums into a level per country and product and a factor per industry.
 
-
-def _benchmark_error(usable: pd.DataFrame, settings: ComparisonSettings) -> float | None:
-    """How far the benchmark is from a competitor premium it has not seen (median, in %).
-
-    Each document is left out in turn and its premiums are predicted from all the others.
+    A plain median moves with the industries that happen to be in a few documents. So each premium
+    is divided by its industry's factor before the median is taken. Levels and factors depend on
+    each other and are worked out in turn until they settle (median polish).
     """
-    errors = []
-    for _, held_out in usable.groupby("source_file"):
-        rest = usable.drop(held_out.index)
-        predicted = _add_benchmark(
-            held_out[[*GROUP, "industry_label"]].assign(
-                net_premium=held_out["premium_net"], status=""
-            ),
-            rest,
-            settings,
+    keys = [usable[column] for column in group]
+    premium = usable["premium_net"]
+    enough = premium.groupby(keys).transform("size") >= settings.min_competitor_lines
+    counts = usable.loc[enough, "industry_label"].value_counts()
+    # An industry with too few lines keeps the factor 1.
+    factors = pd.Series(1.0, index=sorted(counts.index[counts >= settings.min_industry_lines]))
+    for _ in range(_MAX_ROUNDS if len(factors) else 0):
+        adjusted = premium / _factor(usable, factors)
+        relative = (premium / adjusted.groupby(keys).transform("median"))[enough]
+        updated = relative.groupby(usable["industry_label"]).median()[factors.index]
+        updated /= np.exp(np.log(updated).mean())  # The factors are around 1 on average.
+        change = np.log(updated / factors).abs().max()
+        factors = updated
+        if change < _SETTLED:
+            break
+    return (premium / _factor(usable, factors)).groupby(keys).median(), factors
+
+
+def _factor(lines: pd.DataFrame, factors: pd.Series) -> pd.Series:
+    return lines["industry_label"].map(factors).fillna(1.0)
+
+
+def _test_benchmark(usable: pd.DataFrame, settings: ComparisonSettings) -> BenchmarkTest:
+    """How far the benchmark is from competitor premiums, seen and unseen (median, in %)."""
+    seen = _add_benchmark(_as_ours(usable), usable, settings)
+    # Give each document the industry of another one. If the factors only fitted chance, the
+    # benchmark would predict these premiums as well as the real ones.
+    industries = usable.drop_duplicates("source_file").set_index("source_file")["industry_label"]
+    order = np.random.default_rng(0).permutation(len(industries))
+    mixed_up = dict(zip(industries.index, industries.iloc[order], strict=True))
+    shuffled = usable.assign(industry_label=usable["source_file"].map(mixed_up))
+    no_industry = settings.model_copy(update={"min_industry_lines": len(usable) + 1})
+    return BenchmarkTest(
+        seen=_typical_error(seen),
+        unseen=_unseen_error(usable, settings),
+        unseen_without_industry=_unseen_error(usable, no_industry),
+        unseen_shuffled_industries=_unseen_error(shuffled, settings),
+    )
+
+
+def _unseen_error(usable: pd.DataFrame, settings: ComparisonSettings) -> float | None:
+    """Leave out each document in turn and predict its premiums from all the others."""
+    return _typical_error(
+        pd.concat(
+            _add_benchmark(_as_ours(held_out), usable.drop(held_out.index), settings)
+            for _, held_out in usable.groupby("source_file")
         )
-        errors.append(predicted.loc[predicted["enough_data"], "gap"].abs())
-    every = pd.concat(errors)
-    return float(every.median()) if len(every) else None
+    )
+
+
+def _as_ours(usable: pd.DataFrame) -> pd.DataFrame:
+    lines = usable[[*GROUP, "industry_label"]]
+    return lines.assign(net_premium=usable["premium_net"], status="")
+
+
+def _typical_error(predicted: pd.DataFrame) -> float | None:
+    errors = predicted.loc[predicted["enough_data"], "gap"].abs()
+    return float(errors.median()) if len(errors) else None
 
 
 def _checks(
@@ -309,10 +341,12 @@ def _describe(
     settings: ComparisonSettings,
 ) -> list[Metric]:
     """Every figure that a conclusion may refer to."""
-    metrics = _Metrics()
+    metrics = Metrics()
     metrics.count("our_lines", "our coverage lines", len(lines))
     metrics.count("compared_lines", "our lines with a competitor benchmark", len(compared))
     metrics.percent("bind_all", "our bind rate, all lines", float(lines["bound"].mean()))
+    for view in comparison.bind_rates[1:]:
+        metrics.percent(f"bind.{slug(view.name)}", f"another way to count: {view.name}", view.rate)
     for number, label in enumerate(labels, start=1):
         metrics.add(f"band{number}", f"name of price band {number}", label, label)
 
@@ -345,7 +379,7 @@ def _describe(
     metrics.percent(
         "benchmark_error",
         "typical error of the benchmark on competitor premiums it has not seen",
-        comparison.benchmark_error,
+        comparison.benchmark.unseen if comparison.benchmark else None,
     )
     tested = [check for check in comparison.checks if check.holds is not None]
     metrics.count("checks", "ways of looking at the data that were tested", len(tested))
@@ -356,29 +390,29 @@ def _describe(
     )
     for industry, factor in comparison.industries.items():
         metrics.add(
-            f"industry.{_slug(industry)}.factor",
-            f"{industry}: how competitors price it against their median",
+            f"industry.{slug(industry)}.factor",
+            f"{industry}: how competitors price it against the average industry",
             factor - 1,
-            _difference(factor - 1),
+            difference(factor - 1),
         )
 
     for position in comparison.positions:
         if not position.enough_data:
             continue
-        id = f"position.{position.country}.{_slug(position.product_line)}"
+        id = f"position.{position.country}.{slug(position.product_line)}"
         name = f"{position.country} {position.product_line}"
         metrics.add(
             f"{id}.gap",
             f"{name}: our typical price against competitors, allowing for industry",
             position.gap,
-            _difference(position.gap),
+            difference(position.gap),
         )
         metrics.money(
             f"{id}.ours", f"{name}: our median premium", position.our_median, position.currency
         )
         metrics.money(
             f"{id}.theirs",
-            f"{name}: competitor median premium",
+            f"{name}: competitor median premium, before allowing for industry",
             position.competitor_median,
             position.currency,
         )
@@ -387,7 +421,7 @@ def _describe(
 
     scopes = [("all", "all compared lines", compared)]
     for column in ("product_line", "country", "sme_size_band", "industry_label", "channel"):
-        scopes += [(_slug(name), name, group) for name, group in compared.groupby(column)]
+        scopes += [(slug(name), name, group) for name, group in compared.groupby(column)]
     for scope, name, group in scopes:
         for number, band in enumerate(_bands(group, labels, settings.min_our_lines), start=1):
             id, where = f"{scope}.band{number}", f"{name}, {band.label}"
@@ -401,11 +435,3 @@ def _describe(
                     band.bind_rate_closed,
                 )
     return metrics.items
-
-
-def _difference(gap: float) -> str:
-    return f"{abs(gap):.1%} {'dearer' if gap > 0 else 'cheaper'}"
-
-
-def _slug(name: str) -> str:
-    return "_".join("".join(c if c.isalnum() else " " for c in name.lower()).split())

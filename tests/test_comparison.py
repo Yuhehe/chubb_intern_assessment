@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -11,6 +12,7 @@ SETTINGS = ComparisonSettings(
     min_our_lines=2,
     price_bands=[-0.1, 0.1, 0.3],
     review_above=0.1,
+    match_days=30,
     as_of="2026-12-23",
 )
 
@@ -88,7 +90,7 @@ def test_figures_are_filled_in_by_code():
     comparison, _ = compare(*data(), SETTINGS)
     answer = insights("We have {{our_lines}} lines.")
     check_figures(answer, {metric.id for metric in comparison.metrics})
-    assert fill_figures(answer, comparison).findings[0].evidence == "We have 7 lines."
+    assert fill_figures(answer, comparison.metrics).findings[0].evidence == "We have 7 lines."
 
 
 def test_benchmark_allows_for_the_industry():
@@ -134,3 +136,83 @@ def test_quotes_that_are_still_valid_come_first():
     assert review["net_premium"].tolist() == [150, 160]  # The dearer one has expired
     texts = {metric.id: metric.text for metric in comparison.metrics}
     assert (texts["review_valid"], texts["review_expired"]) == ("1", "1")
+
+
+def test_bind_rate_is_counted_in_every_way():
+    ours, competitors = data()
+    ours = ours[ours["country"] == "AU"].assign(
+        # Quote A holds a bound line and an open one that is still valid. B has expired.
+        quote_id=["A", "B", "C", "C", "D", "A"],
+        quote_valid_until=["2026-12-31", "2026-12-01", *["2026-12-31"] * 4],
+        status=["Bound", "Quoted", "Bound", "Bound", "Lapsed", "Quoted"],
+    )
+    comparison, _ = compare(ours, competitors, SETTINGS)
+    found = {view.name: (view.accepted, view.total) for view in comparison.bind_rates}
+    assert found == {
+        "Coverage lines, all": (3, 6),
+        "Coverage lines, bound or lapsed only": (3, 4),
+        "Coverage lines, expired ones count as lost": (3, 5),
+        "Quotes with at least one line bound": (2, 4),
+        "Quotes with at least one line bound, no line still open": (1, 2),
+        "Quotes with every line bound": (1, 4),
+        "Premium, before tax": (None, None),
+    }
+    premium = comparison.bind_rates[-1]
+    assert premium.by_country["AU"] == pytest.approx((80 + 100 + 105) / 680)
+    lines = comparison.bind_rates[0]
+    # Cheaper: 80 and 85. Close: 100 and 105. Dearer: 150 and 160.
+    assert (lines.cheaper, lines.close, lines.dearer) == (0.5, 1.0, 0.0)
+
+
+LEVEL = {"AU": 100.0, "HK": 200.0}
+FACTOR = {"IT": 0.78, "Finance": 0.83, "Retail": 0.95, "Health": 1.05, "Food": 1.1, "Build": 1.29}
+
+
+def competitor_sample(counts):
+    """Premiums made from the levels and factors above, with some chance added."""
+    rows = [
+        (country, industry)
+        for country, numbers in counts.items()
+        for industry, number in zip(FACTOR, numbers, strict=True)
+        for _ in range(number)
+    ]
+    sample = pd.DataFrame(rows, columns=["country", "industry_label"])
+    return sample.assign(
+        product_line="Burglary",
+        premium_net=true_premium(sample)
+        * np.exp(np.random.default_rng(0).normal(0, 0.05, len(sample))),
+        limit=1000,
+        tax_basis="exclusive",
+        source_file=[f"{number}.pdf" for number in range(len(sample))],
+        price_is_comparable=True,
+    )
+
+
+def true_premium(lines):
+    return lines["country"].map(LEVEL) * lines["industry_label"].map(FACTOR)
+
+
+def test_benchmark_does_not_depend_on_the_mix_of_industries():
+    """Cheap industries are 70% of the HK documents and 30% of the AU ones."""
+    competitors = competitor_sample({"HK": [28, 24, 18, 12, 10, 8], "AU": [8, 10, 12, 18, 24, 28]})
+    medians = competitors.groupby("country")["premium_net"].median()
+    assert medians["HK"] / medians["AU"] < 1.8  # The plain medians are misled: the truth is 2.
+    ours, _ = data()
+    ours = ours.assign(country=["AU"] * 3 + ["HK"] * 4, industry_label=[*FACTOR, "IT"])
+    ours["net_premium"] = true_premium(ours)
+    comparison, _ = compare(ours, competitors, SETTINGS)
+    average = np.exp(np.log(list(FACTOR.values())).mean())
+    expected = {industry: factor / average for industry, factor in FACTOR.items()}
+    assert comparison.industries == pytest.approx(expected, rel=0.03)
+    assert [position.gap for position in comparison.positions] == pytest.approx([0, 0], abs=0.03)
+
+
+def test_benchmark_is_tested_on_documents_it_has_not_seen():
+    comparison, _ = compare(
+        data()[0], competitor_sample({"AU": [15] * 6, "HK": [15] * 6}), SETTINGS
+    )
+    test = comparison.benchmark
+    assert test.unseen == pytest.approx(test.seen, abs=0.01)  # Not just a fit to this sample
+    assert test.unseen < 0.05
+    assert test.unseen_without_industry > 0.1
+    assert test.unseen_shuffled_industries > 0.1

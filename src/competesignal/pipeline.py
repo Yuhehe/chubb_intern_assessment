@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from competesignal.clients import ClientView, study_clients
 from competesignal.comparison import Comparison, compare
 from competesignal.competitor_lines import build_lines, to_table
 from competesignal.config import Settings
@@ -29,6 +30,8 @@ READING = "reading.json"
 COMPETITOR_LINES = "competitor_lines.csv"
 COMPARISON = "comparison.json"
 REVIEW_LIST = "review_list.csv"
+CLIENTS = "clients.json"
+CLIENT_MATCHES = "client_matches.csv"
 INSIGHTS = "insights.json"
 INSIGHTS_COST = "insights_cost.json"
 REPORT = "report.html"
@@ -176,13 +179,44 @@ def run_compare(settings: Settings) -> None:
         rate = "too few" if band.bind_rate is None else f"{band.bind_rate:.1%}"
         print(f"  {band.label:<34} {band.lines:>6,} lines, bind rate {rate}")
     print(f"{len(review):,} open lines on the review list")
+    test = comparison.benchmark
+    if test and test.unseen is not None:
+        print(
+            f"Typical benchmark error: {test.unseen:.1%} on documents left out, "
+            f"{test.seen:.1%} on documents seen, {test.unseen_without_industry:.1%} without "
+            f"industry, {test.unseen_shuffled_industries:.1%} with industries shuffled"
+        )
+    print("The bind rate, counted in other ways:")
+    for view in comparison.bind_rates:
+        rate = "by country only" if view.rate is None else f"{view.rate:.1%}"
+        print(f"  {view.name:<56} {rate}")
+
+
+def run_clients(settings: Settings) -> None:
+    """Match clients by name and compare the quotes they accepted with those they declined."""
+    ours = load_master(settings.paths.master_data)
+    competitors = pd.read_csv(_input(settings, COMPETITOR_LINES))
+    view, matches = study_clients(ours, competitors, settings.comparison)
+    _output(settings, CLIENTS).write_text(view.model_dump_json(indent=1), encoding="utf-8")
+    matches.to_csv(_output(settings, CLIENT_MATCHES), index=False)
+    print("Same client and product: how often the accepted quote was the one with")
+    for term in view.terms:
+        print(
+            f"  {term.name:<38} {term.share:.1%}{'' if term.matters else '  no clear difference'}"
+        )
+    print(
+        f"{view.matched_lines:,} of our lines have a competitor price for the same client, "
+        f"from {view.matched_documents} documents"
+    )
 
 
 def run_insights(settings: Settings) -> None:
     """Let the LLM write conclusions from the figures."""
     comparison = _load(settings, COMPARISON, Comparison)
-    result = write_insights(make_client(settings, settings.llm.write_model), comparison)
-    insights = fill_figures(result.value, comparison)
+    clients = _load(settings, CLIENTS, ClientView)
+    client = make_client(settings, settings.llm.write_model)
+    result = write_insights(client, comparison, clients)
+    insights = fill_figures(result.value, [*comparison.metrics, *clients.metrics])
     _output(settings, INSIGHTS).write_text(insights.model_dump_json(indent=2), encoding="utf-8")
     cost = _step_cost("Write conclusions", [result])
     _output(settings, INSIGHTS_COST).write_text(cost.model_dump_json(indent=2), encoding="utf-8")
@@ -197,6 +231,7 @@ def run_report(settings: Settings) -> None:
         path,
         insights=_load(settings, INSIGHTS, Insights),
         comparison=_load(settings, COMPARISON, Comparison),
+        clients=_load(settings, CLIENTS, ClientView),
         review=pd.read_csv(_input(settings, REVIEW_LIST)),
         competitors=pd.read_csv(_input(settings, COMPETITOR_LINES)),
         reading=reading,
@@ -230,6 +265,7 @@ STEPS = {
     "extract": run_extract,
     "normalize": run_normalize,
     "compare": run_compare,
+    "clients": run_clients,
     "insights": run_insights,
     "report": run_report,
 }

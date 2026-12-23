@@ -103,6 +103,35 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </table>
 </div>
 
+<h2>What the same client accepted</h2>
+<p class="muted">Two quotes to one client for one product, one accepted and one lapsed: how often the accepted one was the one named here. 50% means it made no difference. The accepted quote was on average {{ (clients.price_difference or 0)|abs|percent }} {{ "cheaper" if (clients.price_difference or 0) < 0 else "dearer" }}.</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>The accepted quote was the one with</th><th class="num">How often</th><th class="num">95% interval</th><th class="num">Comparisons</th><th>Makes a difference</th></tr></thead>
+  <tbody>
+  {% for heading, rows in (("", clients.terms), ("A lower price, by group of clients", clients.price_by_group)) %}
+  {% if heading %}<tr><th colspan="5">{{ heading }}</th></tr>{% endif %}
+  {% for term in rows %}
+  <tr><td>{{ term.name }}</td><td class="num">{{ term.share|percent }}</td><td class="num">{{ term.low|percent }} to {{ term.high|percent }}</td><td class="num">{{ "{:,}".format(term.needs) }}</td><td>{{ "Yes" if term.matters else "No clear difference" }}</td></tr>
+  {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Our price against a competitor's price for the same client</h2>
+<p class="muted">{{ "{:,}".format(clients.matched_lines) }} of our lines, {{ clients.matched_clients }} clients. A client is matched by name, country and industry. {{ clients.policy_documents }} competitor documents carry a policy number, so the client seems to have bought that cover. This does not mean our quote was lost: for {{ clients.policy_lines_also_ours }} of their {{ clients.policy_lines }} lines, a client of that name also bound the same product with us for an overlapping period.</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Our price</th><th class="num">Our bind rate</th><th class="num">Lines</th></tr></thead>
+  <tbody>
+  {% for band in clients.bands %}
+  <tr><td>{{ band.label|capitalize }}</td><td class="num">{{ "Too few lines" if band.bind_rate is none else band.bind_rate|percent }}</td><td class="num">{{ "{:,}".format(band.lines) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
 <h2>Our median price against competitors</h2>
 <p class="muted">Median difference, allowing for industry. Left of the line: we are cheaper. Right of the line: we are dearer.</p>
 <div class="panel scroll">
@@ -130,7 +159,10 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </div>
 
 <h2>Does the pattern hold?</h2>
-<p class="muted">Our bind rate when we are cheaper, close or dearer (more than {{ "%g"|format(review_above * 100) }}% either way), in different views of the data.{% if comparison.benchmark_error is not none %} On competitor premiums it has not seen, the benchmark is typically {{ comparison.benchmark_error|percent }} off.{% endif %}</p>
+<p class="muted">Our bind rate when we are cheaper, close or dearer (more than {{ "%g"|format(review_above * 100) }}% either way), in different views of the data.</p>
+{% if comparison.benchmark and comparison.benchmark.unseen is not none %}
+<p class="muted">How good is the benchmark? Each document is left out in turn and its premiums are predicted from the others. The typical error is {{ comparison.benchmark.unseen|percent }}, against {{ comparison.benchmark.seen|percent }} on premiums it has seen. Without the industry factor it is {{ comparison.benchmark.unseen_without_industry|percent }}. With the industries shuffled it is {{ comparison.benchmark.unseen_shuffled_industries|percent }}, so the factors are not chance.</p>
+{% endif %}
 <div class="panel scroll">
 <table>
   <thead><tr><th>View</th><th class="num">Cheaper</th><th class="num">Close</th><th class="num">Dearer</th><th class="num">Lines</th><th>Dearer binds less</th></tr></thead>
@@ -140,6 +172,24 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
     {% for rate in (check.cheaper, check.close, check.dearer) %}<td class="num">{{ "–" if rate is none else rate|percent }}</td>{% endfor %}
     <td class="num">{{ "{:,}".format(check.lines) }}</td>
     <td>{{ "Too few lines" if check.holds is none else ("Yes" if check.holds else "No") }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Ways to count the bind rate</h2>
+<p class="muted">One quote holds one to five coverage lines and many are still open, so the rate depends on what is counted. This page uses the first row unless it says otherwise.</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>What is counted</th><th class="num">Bound</th><th class="num">Out of</th><th class="num">Bind rate</th>{% for country in countries %}<th class="num">{{ country }}</th>{% endfor %}<th class="num">Cheaper</th><th class="num">Close</th><th class="num">Dearer</th></tr></thead>
+  <tbody>
+  {% for view in comparison.bind_rates %}
+  <tr><td>{{ view.name }}</td>
+    {% for count in (view.accepted, view.total) %}<td class="num">{{ "–" if count is none else "{:,}".format(count) }}</td>{% endfor %}
+    <td class="num">{{ "–" if view.rate is none else view.rate|percent }}</td>
+    {% for country in countries %}<td class="num">{{ view.by_country[country]|percent if country in view.by_country else "–" }}</td>{% endfor %}
+    {% for rate in (view.cheaper, view.close, view.dearer) %}<td class="num">{{ "–" if rate is none else rate|percent }}</td>{% endfor %}
+  </tr>
   {% endfor %}
   </tbody>
 </table>

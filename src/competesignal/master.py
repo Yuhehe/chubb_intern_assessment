@@ -17,6 +17,10 @@ QUOTE_COLUMNS = [
     "industry_label",
     "quote_valid_until",
     "assigned_sales_rep",
+    "period_of_insurance_from",
+    "renewal_flag",
+    "payment_term",
+    "discount_scheme",
 ]
 COVERAGE_COLUMNS = [
     "coverage_id",

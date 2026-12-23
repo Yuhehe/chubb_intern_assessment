@@ -8,6 +8,7 @@ import pandas as pd
 from jinja2 import Environment, PackageLoader, StrictUndefined
 from pydantic import BaseModel
 
+from competesignal.clients import ClientView
 from competesignal.comparison import Comparison
 from competesignal.insights import Insights
 from competesignal.product_lines import OUR_PRODUCT_LINES
@@ -79,6 +80,7 @@ def write_report(
     *,
     insights: Insights,
     comparison: Comparison,
+    clients: ClientView,
     review: pd.DataFrame,
     competitors: pd.DataFrame,
     reading: ReadingSummary,
@@ -94,6 +96,7 @@ def write_report(
         created=datetime.now().strftime("%d %B %Y, %H:%M"),
         insights=insights,
         comparison=comparison,
+        clients=clients,
         reading=reading,
         costs=costs,
         review_above=review_above,
