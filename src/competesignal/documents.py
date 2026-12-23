@@ -52,10 +52,10 @@ def read_document(root: Path, path: Path) -> Document:
 
 
 def pick_sample(documents: list[Document], size: int) -> list[Document]:
-    """A repeatable sample that takes turns between file types and top folders."""
-    groups: dict[tuple[str, str], list[Document]] = {}
+    """A repeatable sample that takes turns between scans, file types and top folders."""
+    groups: dict[tuple[str, str, str], list[Document]] = {}
     for document in documents:
-        key = (document.path.suffix.lower(), document.name.split("/")[0])
+        key = (document.method, document.path.suffix.lower(), document.name.split("/")[0])
         groups.setdefault(key, []).append(document)
     turns = zip_longest(*groups.values())
     mixed = [document for turn in turns for document in turn if document is not None]

@@ -4,7 +4,7 @@ import tomllib
 from pathlib import Path
 
 from dotenv import load_dotenv
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 
 class _Section(BaseModel):
@@ -28,9 +28,24 @@ class LLMSettings(_Section):
     max_concurrency: int = Field(gt=0)
 
 
+class ComparisonSettings(_Section):
+    min_competitor_lines: int = Field(gt=0)
+    min_our_lines: int = Field(gt=0)
+    price_bands: list[float] = Field(min_length=1)
+    review_above: float = Field(ge=0)
+
+    @field_validator("price_bands")
+    @classmethod
+    def _in_order(cls, edges: list[float]) -> list[float]:
+        if edges != sorted(set(edges)) or edges[0] <= -1:
+            raise ValueError("price_bands must rise, and start above -1")
+        return edges
+
+
 class Settings(_Section):
     paths: Paths
     llm: LLMSettings
+    comparison: ComparisonSettings
 
 
 def load_settings(config_path: Path) -> Settings:

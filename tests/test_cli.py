@@ -1,3 +1,4 @@
+import json
 import shutil
 
 import pytest
@@ -65,12 +66,51 @@ def test_extract_reports_unreadable_files_and_empty_answers(project, fake_claude
     assert main(["--config", str(project / "config.toml"), "extract"]) == 0
     output = capsys.readouterr().out
     assert "FAILED hk/broken.docx" in output
-    assert "Review hk/someone_new/quote.txt: no coverage lines found" in output
-    assert "1 scans are not read yet" in output
+    assert "FAILED hk/someone_new/quote.png: the answer could not be checked" in output
     saved = (project / "output" / "extractions.jsonl").read_text().splitlines()
     assert len(saved) == 1
 
 
 def test_compare_needs_an_extraction_first(project, capsys):
     assert main(["--config", str(project / "config.toml"), "compare-extraction"]) == 1
-    assert "Run `competesignal extract` first" in capsys.readouterr().err
+    assert "Run the earlier steps first" in capsys.readouterr().err
+
+
+def test_full_run_writes_a_page_with_filled_in_figures(project, fake_claude):
+    line = {
+        "insurer": "Someone New",
+        "insured_name": "<b>Jade</b> Foods",
+        "broker_name": "",
+        "country": "HK",
+        "industry_text": "cafe",
+        "industry_label": "Food & Beverage Service",
+        "product_text": "Fire",
+        "product_line": "Property / Fire",
+        "currency": "HKD",
+        "premium": "HKD 10,000",
+        "premium_tax": "not_stated",
+        "limit": "HKD 5,000",
+        "deductible": "HKD 100",
+        "effective_date": "2026-10-01",
+        "expiry_date": "",
+    }
+    finding = {"title": "T", "evidence": "{{our_lines}} lines", "action": "A", "limits": "L"}
+    fake_claude.answer(json.dumps({**json.loads(EMPTY_ANSWER), "lines": [line]}))
+    fake_claude.answer(json.dumps({"headline": "H 42", "findings": [finding]}))  # Typed a figure
+    fake_claude.answer(json.dumps({"headline": "H", "findings": [finding]}))
+
+    (project / "competitor_docs" / "hk" / "someone_new" / "quote.png").unlink()
+    (project / "competitor_docs" / "hk" / "someone_new" / "quote.txt").write_text(
+        " ".join(str(value) for value in line.values()), encoding="utf-8"
+    )
+    workbook = next(ROOT.glob("*.xlsx"))
+    shutil.copy(workbook, project)
+    config = project / "config.toml"
+    text = config.read_text().replace("min_competitor_lines = 5", "min_competitor_lines = 1")
+    config.write_text(text)
+
+    assert main(["--config", str(config), "run"]) == 0
+    assert "An earlier answer was rejected" in json.dumps(fake_claude.requests[-1])
+    page = (project / "output" / "report.html").read_text(encoding="utf-8")
+    assert "34,010 lines" in page
+    assert "Someone New" in page and "<b>Jade" not in page

@@ -4,9 +4,20 @@ from pathlib import Path
 
 import pandas as pd
 
+from competesignal.industries import Industry
 from competesignal.product_lines import DEFINITIONS, OUR_PRODUCT_LINES
 
-QUOTE_COLUMNS = ["quote_id", "country", "currency", "sme_size_band", "channel", "industry_label"]
+QUOTE_COLUMNS = [
+    "quote_id",
+    "insured_name",
+    "country",
+    "currency",
+    "sme_size_band",
+    "channel",
+    "industry_label",
+    "quote_valid_until",
+    "assigned_sales_rep",
+]
 COVERAGE_COLUMNS = [
     "coverage_id",
     "quote_id",
@@ -73,6 +84,12 @@ def definition_mismatches(lines: pd.DataFrame) -> list[str]:
         if set(group["coverage_description"]) != expected:
             mismatches.append(str(product))
     return mismatches
+
+
+def unknown_industries(lines: pd.DataFrame) -> list[str]:
+    """Industry labels in the master data that the LLM is not offered."""
+    known = {industry.value for industry in Industry}
+    return sorted(set(lines["industry_label"].dropna()) - known)
 
 
 def baseline(lines: pd.DataFrame, by: list[str]) -> pd.DataFrame:

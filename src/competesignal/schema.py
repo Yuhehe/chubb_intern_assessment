@@ -95,5 +95,7 @@ class CompetitorLine(BaseModel):
     raw_expiry_date: str | None = None
     raw_renewal_due_date: str | None = None
 
+    # A line can need review, for example for a date, and still have a sound price.
+    price_is_comparable: bool = False
     check_status: CheckStatus = CheckStatus.NEEDS_REVIEW
     check_notes: list[str] = Field(default_factory=list)

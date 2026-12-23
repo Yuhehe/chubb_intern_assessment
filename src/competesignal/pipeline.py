@@ -1,0 +1,234 @@
+"""The steps of the pipeline. Each one reads files and writes files, so it can run on its own."""
+
+from pathlib import Path
+
+import pandas as pd
+
+from competesignal.comparison import Comparison, compare
+from competesignal.competitor_lines import build_lines, to_table
+from competesignal.config import Settings
+from competesignal.documents import find_files, pick_sample, read_document
+from competesignal.extraction import (
+    Extraction,
+    evidence_for,
+    extract_document,
+    find_problems,
+    load_extractions,
+    save_extractions,
+)
+from competesignal.insights import Insights, fill_figures, write_insights
+from competesignal.llm import LLMClient, LLMError, LLMResult
+from competesignal.master import baseline, definition_mismatches, load_master, unknown_industries
+from competesignal.regex_check import compare as compare_with_patterns
+from competesignal.regex_check import read_with_patterns
+from competesignal.report import ReadingSummary, StepCost, write_report
+
+EXTRACTIONS = "extractions.jsonl"
+READING = "reading.json"
+COMPETITOR_LINES = "competitor_lines.csv"
+COMPARISON = "comparison.json"
+REVIEW_LIST = "review_list.csv"
+INSIGHTS = "insights.json"
+INSIGHTS_COST = "insights_cost.json"
+REPORT = "report.html"
+
+
+def run_baseline(settings: Settings) -> None:
+    """Our own bind rate and premium for each product line and country."""
+    ours = load_master(settings.paths.master_data)
+    mismatches = definition_mismatches(ours)
+    if mismatches:
+        print(f"Warning: description differs from our definition: {', '.join(mismatches)}")
+    if unknown_industries(ours):
+        print(f"Warning: industries not known to the LLM: {', '.join(unknown_industries(ours))}")
+    for name, by in {
+        "baseline_by_product.csv": ["product_line"],
+        "baseline_by_country_product.csv": ["country", "product_line"],
+    }.items():
+        table = baseline(ours, by)
+        table.to_csv(_output(settings, name), index=False)
+        print(f"{table.round(3).to_string(index=False)}\n")
+
+
+def run_extract(settings: Settings, sample: int | None = None) -> None:
+    """Read the competitor documents with the LLM."""
+    root = settings.paths.competitor_docs
+    documents, failures = [], []
+    files = find_files(root)
+    for path in files:
+        try:
+            documents.append(read_document(root, path))
+        except Exception as error:  # noqa: BLE001 - an unreadable file must not stop the rest
+            failures.append(f"{path.relative_to(root).as_posix()}: {error}")
+    if sample:
+        documents = pick_sample(documents, sample)
+    print(f"Reading {len(documents)} of {len(files)} documents")
+
+    client = make_client(settings)
+    extractions, results = [], []
+    for document, result in client.ask_many(documents, lambda d: extract_document(client, d)):
+        if isinstance(result, Exception):
+            failures.append(f"{document.name}: {result}")
+            continue
+        results.append(result)
+        try:
+            evidence = evidence_for(document)
+        except Exception as error:  # noqa: BLE001 - for example a damaged image
+            failures.append(f"{document.name}: the answer could not be checked: {error}")
+            continue
+        extractions.append(
+            Extraction(
+                source_file=document.name,
+                method=document.method,
+                model=result.model,
+                answer=result.value,
+                problems=find_problems(result.value, evidence),
+            )
+        )
+    for failure in failures:
+        print(f"  FAILED {failure}")
+    if not extractions:
+        raise LLMError("no document could be read")
+    save_extractions(extractions, _output(settings, EXTRACTIONS))
+    summary = ReadingSummary(
+        found=len(files),
+        selected=len(documents),
+        read=len(extractions),
+        failures=failures,
+        cost=_step_cost("Read documents", results),
+    )
+    _output(settings, READING).write_text(summary.model_dump_json(indent=2), encoding="utf-8")
+    lines = sum(len(extraction.answer.lines) for extraction in extractions)
+    print(f"{len(extractions)} documents read, {lines} coverage lines, {_price(summary.cost)}")
+
+
+def run_normalize(settings: Settings) -> None:
+    """Turn what was read into one table of competitor coverage lines."""
+    lines = build_lines(load_extractions(_input(settings, EXTRACTIONS)))
+    table = to_table(lines)
+    table.to_csv(_output(settings, COMPETITOR_LINES), index=False)
+    review = table[table["check_status"] == "needs_review"]
+    comparable = int(table["price_is_comparable"].sum())
+    print(f"{len(table)} lines, {comparable} with a comparable price, {len(review)} to review")
+    for row in review.itertuples():
+        print(f"  Review {row.source_file} line {row.line_no}: {row.check_notes}")
+
+
+def run_compare(settings: Settings) -> None:
+    """Compare our premiums with the competitors' and list the open quotes that are dearer."""
+    ours = load_master(settings.paths.master_data)
+    competitors = pd.read_csv(_input(settings, COMPETITOR_LINES))
+    comparison, review = compare(ours, competitors, settings.comparison)
+    if not comparison.compared_lines:
+        raise ValueError(
+            "no country and product line has enough competitor lines to compare. "
+            "Read more documents, or lower min_competitor_lines in config.toml."
+        )
+    _output(settings, COMPARISON).write_text(comparison.model_dump_json(indent=1), encoding="utf-8")
+    review.to_csv(_output(settings, REVIEW_LIST), index=False)
+    enough = sum(position.enough_data for position in comparison.positions)
+    print(
+        f"{enough} of {len(comparison.positions)} country and product groups have enough data, "
+        f"covering {comparison.compared_lines:,} of our {comparison.our_lines:,} lines"
+    )
+    for band in comparison.bands:
+        rate = "too few" if band.bind_rate is None else f"{band.bind_rate:.1%}"
+        print(f"  {band.label:<34} {band.lines:>6,} lines, bind rate {rate}")
+    print(f"{len(review):,} open lines on the review list")
+
+
+def run_insights(settings: Settings) -> None:
+    """Let the LLM write conclusions from the figures."""
+    comparison = _load(settings, COMPARISON, Comparison)
+    result = write_insights(make_client(settings), comparison)
+    insights = fill_figures(result.value, comparison)
+    _output(settings, INSIGHTS).write_text(insights.model_dump_json(indent=2), encoding="utf-8")
+    cost = _step_cost("Write conclusions", [result])
+    _output(settings, INSIGHTS_COST).write_text(cost.model_dump_json(indent=2), encoding="utf-8")
+    print(f"{insights.headline}\n{len(insights.findings)} findings, {_price(cost)}")
+
+
+def run_report(settings: Settings) -> None:
+    """Write the web page with conclusions, charts and tables."""
+    reading = _load(settings, READING, ReadingSummary)
+    path = _output(settings, REPORT)
+    write_report(
+        path,
+        insights=_load(settings, INSIGHTS, Insights),
+        comparison=_load(settings, COMPARISON, Comparison),
+        review=pd.read_csv(_input(settings, REVIEW_LIST)),
+        competitors=pd.read_csv(_input(settings, COMPETITOR_LINES)),
+        reading=reading,
+        costs=[reading.cost, _load(settings, INSIGHTS_COST, StepCost)],
+        review_above=settings.comparison.review_above,
+    )
+    print(f"Open {path}")
+
+
+def compare_extraction(settings: Settings) -> None:
+    """Compare the LLM's answers with an independent reading by fixed patterns."""
+    root = settings.paths.competitor_docs
+    documents = compared = 0
+    differences = []
+    for extraction in load_extractions(_input(settings, EXTRACTIONS)):
+        expected = read_with_patterns(read_document(root, root / extraction.source_file).text)
+        if expected is None:
+            continue
+        count, found = compare_with_patterns(extraction.answer, expected)
+        documents += 1
+        compared += count
+        differences += [f"{extraction.source_file}: {difference}" for difference in found]
+    print(f"{documents} documents, {compared} values compared, {len(differences)} differences")
+    for difference in differences:
+        print(f"  {difference}")
+
+
+# The full run, in order. The name is also the command that runs the step alone.
+STEPS = {
+    "baseline": run_baseline,
+    "extract": run_extract,
+    "normalize": run_normalize,
+    "compare": run_compare,
+    "insights": run_insights,
+    "report": run_report,
+}
+
+
+def make_client(settings: Settings) -> LLMClient:
+    return LLMClient(settings.llm, settings.paths.cache_dir, _output(settings, "llm_usage.jsonl"))
+
+
+def _output(settings: Settings, name: str) -> Path:
+    settings.paths.output_dir.mkdir(parents=True, exist_ok=True)
+    return settings.paths.output_dir / name
+
+
+def _input(settings: Settings, name: str) -> Path:
+    path = settings.paths.output_dir / name
+    if not path.is_file():
+        raise FileNotFoundError(f"{path} not found. Run the earlier steps first.")
+    return path
+
+
+def _load(settings: Settings, name: str, schema):
+    return schema.model_validate_json(_input(settings, name).read_text(encoding="utf-8"))
+
+
+def _step_cost(step: str, results: list[LLMResult]) -> StepCost:
+    return StepCost(
+        step=step,
+        model=results[0].model,
+        calls=len(results),
+        input_tokens=sum(result.input_tokens for result in results),
+        output_tokens=sum(result.output_tokens for result in results),
+        cost_usd=sum(result.cost_usd or 0 for result in results),
+        full_cost_usd=sum(result.full_cost_usd or 0 for result in results),
+        unpriced_calls=sum(result.full_cost_usd is None for result in results),
+    )
+
+
+def _price(cost: StepCost) -> str:
+    text = f"cost ${cost.cost_usd:.4f} (${cost.full_cost_usd:.4f} without cache)"
+    if cost.unpriced_calls:
+        text += f", not counting {cost.unpriced_calls} calls with no known price"
+    return text

@@ -22,7 +22,7 @@ from typing import Any
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 
 import litellm  # noqa: E402
-from pydantic import BaseModel, ValidationError  # noqa: E402
+from pydantic import BaseModel  # noqa: E402
 
 from competesignal.config import LLMSettings  # noqa: E402
 
@@ -56,6 +56,7 @@ class LLMResult[T: BaseModel]:
     input_tokens: int
     output_tokens: int
     cost_usd: float | None  # What this call cost now: 0 from cache, None if the price is unknown.
+    full_cost_usd: float | None  # What the answer cost when it was first produced.
 
 
 class LLMClient:
@@ -73,8 +74,12 @@ class LLMClient:
         system: str,
         content: str | list[dict[str, Any]],
         schema: type[T],
+        check: Callable[[T], None] | None = None,
     ) -> LLMResult[T]:
-        """Ask one question. `task` and `item` only label the usage log, for example a file name."""
+        """Ask one question. `task` and `item` only label the usage log, for example a file name.
+
+        `check` raises ValueError for an answer that fits the schema but is still wrong.
+        """
         request = {
             "model": self.settings.model,
             "messages": [
@@ -87,17 +92,19 @@ class LLMClient:
             request["reasoning_effort"] = self.settings.reasoning_effort
 
         cache_file = self.cache_dir / f"{_cache_key(request, schema)}.json"
-        cached = _read_cache(cache_file, schema)
+        cached = _read_cache(cache_file, schema, check)
         if cached:
             self._log(task, item, "cached", cached)
             return cached
 
         self._require_credentials()
+        messages = request_messages = request.pop("messages")
         for attempt in range(self.settings.max_retries + 1):
             last_attempt = attempt == self.settings.max_retries
             try:
                 response = litellm.completion(
                     **request,
+                    messages=messages,
                     response_format=schema,
                     timeout=self.settings.timeout_seconds,
                     num_retries=0,  # Retries are handled here so that each one is logged.
@@ -121,6 +128,7 @@ class LLMClient:
                 "output_tokens": response.usage.completion_tokens,
                 "cost_usd": _cost_usd(response),
             }
+            usage["full_cost_usd"] = usage["cost_usd"]
             if choice.finish_reason in ("length", "content_filter"):
                 reason = "cut off" if choice.finish_reason == "length" else "refused"
                 self._log(task, item, reason, usage)
@@ -128,12 +136,16 @@ class LLMClient:
             # LiteLLM can report "stop" for an answer that broke the schema, so always validate.
             try:
                 value = schema.model_validate_json(text)
-            except ValidationError as error:
+                if check:
+                    check(value)
+            except ValueError as error:  # Includes Pydantic's ValidationError
                 self._log(task, item, "invalid", usage)
                 if last_attempt:
                     raise LLMError(
                         f"{task} / {item}: the answer did not fit {schema.__name__}: {error}"
                     ) from error
+                correction = f"An earlier answer was rejected. Avoid this error:\n{error}"
+                messages = [*request_messages, {"role": "user", "content": correction}]
                 continue
 
             result = LLMResult(value=value, **usage)
@@ -201,16 +213,22 @@ def _cache_key(request: dict[str, Any], schema: type[BaseModel]) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
-def _read_cache[T: BaseModel](cache_file: Path, schema: type[T]) -> LLMResult[T] | None:
+def _read_cache[T: BaseModel](
+    cache_file: Path, schema: type[T], check: Callable[[T], None] | None
+) -> LLMResult[T] | None:
     try:
         saved = json.loads(cache_file.read_text(encoding="utf-8"))
+        value = schema.model_validate_json(saved["text"])
+        if check:
+            check(value)
         return LLMResult(
-            value=schema.model_validate_json(saved["text"]),
+            value=value,
             model=saved["model"],
             cached=True,
             input_tokens=saved["input_tokens"],
             output_tokens=saved["output_tokens"],
             cost_usd=0.0,
+            full_cost_usd=saved["cost_usd"],
         )
     except (FileNotFoundError, ValueError, KeyError):  # No entry, or a damaged one: ask again.
         return None

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompeteSignal: our prices against competitors</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f6f6f5; --surface: #ffffff; --text: #191919; --muted: #666666; --line: #e3e3e1;
+  --bar: #257de0; --cheaper: #257de0; --dearer: #ec4647;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #111111; --surface: #191919; --text: #efefef; --muted: #9c9c9c; --line: #333333;
+    --bar: #338ced; --cheaper: #338ced; --dearer: #eb6263;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 26px; line-height: 1.3; margin: 0 0 8px; text-wrap: balance; }
+h2 { font-size: 19px; margin: 40px 0 4px; }
+h3 { font-size: 16px; margin: 0 0 6px; }
+p { margin: 0 0 8px; }
+.muted { color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin-top: 12px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 20px; }
+.tiles .panel { margin: 0; }
+.tiles strong { display: block; font-size: 26px; line-height: 1.3; }
+dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; margin: 8px 0 0; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.scroll { overflow: auto; max-height: 520px; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+th { color: var(--muted); font-weight: 500; }
+.scroll thead th { position: sticky; top: 0; background: var(--surface); }
+.data td { white-space: nowrap; }
+.num { text-align: right; }
+.track { display: block; height: 16px; min-width: 160px; }
+.track i { display: block; height: 100%; min-width: 2px; background: var(--bar); border-radius: 0 4px 4px 0; }
+.gap { display: grid; grid-template-columns: 1fr 1fr; height: 14px; min-width: 110px; }
+.gap span { display: flex; }
+.gap span:first-child { justify-content: flex-end; border-right: 1px solid var(--muted); }
+.gap i { display: block; min-width: 2px; }
+.gap .cheaper { background: var(--cheaper); border-radius: 4px 0 0 4px; }
+.gap .dearer { background: var(--dearer); border-radius: 0 4px 4px 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; align-items: center; }
+select, input { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+#tip { position: fixed; display: none; pointer-events: none; max-width: 300px; background: var(--text); color: var(--surface); padding: 6px 10px; border-radius: 6px; font-size: 13px; z-index: 5; }
+</style>
+</head>
+<body>
+<main>
+<h1>{{ insights.headline }}</h1>
+<p class="muted">Our quotes against competitor documents, all premiums before tax. Created {{ created }}.</p>
+{% if reading.read < reading.found %}
+<p><strong>Partial result:</strong> {{ reading.read }} of {{ reading.found }} competitor documents were read for this page, so the benchmarks may still change.</p>
+{% endif %}
+
+<div class="tiles">
+  <div class="panel">Competitor documents read<strong>{{ reading.read }} of {{ reading.found }}</strong><span class="muted">{{ comparison.competitor_lines }} coverage lines</span></div>
+  <div class="panel">Our lines with a benchmark<strong>{{ "{:,}".format(comparison.compared_lines) }}</strong><span class="muted">of {{ "{:,}".format(comparison.our_lines) }}</span></div>
+  <div class="panel">Open quotes to look at<strong>{{ "{:,}".format(review.rows|length) }}</strong><span class="muted">more than {{ "%g"|format(review_above * 100) }}% dearer than competitors</span></div>
+  <div class="panel">Competitor lines to check<strong>{{ to_review }}</strong><span class="muted">something in the document needs a person</span></div>
+</div>
+
+<h2>What to do</h2>
+<p class="muted">Written by the language model. Every figure is filled in from the calculations below.</p>
+{% for finding in insights.findings %}
+<section class="panel">
+  <h3>{{ loop.index }}. {{ finding.title }}</h3>
+  <dl>
+    <dt>Evidence</dt><dd>{{ finding.evidence }}</dd>
+    <dt>Action</dt><dd>{{ finding.action }}</dd>
+    <dt>Limits</dt><dd>{{ finding.limits }}</dd>
+  </dl>
+</section>
+{% endfor %}
+
+<h2>Bind rate by price difference</h2>
+<p class="muted">Our premium against the competitor median for the same country and product. This shows what happened together, not what caused it.</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Our price</th><th>Bind rate, all lines</th><th></th><th class="num">Bound or lapsed only</th><th class="num">Lines</th><th class="num">Still open</th></tr></thead>
+  <tbody>
+  {% for band in comparison.bands %}
+  <tr data-tip="{{ band.label }}: {{ "{:,}".format(band.lines) }} lines, {{ "{:,}".format(band.open) }} still open">
+    <td>{{ band.label|capitalize }}</td>
+    {% if band.bind_rate is none %}
+    <td class="muted">Too few lines</td><td></td>
+    {% else %}
+    <td><span class="track"><i style="width: {{ (band.bind_rate / largest_rate * 100)|round(1) }}%"></i></span></td><td class="num">{{ band.bind_rate|percent }}</td>
+    {% endif %}
+    <td class="num">{{ "–" if band.bind_rate_closed is none else band.bind_rate_closed|percent }}</td>
+    <td class="num">{{ "{:,}".format(band.lines) }}</td>
+    <td class="num">{{ "{:,}".format(band.open) }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Our median price against competitors</h2>
+<p class="muted">Left of the line: we are cheaper. Right of the line: we are dearer.</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Product</th>{% for country in countries %}<th>{{ country }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for product in products %}
+  <tr><td>{{ product }}</td>
+    {% for country in countries %}
+    {% set position = comparison.positions|selectattr("country", "equalto", country)|selectattr("product_line", "equalto", product)|first %}
+    {% if position is not defined or position.gap is none %}
+    <td class="muted">Too little data{% if position is defined %} ({{ position.competitor_lines }}){% endif %}</td>
+    {% else %}
+    <td data-tip="{{ country }} {{ product }}: ours {{ position.currency }} {{ "{:,.0f}".format(position.our_median) }}, competitors {{ position.currency }} {{ "{:,.0f}".format(position.competitor_median) }} from {{ position.competitor_lines }} lines. Our bind rate {{ position.bind_rate|percent }}.">
+      {{ position.gap|signed_percent }} <span class="muted">({{ position.competitor_lines }} lines)</span>
+      {% set width = (position.gap|abs / largest_gap * 100)|round(1) %}
+      <span class="gap"><span>{% if position.gap < 0 %}<i class="cheaper" style="width: {{ width }}%"></i>{% endif %}</span><span>{% if position.gap > 0 %}<i class="dearer" style="width: {{ width }}%"></i>{% endif %}</span></span>
+    </td>
+    {% endif %}
+    {% endfor %}
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+<h2>Open quotes to look at first</h2>
+<p class="muted">Open lines more than {{ "%g"|format(review_above * 100) }}% dearer than the competitor median, largest difference first. The full list is in review_list.csv.</p>
+<div class="panel" id="review"></div>
+
+<h2>What competitors quoted</h2>
+<p class="muted">One row for each coverage line read from the documents. If a document does not mention tax, its premium is taken as before tax.</p>
+<div class="panel" id="competitors"></div>
+
+<h2>Model use and cost</h2>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Step</th><th>Model</th><th class="num">Calls</th><th class="num">Tokens in</th><th class="num">Tokens out</th><th class="num">Cost without cache</th><th class="num">Paid in this run</th></tr></thead>
+  <tbody>
+  {% for cost in costs %}
+  <tr><td>{{ cost.step }}</td><td>{{ cost.model }}</td><td class="num">{{ cost.calls }}</td><td class="num">{{ "{:,}".format(cost.input_tokens) }}</td><td class="num">{{ "{:,}".format(cost.output_tokens) }}</td><td class="num">${{ "%.4f"|format(cost.full_cost_usd) }}{% if cost.unpriced_calls %} + {{ cost.unpriced_calls }} unpriced{% endif %}</td><td class="num">${{ "%.4f"|format(cost.cost_usd) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% if reading.failures %}
+<h2>Documents that could not be read</h2>
+<div class="panel"><ul>{% for failure in reading.failures %}<li>{{ failure }}</li>{% endfor %}</ul></div>
+{% endif %}
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const SHOWN = 200;
+const FILTERS = ["country", "product_line", "status", "insurer", "check_status"];
+
+function show(value, key) {
+  if (value === null) return "";
+  if (key === "gap") return (value * 100).toFixed(0) + "%";
+  if (key === "check_status" || key === "tax_basis") return value.replaceAll("_", " ");
+  return typeof value === "number" ? value.toLocaleString("en", {maximumFractionDigits: 0}) : value;
+}
+
+function filterableTable(id, data) {
+  const root = document.getElementById(id);
+  const bar = root.appendChild(document.createElement("div"));
+  bar.className = "filters";
+  const chosen = {};
+  let words = "";
+
+  for (const key of FILTERS.filter(key => data.keys.includes(key))) {
+    const column = data.keys.indexOf(key);
+    const select = bar.appendChild(document.createElement("select"));
+    select.setAttribute("aria-label", data.names[column]);
+    select.add(new Option(data.names[column] + ": all", ""));
+    const values = [...new Set(data.rows.map(row => row[column]))].filter(v => v !== null).sort();
+    values.forEach(value => select.add(new Option(show(value, key), value)));
+    select.onchange = () => { chosen[column] = select.value; draw(); };
+  }
+  const search = bar.appendChild(document.createElement("input"));
+  search.type = "search";
+  search.placeholder = "Search";
+  search.setAttribute("aria-label", "Search");
+  search.oninput = () => { words = search.value.toLowerCase(); draw(); };
+  const count = bar.appendChild(document.createElement("span"));
+  count.className = "muted";
+
+  const scroll = root.appendChild(document.createElement("div"));
+  scroll.className = "scroll";
+  const table = scroll.appendChild(document.createElement("table"));
+  table.className = "data";
+  const numeric = data.keys.map((_, i) => data.rows.some(row => typeof row[i] === "number"));
+  const head = table.createTHead().insertRow();
+  data.names.forEach((name, i) => {
+    const cell = head.appendChild(document.createElement("th"));
+    cell.textContent = name;
+    if (numeric[i]) cell.className = "num";
+  });
+  const body = table.createTBody();
+
+  function draw() {
+    const rows = data.rows.filter(row =>
+      Object.entries(chosen).every(([i, value]) => !value || row[i] === value) &&
+      (!words || row.some(value => String(value ?? "").toLowerCase().includes(words))));
+    body.replaceChildren();
+    for (const row of rows.slice(0, SHOWN)) {
+      const line = body.insertRow();
+      row.forEach((value, i) => {
+        const cell = line.insertCell();
+        cell.textContent = show(value, data.keys[i]);
+        if (numeric[i]) cell.className = "num";
+      });
+    }
+    count.textContent = rows.length > SHOWN
+      ? `${rows.length.toLocaleString("en")} rows, first ${SHOWN} shown`
+      : `${rows.length} rows`;
+  }
+  draw();
+}
+
+filterableTable("review", {{ review|tojson }});
+filterableTable("competitors", {{ competitors|tojson }});
+
+const tip = document.getElementById("tip");
+document.addEventListener("mousemove", event => {
+  const mark = event.target.closest("[data-tip]");
+  tip.style.display = mark ? "block" : "none";
+  if (!mark) return;
+  tip.textContent = mark.dataset.tip;
+  tip.style.left = Math.min(event.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = Math.min(event.clientY + 14, innerHeight - tip.offsetHeight - 8) + "px";
+});
+</script>
+</body>
+</html>

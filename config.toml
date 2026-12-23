@@ -13,4 +13,14 @@ max_tokens = 16000
 timeout_seconds = 600
 # Extra attempts after a temporary error or an answer that does not fit the schema.
 max_retries = 3
-max_concurrency = 4
+max_concurrency = 8
+
+[comparison]
+# A country and product with fewer competitor lines than this gets no benchmark and no conclusion.
+min_competitor_lines = 5
+# A rate based on fewer of our own lines than this is not shown.
+min_our_lines = 30
+# Our premium against the competitor median, before tax: -0.1 is 10% cheaper, 0.3 is 30% dearer.
+price_bands = [-0.3, -0.1, 0.1, 0.3, 0.6]
+# Open quotes dearer than this go on the review list.
+review_above = 0.1
