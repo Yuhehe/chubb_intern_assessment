@@ -11,6 +11,8 @@ The original task is in [docs/assignment.md](docs/assignment.md).
 ## Set up
 
 You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key. uv installs Python 3.12 itself.
+All the data is in the repository: our workbook, `business_package_quote_master_data.xlsx`, and the
+200 competitor documents in `competitor_docs/`.
 
 1. Install the packages:
 
@@ -18,16 +20,13 @@ You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key. uv installs 
    uv sync
    ```
 
-2. Copy the `competitor_docs/` folder from the data pack into this folder. It is not in the
-   repository. Our own workbook, `business_package_quote_master_data.xlsx`, is.
-
-3. Create the settings file for your key, then open `.env` and fill in `ANTHROPIC_API_KEY`:
+2. Create the settings file for your key, then open `.env` and fill in `ANTHROPIC_API_KEY`:
 
    ```bash
    cp .env.example .env
    ```
 
-4. Check the connection. This reads two documents and costs well under one cent:
+3. Check the connection. This reads two documents and costs well under one cent:
 
    ```bash
    uv run competesignal check-llm
