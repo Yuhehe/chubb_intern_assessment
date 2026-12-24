@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/peak_tram/highland_agro_ltd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4485,
+ "output_tokens": 1063,
+ "cost_usd": 0.00098,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-898512\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 24,100\",\"total_payable\":\"HKD 24,150\",\"lines\":[{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Highland Agro Limited\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 24,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-12-11\",\"expiry_date\":\"2027-12-11\"}]}",
+ "response": {
+  "id": "chatcmpl-ff1a36e5-cbdb-4127-b61a-5be84a465d53",
+  "created": 1798034784,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-898512\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 24,100\",\"total_payable\":\"HKD 24,150\",\"lines\":[{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Highland Agro Limited\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 24,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-12-11\",\"expiry_date\":\"2027-12-11\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm looking at a policy schedule with one cover, Property/Fire, from Peak Tram Guarantee Co. for Highland Agro Limited, placed through ABC Brokers. It's a Hong Kong risk in Mong Kok, priced in Hong Kong dollars, and the industry description puts it under Logistics & Transport.\n\nI'm settling on the cover's name and the premium format, keeping \"HKD 24,100\" exactly as printed. The document doesn't state any premium tax, so that field stays not stated. I'm also noting the sum insured of HKD 2,000,000, the HKD 10,000 deductible, and the policy dates.\n\nI'm checking the total payable, which is HKD 24,150 once the fee is included, and I'm treating that as the printed total to pay. The industry label is Logistics & Transport, since the insured operates a logistics and distribution network, with the insured name Highland Agro Limited and the country HK. I'm now setting the output as a single-line JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm looking at a policy schedule with one cover, Property/Fire, from Peak Tram Guarantee Co. for Highland Agro Limited, placed through ABC Brokers. It's a Hong Kong risk in Mong Kok, priced in Hong Kong dollars, and the industry description puts it under Logistics & Transport.\n\nI'm settling on the cover's name and the premium format, keeping \"HKD 24,100\" exactly as printed. The document doesn't state any premium tax, so that field stays not stated. I'm also noting the sum insured of HKD 2,000,000, the HKD 10,000 deductible, and the policy dates.\n\nI'm checking the total payable, which is HKD 24,150 once the fee is included, and I'm treating that as the printed total to pay. The industry label is Logistics & Transport, since the insured operates a logistics and distribution network, with the insured name Highland Agro Limited and the country HK. I'm now setting the output as a single-line JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm looking at a policy schedule with one cover, Property/Fire, from Peak Tram Guarantee Co. for Highland Agro Limited, placed through ABC Brokers. It's a Hong Kong risk in Mong Kok, priced in Hong Kong dollars, and the industry description puts it under Logistics & Transport.\n\nI'm settling on the cover's name and the premium format, keeping \"HKD 24,100\" exactly as printed. The document doesn't state any premium tax, so that field stays not stated. I'm also noting the sum insured of HKD 2,000,000, the HKD 10,000 deductible, and the policy dates.\n\nI'm checking the total payable, which is HKD 24,150 once the fee is included, and I'm treating that as the printed total to pay. The industry label is Logistics & Transport, since the insured operates a logistics and distribution network, with the insured name Highland Agro Limited and the country HK. I'm now setting the output as a single-line JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1063,
+   "prompt_tokens": 4485,
+   "total_tokens": 5548,
+   "completion_tokens_details": {
+    "reasoning_tokens": 758,
+    "text_tokens": 305
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4485,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

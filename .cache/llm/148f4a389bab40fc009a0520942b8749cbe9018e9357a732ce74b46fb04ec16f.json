@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/union_marine_pty_ltd_quotation.png",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3231,
+ "output_tokens": 832,
+ "cost_usd": 0.0007390999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"OPERA HOUSE MUTUAL\",\"insured_name\":\"Union Marine Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"~ AUD 17,700\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD1,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"01/10/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-76fe1290-c79b-40ea-8200-778bba1e4ff9",
+  "created": 1798034709,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"OPERA HOUSE MUTUAL\",\"insured_name\":\"Union Marine Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"~ AUD 17,700\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD1,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"01/10/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "The quote is from Opera House Mutual for Union Marine Pty. Ltd., a general contractor doing building construction in Australia under Workmen's Compensation. I'm noting the premium as roughly AUD 17,700 a year, and I'll keep the approximation rather than treat that figure as exact.\n\nI'm weighing whether to keep the premium as printed with its tilde, \"~ AUD 17,700\", since the value is marked approximate and the instructions say to copy exactly. The limit, deductible, and effective date look straightforward, and expiry, policy number, and tax fields aren't stated, so those stay empty. The broker field stays blank because the sender is the insurer itself.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "The quote is from Opera House Mutual for Union Marine Pty. Ltd., a general contractor doing building construction in Australia under Workmen's Compensation. I'm noting the premium as roughly AUD 17,700 a year, and I'll keep the approximation rather than treat that figure as exact.\n\nI'm weighing whether to keep the premium as printed with its tilde, \"~ AUD 17,700\", since the value is marked approximate and the instructions say to copy exactly. The limit, deductible, and effective date look straightforward, and expiry, policy number, and tax fields aren't stated, so those stay empty. The broker field stays blank because the sender is the insurer itself.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "The quote is from Opera House Mutual for Union Marine Pty. Ltd., a general contractor doing building construction in Australia under Workmen's Compensation. I'm noting the premium as roughly AUD 17,700 a year, and I'll keep the approximation rather than treat that figure as exact.\n\nI'm weighing whether to keep the premium as printed with its tilde, \"~ AUD 17,700\", since the value is marked approximate and the instructions say to copy exactly. The limit, deductible, and effective date look straightforward, and expiry, policy number, and tax fields aren't stated, so those stay empty. The broker field stays blank because the sender is the insurer itself.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 832,
+   "prompt_tokens": 3231,
+   "total_tokens": 4063,
+   "completion_tokens_details": {
+    "reasoning_tokens": 559,
+    "text_tokens": 273
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3231,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

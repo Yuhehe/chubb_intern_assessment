@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/durian_shield/wattle_marine_sdn_bhd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5177,
+ "output_tokens": 1288,
+ "cost_usd": 0.0011616999999999999,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-499418\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 17,800\",\"total_payable\":\"MYR 18,878\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Wattle Marine Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan pembangunan perisian dan IT / Provides software development and IT services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 11,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-06-06\",\"expiry_date\":\"2027-06-06\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Wattle Marine Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan pembangunan perisian dan IT / Provides software development and IT services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 6,000\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-06-06\",\"expiry_date\":\"2027-06-06\"}]}",
+ "response": {
+  "id": "chatcmpl-ef00ae36-a9f5-4635-9844-17b461c2e959",
+  "created": 1798034821,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-499418\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 17,800\",\"total_payable\":\"MYR 18,878\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Wattle Marine Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan pembangunan perisian dan IT / Provides software development and IT services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 11,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-06-06\",\"expiry_date\":\"2027-06-06\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Wattle Marine Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan pembangunan perisian dan IT / Provides software development and IT services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 6,000\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-06-06\",\"expiry_date\":\"2027-06-06\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the policy's key fields: policy number POL-MY-499418, with no previous policy number or renewal date stated. The tax is SST at 6%, and I'm checking the base premium of MYR 17,800 and total payable of MYR 18,878 against the printed text, keeping the currency as shown.\n\nI'm settling the remaining fields: the insurer is Durian Shield Insurance, the broker is ABC Brokers, and the insured is Wattle Marine Sdn. Bhd. in Malaysia. The two covers are Property / Fire at MYR 11,800 and Public Liability at MYR 6,000, with a Section 1 sum insured of MYR 500,000 and SST treated as added on top of the premiums.\n\nI'm filling in the cover limits and deductibles, with the effective and expiry dates, and noting that the document-level fields carry over to the lines. I'm also recording the output as a single line of JSON with the insurer, Durian Shield Insurance, and the country code MY.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the policy's key fields: policy number POL-MY-499418, with no previous policy number or renewal date stated. The tax is SST at 6%, and I'm checking the base premium of MYR 17,800 and total payable of MYR 18,878 against the printed text, keeping the currency as shown.\n\nI'm settling the remaining fields: the insurer is Durian Shield Insurance, the broker is ABC Brokers, and the insured is Wattle Marine Sdn. Bhd. in Malaysia. The two covers are Property / Fire at MYR 11,800 and Public Liability at MYR 6,000, with a Section 1 sum insured of MYR 500,000 and SST treated as added on top of the premiums.\n\nI'm filling in the cover limits and deductibles, with the effective and expiry dates, and noting that the document-level fields carry over to the lines. I'm also recording the output as a single line of JSON with the insurer, Durian Shield Insurance, and the country code MY.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the policy's key fields: policy number POL-MY-499418, with no previous policy number or renewal date stated. The tax is SST at 6%, and I'm checking the base premium of MYR 17,800 and total payable of MYR 18,878 against the printed text, keeping the currency as shown.\n\nI'm settling the remaining fields: the insurer is Durian Shield Insurance, the broker is ABC Brokers, and the insured is Wattle Marine Sdn. Bhd. in Malaysia. The two covers are Property / Fire at MYR 11,800 and Public Liability at MYR 6,000, with a Section 1 sum insured of MYR 500,000 and SST treated as added on top of the premiums.\n\nI'm filling in the cover limits and deductibles, with the effective and expiry dates, and noting that the document-level fields carry over to the lines. I'm also recording the output as a single line of JSON with the insurer, Durian Shield Insurance, and the country code MY.\n\n",
+        "signature": "CAQShBMKEAgkGAI4AUIIdGhpbmtpbmcSDOnBOK0NhVBar1SsEhoMtZKneDbOO9OtvEPOIjByKw/TPJxiJ7beqGsfXG2k3kbACRSIjq0dL4PvxTO0UEVlGrWn46vSUUeXpC3G9xkqoRJ2BymRv4GEGPLro2nlDF3Gu6HrEJxMLtTEHZqgi+CBHCp+US5Z6bbtdxhDuBgYUv/rYNafm9vXQG0nUXpxkJu72jcjOjDAd3lpOJIcLdH38DkRGGcCelq8nWL7EABcnLMcuWey3qvNz5KhvOn9dT4Xh6ujMS5AEBla4Qom898Skx06UEmIh4h36BTK57ZCJB8UzUQWgC13qSrfda2yXaeAcHvFFmfuCezeAb3SdLq5nWl633AjZtTwz8RhmMSEByJXfxIuinsF23yv/jlssByTPMZL/51CnURtw8cVLs3pHNyySkrvjZnDgPUBhW4fj9X3A9xVHcupiqcalwD13zKdVZmBlKL64tp7JzSrBRQdOA1QAQxWms7046UN1d7zWgO4qPX4h8jLQUZzZFUGTZcC8HFjhxMOW+aA/SjHgBi+ZWNrhwN4ViFJkYX9ZsiDiCiJF3KbRgaQ/eC8B5xRLQ0/r4YYlRIK5gyZvehVIdXEmPKxSxceDfYJ3dOiPXPRZfX3gfAP5/0BAj5YAO+PrHX/ZKUy7+64PRuz8CJUFWLlz0A3x8F4UNZUVjHrx+fvaH1i43gYt8JGEHPGcPYpIZcLGUiHEsJ5S4vhQfFw5W3valG4Qd+HgbcYk6HMTlVsO6uNzsnKPR4tNmeLbOrS8ZvN6M8sVCJFXZ55VOGFDZn2JblMPjWTrJ1ZCs8HU87oVkGOZKTN/c5TxhPZbMmOk5Rfl59YwNm9O3LmNJCPKf3dQ4v9V2gHxJcTcNv7z2mcWqU/ziV3uoHHzNmAANnVjmwjN4ozwTBBvnfDwe6xN1o5Gq44HrBT9zxc+6ZXe209B1qa81E6y5Fg4sUajEWy4aCShMIoyV/2+GHlz3NXe7dnaIoksCOdvHtht0ldNCH9f9jBRUeEDD3IA1PV5+tERScBQpRZQr3f3lh8X4r6cmoDkcd287bo0RYWAAwwa/JpZc8INh1K+0ihnE/gfPNxrOV3+gvZL0Bp+OEKB8XZJ9rDLHxK4Bnv7AcWG9+BgmxOP+8Wl+DaBc/dXj05uhJiAMOowaY5TrxSN2Uaidmv7Qtfx1SzvWQnEMnmuY+9PAFJE60KdKsjQF7XfJ4o5vtiqF9a5cTQs1vkqzKmVV8iUQ5FoBt8g+y1HW3Kk+fMAeuoyfIkNu+//XznWkfuLsQ1PWbswhFzT7prEyW2ZMk0BvntRxBGXqBJBiMAac21s3s0TNIAlps3yco9R3LEtduBVdbQeAI7XyQe/teAob/cOIj/5mIuIRNHWYRuG8sKl7xy7zPpTFWBq3uxJ0SwicMX9N69akYPtdskJJQS04Sufw2icyrXGYQ/5RrY/cDW+4NuhZtCaztRW/agMBCz0c9RNu5LdNJxDG0f50Yo4ewRpiWTDNFF8SDB41llcLckMCznxtrr/71Ogj/OUs+0twYjsiXQ0pQt9vzyAR7VbICuPw01qBjErX9UOwuEdwjxrfSYfEQ1VPaXA0Nu8s7OBKe/tJCjojgJOL+ucjtcvdyPne6/KCjaa3qTinMQzfv+gObbLC1b2X/Ozcs8uEcpDpN2zijpkU8oh60U+9nVpR5TsEM5yk0ILQOpijKqJzUxjgoZOAmH/cpen0SJVqLE7xrh3EQM6ZAthqTV6ruJ6PuHqzu/boHLtzcAAQZ71SHUhkeZYA4Rf2jEZEiq+Vw+TCaR8Bk1idCxnnKpg3QAWVwCXDqzoBtW8NFXVVvHg7q8NkxUXyuT/tcMJOFhMKpoJQaf9syqYGEZsj0Lex8d0ZKJJsT5lpMicoD73HNkrV7xMe3nzuuQIyUb2d1EElcWdSXEyWTE4j6gzZst4ixV9mPOlEjv5e6ps9/mOzwaFfi8/lMdm3m770v1cMQz9mpILa6/m4mYYZR4eQomMHjAuK/Nzav6bisL/GEAo3tpzw2wVYGCz8Bv7DnubJHEkn8kWQXZAIJxownkgyUUC/7S8Nl97p315tMT1renPpV744dzRyqeRutcKdwISsp63WrZpFo/x4vgcT8R3IMSLD+eEyiWjq71iJ6yanpohnpa99IPGDLnsoFKagXQ6Er59rjI29BgxKa+Q5fLKJA8NSbXPwpqrZ4TO3IdrHfAodhXAbRlM9/cpOSDBKNO2+Mny9hVtLOS45NgdEi5y1jlgRs2Kl+ZJlbSM75SsofTXQsQWZbYkN62IN+4+xm/9RPwtpjumRIlMDNOwtYf7kktcWsxcwdxii/A3e2FfL3zQTHXwG8bbPrc8e27MGjoLi3JqqRa+NaJ7iRm5qIkJCI+8k1ny5YItF8ZOU1qhmVFJNadP+FbDIfknMoaKzzlIts5A4NvIuHJnL1IJJxfj4Oo2RALmJnn0Q5QoapQwzm2WN90jO8E45f70S3Kg4ApNizBWdJWT5f/BaYsHakUScjSoaT1dhk4Qvp8x+R3Sxj/XluyiEgVY2XYLDFv3kv2RlWb582E+vLGW0McNoaNGtBcoSvmykUil4omSrERRjm6GGMuc5Xcxg86j8Jqg0EzSDjRIiCHIbw6WyofNNDNrWnfRG7YzlCXR9OrRgH1VpDuUc5MgSKuLyIeDg4fYLPnTIb3m/f8hDUjzJ2xduR8/hXDR5v5xDDVfCms/CiOdWpLXo/jKMu70F7lyOFq7zNCLFvvGn06dV3tjx+/FZ+ee6lfrx5tVqZP3hgraYgF19lJkhCZ3SG+S0+5jztV4V3pmcCI2EM15V3vBgYrmL46t0hNIJEwKUMQhcfLXc6Vp7Ja9I/ZrASnhsHRH5ZDIu3VS0AziRlycm+vcWkddQVHzL+K7Ph1hr8ydvXExwWQLjOTtqy975ciZsDWuQ7LcguT6u0IOHjIxa/1gvFkdx60XPo85xqwRvLSlfFv4ifI05kDN021oMiOKaCBO7r3xD6/8meOP1QepSrWLzlj8tLJuWvnDnU0yNJ3THSWk0TOxA9vbRKlxIzt2zfv1CpseVy1wnyU90mdr/0e/F2DYYZwSTsURrr2nc16UJUTMgGBnbpnjYqnOHl0FqMkhQvi8ngfbJYsRa200FKrADfM/Xtv6lwao/BQvRmvouOVRtPOrSWFmU8BsWQY14zZPNQ+Ut1jm5ys2lmOnwvueOk7XJMQT+gUMaFlkqnCMe1XuDMYAQ=="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1288,
+   "prompt_tokens": 5177,
+   "total_tokens": 6465,
+   "completion_tokens_details": {
+    "reasoning_tokens": 727,
+    "text_tokens": 561
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5177,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

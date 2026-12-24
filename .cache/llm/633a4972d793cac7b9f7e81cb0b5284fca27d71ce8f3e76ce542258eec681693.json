@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/barrier_reef/summit_sons_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5705,
+ "output_tokens": 1458,
+ "cost_usd": 0.0012994999999999999,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-376719\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 27,600\",\"total_payable\":\"AUD 30,375\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Summit & Sons Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 13,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-06-29\",\"expiry_date\":\"2027-06-29\"},{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Summit & Sons Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 4,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-06-29\",\"expiry_date\":\"2027-06-29\"},{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Summit & Sons Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 9,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-06-29\",\"expiry_date\":\"2027-06-29\"}]}",
+ "response": {
+  "id": "chatcmpl-edc6302c-faf0-4cd6-993d-19c290410f14",
+  "created": 1798034712,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-376719\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 27,600\",\"total_payable\":\"AUD 30,375\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Summit & Sons Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 13,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-06-29\",\"expiry_date\":\"2027-06-29\"},{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Summit & Sons Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 4,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-06-29\",\"expiry_date\":\"2027-06-29\"},{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Summit & Sons Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 9,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-06-29\",\"expiry_date\":\"2027-06-29\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the policy details together for a JSON output: the document type is a policy schedule, the policy number is POL-AU-376719, and the previous policy and renewal date aren't given, so those stay empty. I'm also working out the tax fields, with GST at 10%, and checking how the pre-tax total is printed, which is AUD 27,600, before moving on to the total payable.\n\nI'm checking the printed total payable of AUD 30,375 against the pre-tax figures, since the sums don't quite match. Next I'm filling in each line of the schedule with the same insurer, insured, and broker, and deciding that the cover is Property / Fire at AUD 13,800 with premium tax applied on top of the premiums, plus its limit, deductible, and dates.\n\nI'm noting the second and third sections: Burglary at AUD 4,800 premium with a AUD 5,000,000 limit and AUD 10,000 deductible, and Business Interruption at AUD 9,000 with a AUD 5,000,000 any-one-accident limit and AUD 2,500 deductible. Then I'm setting the tax fields to GST at 10%, and getting the single-line JSON ready with every required field included.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the policy details together for a JSON output: the document type is a policy schedule, the policy number is POL-AU-376719, and the previous policy and renewal date aren't given, so those stay empty. I'm also working out the tax fields, with GST at 10%, and checking how the pre-tax total is printed, which is AUD 27,600, before moving on to the total payable.\n\nI'm checking the printed total payable of AUD 30,375 against the pre-tax figures, since the sums don't quite match. Next I'm filling in each line of the schedule with the same insurer, insured, and broker, and deciding that the cover is Property / Fire at AUD 13,800 with premium tax applied on top of the premiums, plus its limit, deductible, and dates.\n\nI'm noting the second and third sections: Burglary at AUD 4,800 premium with a AUD 5,000,000 limit and AUD 10,000 deductible, and Business Interruption at AUD 9,000 with a AUD 5,000,000 any-one-accident limit and AUD 2,500 deductible. Then I'm setting the tax fields to GST at 10%, and getting the single-line JSON ready with every required field included.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the policy details together for a JSON output: the document type is a policy schedule, the policy number is POL-AU-376719, and the previous policy and renewal date aren't given, so those stay empty. I'm also working out the tax fields, with GST at 10%, and checking how the pre-tax total is printed, which is AUD 27,600, before moving on to the total payable.\n\nI'm checking the printed total payable of AUD 30,375 against the pre-tax figures, since the sums don't quite match. Next I'm filling in each line of the schedule with the same insurer, insured, and broker, and deciding that the cover is Property / Fire at AUD 13,800 with premium tax applied on top of the premiums, plus its limit, deductible, and dates.\n\nI'm noting the second and third sections: Burglary at AUD 4,800 premium with a AUD 5,000,000 limit and AUD 10,000 deductible, and Business Interruption at AUD 9,000 with a AUD 5,000,000 any-one-accident limit and AUD 2,500 deductible. Then I'm setting the tax fields to GST at 10%, and getting the single-line JSON ready with every required field included.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1458,
+   "prompt_tokens": 5705,
+   "total_tokens": 7163,
+   "completion_tokens_details": {
+    "reasoning_tokens": 719,
+    "text_tokens": 739
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5705,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

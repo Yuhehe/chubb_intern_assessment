@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/egg_tart/heritage_textiles_ltd_quotation.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5715,
+ "output_tokens": 720,
+ "cost_usd": 0.0009314999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Heritage Textiles Limited\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"undertakes residential and commercial building construction projects\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 27,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"17 Dec 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-d898400b-2aae-45c1-88c2-5618a24545fd",
+  "created": 1798034716,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Heritage Textiles Limited\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"undertakes residential and commercial building construction projects\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 27,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"17 Dec 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting the quote came from Egg Tart Insurance Group for Heritage Textiles Limited, a property/fire line in Hong Kong with a HKD 27,100 premium and a HKD 500,000 limit. The insured's business is residential and commercial construction, so I'll label the industry as Construction, and I'm also checking whether that limit belongs under property.\n\nI'm filling in the remaining fields: the effective date comes from the quotation validity date of 17 Dec 2026, and the expiry, broker, and renewal fields stay empty since nothing is stated. There's no printed premium total, so I'm leaving the totals blank and setting the insurer, insured name, and industry text before outputting the single-line JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting the quote came from Egg Tart Insurance Group for Heritage Textiles Limited, a property/fire line in Hong Kong with a HKD 27,100 premium and a HKD 500,000 limit. The insured's business is residential and commercial construction, so I'll label the industry as Construction, and I'm also checking whether that limit belongs under property.\n\nI'm filling in the remaining fields: the effective date comes from the quotation validity date of 17 Dec 2026, and the expiry, broker, and renewal fields stay empty since nothing is stated. There's no printed premium total, so I'm leaving the totals blank and setting the insurer, insured name, and industry text before outputting the single-line JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting the quote came from Egg Tart Insurance Group for Heritage Textiles Limited, a property/fire line in Hong Kong with a HKD 27,100 premium and a HKD 500,000 limit. The insured's business is residential and commercial construction, so I'll label the industry as Construction, and I'm also checking whether that limit belongs under property.\n\nI'm filling in the remaining fields: the effective date comes from the quotation validity date of 17 Dec 2026, and the expiry, broker, and renewal fields stay empty since nothing is stated. There's no printed premium total, so I'm leaving the totals blank and setting the insurer, insured name, and industry text before outputting the single-line JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 720,
+   "prompt_tokens": 5715,
+   "total_tokens": 6435,
+   "completion_tokens_details": {
+    "reasoning_tokens": 454,
+    "text_tokens": 266
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5715,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

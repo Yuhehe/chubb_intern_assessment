@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/nasi_lemak/southern_cross_builders_holdings_sdn_bhd_quotation.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2916,
+ "output_tokens": 770,
+ "cost_usd": 0.0006766,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Nasi Lemak Mutual\",\"insured_name\":\"Southern Cross Builders Holdings Sdn Bhd\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"Healthcare Services (1214)\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 12,700\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"22/08/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-93730f2a-e718-4245-aa3e-049b9b41425f",
+  "created": 1798034818,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Nasi Lemak Mutual\",\"insured_name\":\"Southern Cross Builders Holdings Sdn Bhd\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"Healthcare Services (1214)\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 12,700\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"22/08/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm checking a Malaysian single-quote from Nasi Lemak Mutual for Southern Cross Builders Holdings, with the industry shown as Healthcare Services (1214) and the product as Property / Fire. The premium needs to be copied exactly as MYR 12,700, and I'm now looking at the premium tax.\n\nI'm leaving the total_before_tax and total_payable fields empty, since the document only prints an annual premium and no total. Country is MY, and I'm noting that the insured name's Builders Holdings label doesn't match the Healthcare industry, so I'll copy each value as printed.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm checking a Malaysian single-quote from Nasi Lemak Mutual for Southern Cross Builders Holdings, with the industry shown as Healthcare Services (1214) and the product as Property / Fire. The premium needs to be copied exactly as MYR 12,700, and I'm now looking at the premium tax.\n\nI'm leaving the total_before_tax and total_payable fields empty, since the document only prints an annual premium and no total. Country is MY, and I'm noting that the insured name's Builders Holdings label doesn't match the Healthcare industry, so I'll copy each value as printed.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm checking a Malaysian single-quote from Nasi Lemak Mutual for Southern Cross Builders Holdings, with the industry shown as Healthcare Services (1214) and the product as Property / Fire. The premium needs to be copied exactly as MYR 12,700, and I'm now looking at the premium tax.\n\nI'm leaving the total_before_tax and total_payable fields empty, since the document only prints an annual premium and no total. Country is MY, and I'm noting that the insured name's Builders Holdings label doesn't match the Healthcare industry, so I'll copy each value as printed.\n\n",
+        "signature": "CAQSgw8KEAgkGAI4AUIIdGhpbmtpbmcSDKfX51tZ8DB2Z6K58xoMv0+4pdkrlOQ2Le+KIjB0PEDatEg8A0dGHCAwZ0dKK4uVKfl6LsI964Go27gZPYqKTb3JB/BsrDuhxEwA0AoqoA4ygki2bvDGknrxsIKaKLrroGQrguI46U+fhDTuS8JOajtVFAnwiHHamqZ67+cISzAu5/GCSGx0rOo23XT/uXKlboHSR5rdOnXxQYXvj+h2Fzcj1WPwSP+GRw8g6ujRk6djauzqUagAozH+WLlChiIENcXhZF3PHnn3fIVxhDR8ZfaTLxhQTI+bQUqnsH6ZvS0VhkYJAgLgOTa5iURbfCU74X+G+SoMu2SqzUYIsda1kmnSbSXTX1SgYyyl0Jz2rx/cs00r4z9aOpEawq2LjEAJYtvMY+JvHaHXMZpkg/H7bisFXNU2+qEe0X0Fq4ZbshwLCbVEMV5FINtH27haIFdpE1hsKHDkTis4wCwTqEwvLo1zgZY+QhgoQOVfluTeqMfF3EqHN6QhIGbR21/Peg9AaYrf04mM0SmxUvop07V/CC/scnHYCoky1NAUADqduu8nM6gwFS/hltl6MhsYQALDo9qjU/BwRt9plEbeXp3AsocxD0S4rgkVWAAN3NeaMsf+llUd0RtBw28AgBEC6oPTceuKjbn8zNqH1YgNCirSnWjaXFtkklhzw5AdIv3DJzSi577fr1Gn29LXtUw37oaBmQrnej0WW8ZFIuSa9iWh9Ir5PvSoHjeOl1V+Qs6fDqZOKcrosHUbrQQIopWgc0UW4qlNuMBs0T8HLQxoojJbgfyEZRKp3xNPwtkQG26xyIfJUKCXL1v5/erj/AijeZRG3z+JuoLp3dMkAeZ/H8whuGip2pCwPx310/i2qeiOv+b44w4PuvuAVRIQYz3JywpkOrDdYHDz1zzU3mnqoUN+v7729iMtj3BneFeKm4EFAXvaAAs4QzjwzF20GSIf7i0hUVh2mMvZdGOayc1L12loqhDb1eKhgKp70hkk0Udi7UQZbWv9q51m9J3CGBi0vsFxdhOt6EGtGS2fvB+4RxTZGzuQv5oz8LvdnRRkcaAdQdEitr78Prd5T8wqZYvs3eEEdV4r8YRBlRJh99qfw2ffMmgAtaPjMKvpj2IZxKqOveq0hfdgP2Xgt4olh2ISnPBSaquPXrPR0GfUU/89W0vrJcgbGv8xkjrS5teV+dRFfcEcqje20+GyL6UPPOmHRVNtn7RcFG4f3zmTeuzMgpOdONsPO8fzRin3C/lV2sZGZcDNQHUPQ1uqJJjoZUHwEHMka+S1r2hZZ1usagTssMVObw0+BIwm8m1LcgPqO37dnBcCa9PI3KvUGO+0aZKqq6pVjLfuF7mYTbsUD6tpH9VJFp8VkiuXNOqFA5OZeNyL2H95WMpjzhX+ISEjrUIIGm2bVJEjbNudRiZaYqqdrakRz5b6OReBIwq2DBCt1ElELjhYdC3vmbnyupyn6zgKmZwdiU9fF+bgbnUSaogOIQo6YCrm5VyBGzGujICe5jAw1QphDltM8ssplzvCUkmoa9MZuhIES5tdU5TBmRx5NEG9Id7caXWGOPhzZmdiVzzF1BW4cMQH0ZURoiJACmuFuaIME2PDwqXUltsXy6DJajOObC9L/Y1QdMhrfIw17hvp4mTzNq1tIg8QNpKVD92ROvFRwsc7N+Gn7AvSRzXCtWrb8HECBxn5aOFKYwauTqBASzHcyATm2186vCnoW8xLNfXablxBT4PaWGWa5fs2+3EWYarWmOaj2cRVpw1NroqqUZn8c+B0b2hE02hEf84dTQBHlf9jy2NEFQwQGzcXUqPZO1FIOUIoc5ZNioCOrxHNkrGd6rmG2C8+RzmbK855UvE9ftTMlCRESmPA33+/Yw+DmaUX6+unpqt3Lfsdy1/iDff2Afs64kVCP50UHZkqc51DrSKMvndt4ojdOmxjSLwaSdf5aG24vMZFCUiad5vfFh+UQD0Rbti1V6xL3X6Gb/w/oxdVaiiTqMf/H/1g0YYCRTU1RlpXyM/rNu4AJOO3sRihG8SoTv2WfWbO+jqaFK2dkjqSV+JcRC4n6temGLzema6sCyyhZZXSMxrO/m1q/vyTnK1JdHFuj+u6k5SCj3l2T2M9ZjRrgbxqXM9nN3AGQo038d9h3oPvNLtQbcF2J1+RHB8qxJyClTu8+Zdkh+0++EDbK2zaEgxyIDkcJPSKD70tdtzST7wMIITVbaKW8Ufj1x+P7Tyid5d6GGSI77L+JMw0jRpWuq9p58TQSpzlF0M+vpHBXgb+V30hxiL0aA49YwXGJ5p7FPOaBaMSochAUmpwY29nf4UyXh5iHcCAuTdwOxIsZ+knqhZe6NspaElKixICoCKusz+gsuFOLk45wuqZxZrJVcYO1aBGEoVS4M7uFkl/uomxWtklJhY/Sm7TD7kzjv5NVJDdq2cUB4zIlvkmfo4d+krTQnwstGKwGlM7Gm4zQqA9eAYMpzbgGOedrZED8y+a9yj4t/9HKLV67oD4hkYd+H8XmY51uLQWYjzdBwEMC3UtPl1VM0sPwv0YAQ=="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 770,
+   "prompt_tokens": 2916,
+   "total_tokens": 3686,
+   "completion_tokens_details": {
+    "reasoning_tokens": 494,
+    "text_tokens": 276
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2916,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

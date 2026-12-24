@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/vegemite_shield/lucky_motors_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5507,
+ "output_tokens": 1449,
+ "cost_usd": 0.0012751999999999998,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-954741\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 42,900\",\"total_payable\":\"AUD 47,205\",\"lines\":[{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Lucky Motors Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 19,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-18\",\"expiry_date\":\"2027-12-18\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Lucky Motors Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 8,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-18\",\"expiry_date\":\"2027-12-18\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Lucky Motors Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 14,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-12-18\",\"expiry_date\":\"2027-12-18\"}]}",
+ "response": {
+  "id": "chatcmpl-89832ab7-ab09-4825-b61c-99a2ad7db8be",
+  "created": 1798034743,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-954741\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 42,900\",\"total_payable\":\"AUD 47,205\",\"lines\":[{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Lucky Motors Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 19,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-18\",\"expiry_date\":\"2027-12-18\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Lucky Motors Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 8,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-18\",\"expiry_date\":\"2027-12-18\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Lucky Motors Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 14,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-12-18\",\"expiry_date\":\"2027-12-18\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm settling on the output format now: a single-line JSON object for the policy schedule. The policy number is POL-AU-954741, the previous policy and renewal date are both empty strings, and the tax is GST at 10%. For the base premium I'm keeping the value exactly as printed, so it reads \"AUD 42,900,\" and I'm moving on to the total payable.\n\nI'm finishing the total payable as AUD 47,205. Next I'm listing the header details: insurer, insured, broker, country, and the industry description with its label. I'm also working out the cover names and the limits, deductibles and dates for each section.\n\nI'm checking the invoice arithmetic now: the total payable of AUD 47,205 adds a 15 document processing fee on top of the 42,900 base premium and its 4,290 GST, and it matches the printed figure. I'm making sure the output is a single line with no markdown.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm settling on the output format now: a single-line JSON object for the policy schedule. The policy number is POL-AU-954741, the previous policy and renewal date are both empty strings, and the tax is GST at 10%. For the base premium I'm keeping the value exactly as printed, so it reads \"AUD 42,900,\" and I'm moving on to the total payable.\n\nI'm finishing the total payable as AUD 47,205. Next I'm listing the header details: insurer, insured, broker, country, and the industry description with its label. I'm also working out the cover names and the limits, deductibles and dates for each section.\n\nI'm checking the invoice arithmetic now: the total payable of AUD 47,205 adds a 15 document processing fee on top of the 42,900 base premium and its 4,290 GST, and it matches the printed figure. I'm making sure the output is a single line with no markdown.\n\n",
+       "signature": "CAQSvREKEAgkGAI4AUIIdGhpbmtpbmcSDGTgjsF//DuckFiOrRoMQUaH6KQ7xYyEA2bMIjByPOXRMMmUUqZyCeg30w0LOwo5pt6R41nc1fAO+w/jg6/+RXmDA1+sx6fudFS5Zh0q2hBh39+RU5A90R2OqMB/UcQLeZooEhrv0O9jpaVcjsWDkRYdyfdKd4gIhk6FyBLu39jPeOhP9eSk66gDwpP0AaH/jt8EFHMc+k5h48w3TunNA267EG0J5ndIyLjJNVYizKAmb3G0g+jRGv2O77iug/+NhHSTZgawbHGjl9Jc18GhqwBo1P9Va5X4ZjkCgrC5IJXmytdIObdp+7okKXynWY6vrjm9oMcuvXuq8J/paXb3YcafpzgL1ckGHqEOHmlAXNN2dDvp1TaxafJZEv8JMqsb6L3JTMMG9v1mytxgM3FmMeG+5qBQAuLIfmurhJirVuMrpeW2ZB/nrJoenMkdaSVl99cfIT+vTO6sJKD326IIpMxso3IyV4PzlLyqSttJZTKQzjI3OcdIKC8pciF1jAnymqDvGPA3Pg/x1hkTAeg9ffJfGilwK6kaCml9lp8m4y+mVXZ/qenlDfEK3NB64MqfYw+7WNNJMPnhoaI1ATi0yaByA7bmOtmF3tAfOrXOB5Nm1IzLp9BiRbQQcfplINjK6jqGzSCjbrMojzYclrCDZcEdcMhDhaEaIJdv0TW7RhTbIziUaKnH1nI9oKp/FnNHxeyVQNX8CHWDaPEnqKqWJ+T3ImiQgQRLgG4VG0tmg7+6sRU4DHBecgl1MF8JxunljaW+S/K4LMqgigHm0O1hFBSXl+Gn4w2dqcTrl6pGkxD3aqauvmExXEORrwe0vpYZxfdmkTLb1pPgqEGBnktKMwPj7S8l6SqMmkvwYO+vA4nJb/hoq8wEUyvlfUnhxzcOsG8q1Lk7QjKSvpB/PqbREODI7OCA2TN4X0U9UV1ChhTfX93n9bH7g83rX92MWQBUOuz990x/ubtv31alAIt4kBy+MBkyFjV9Zo07EOFgD0dsjikXWLfECMRolSDROdB4XjSSbyoXhjPFJ25OVGcCzQL8Cct2U+Sv3nEONMG30tqWNjrQMWQfqRLYkjMGwR7vmRYHqPg9wwZqh2cNTh9gmotnIb91MOddlj2TpFF7nPN5X/yR6FM7O/UyIe1fmbfjBDlMOqouGh7/2nSnv2AodnQBboE4AgXY8usrsXNyz8Wfkqwc7y5cLCGmVHLvQOmxoVm/ZeiNzSomzMyrnDDhDyT9QlGyAA/xjE4rhfAUzBZf7f+EnKik1k+pbN8U33umP69iW5ShXAFiTOVfhUu2+O0pBVknov17EjzrvoS/uo+tiky/+e1qVlJZu4iO7Fz78LgVlKRwIZua5bsS1MhLFvHeX2vQtu93JsqQ49UekRutbRw9vhJp2cXOEhdiwuG823DM7AuikQWDpVUP1eX/Q9/sV3U9glE495LOBmSEntERidkXIpZ988b3zNtUxJNT+9iqdW/QrPmGlxWF7QhkbNS1HlCo8QUwRcneITya0LC8m3bhiIpPBOMZSAU39M/qz13DD7v6pS3Z2XhivSAlOdiwbK4dMIuu1xoS6vewonjYugFkSZHN8ao+feBvBQhMVBugw0HFTwRmXYiBEDZbqZGMBf2b2ZuX8SgPqapjGAKjrVzklZX62c0RE2pWbaXOZb7CGkFLsZACcqGkjd+bTVeBCbSdGeLrGXZRXCv0pPB/8evVkwKdlcSkArafszG8jghqg4kyMlhsPmvJq2Pk0uPaiYHhUuJfdShO2qNhyNEijS3tpzqqKahduuOTDt1yV7LIUu2f1Ut2ARq0WuUs1Z8zYeR1V63sgVI5FZTFA8ttqD3IG0PpqSMizoLyfoQpjgLejAiUo9NzEstqjyTnPF1e8MrU6NzE38SfoEPwwsLogG0LuIAIMaNzzJDgq/XxSqD+zXqI0HKMMmKgvEG5NQq8ybPYarmcDxjHPcsjmCHYqDg1SPczSuktBy8hb5tFDr3ExG+soqiMbOSxcmYOkh5t79DuzHWWMSdPk/T/J+O7FVhLTPwXIoFHEeTvEBzAaoGfg0CJ7pn4pEDXJs5U6AROdtAJqwJ2C1OhE7GjcGYYmCmLMG6ykHuZmGDNqX7E3Fgh2BBzkxA3Hgjt9GdF0pBtJIh7tEyHii/d8EdxtX2+rGtkz/4YJ4TU0I1jzMYhec1YOWZ0a+nCCrSpuvNyBHY5eWdM5ZvEGf1Ac9dBqwtu9zyoOE1XyRf5ZGFfMQRqYp/6EHI6MwHlp2mff93PPCAmDN3T78lLbxWgz9Rj5OACOSu7qoKxrt7NjMGgTsbUiwHGMpGiVkPDaUojXc+xRFlZisq+1d2/Y4TCx38ZKAaZtC0PHTYcYiSG/DWrzAe0I6M5KB65kEfhB9rLduFh1I3c55CAjwYTRMDRV/FzfUw/5LMKHHeZ/74UeUPZ1cYUqNcbC16of4wWiq62NQfNtzoNnNJwWRlNmPaT5OIlh67jfukDf95E8Ddha5GjYa7vHtjYZCAtH1t8ziYlItWhpfJLcntPaiLgABSJjvG8kdUzGeh3oylWd+eHmJm5p37zci5MDXp7EUfFZ9CR9J4CXPEtHorMzHGj4taSn8Tw3MDmNCLo7BcGvl73/l3rovtEeQlIs891Ws4NxrP9ZBmKX4tikvrZ55T6VqdN5//f4UPCum0s/3DfnHGPVzI8Mlzo+Yt+mHMV4QdFGwI/VZaUYjnRBQiquuS4SdFOGnUoeCe/ANGOcGMtQs5aSl5TdP9ER4Lu3K3eWtP0dyw6V32AylPWbdCXNtQdQ4aMkKkZq92+gXXrPUd968A1k2cDdq5baW+Ye8RivyUfyVMwqjlxN8dIO7lMI+PEP+Fae2HswurFgB9+YgQNHtn7DwbhZ24BIHQtPRLzF9i4l1uRhBbG33O2ELGDiXE8E7TIwZ1ZiVAkWxzKoA69Y07fKVyKxAEObascB+zfbz3HThgB"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm settling on the output format now: a single-line JSON object for the policy schedule. The policy number is POL-AU-954741, the previous policy and renewal date are both empty strings, and the tax is GST at 10%. For the base premium I'm keeping the value exactly as printed, so it reads \"AUD 42,900,\" and I'm moving on to the total payable.\n\nI'm finishing the total payable as AUD 47,205. Next I'm listing the header details: insurer, insured, broker, country, and the industry description with its label. I'm also working out the cover names and the limits, deductibles and dates for each section.\n\nI'm checking the invoice arithmetic now: the total payable of AUD 47,205 adds a 15 document processing fee on top of the 42,900 base premium and its 4,290 GST, and it matches the printed figure. I'm making sure the output is a single line with no markdown.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1449,
+   "prompt_tokens": 5507,
+   "total_tokens": 6956,
+   "completion_tokens_details": {
+    "reasoning_tokens": 697,
+    "text_tokens": 752
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5507,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/proton_drive/jade_packaging_enterprise_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5352,
+ "output_tokens": 1384,
+ "cost_usd": 0.0012272,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-949064\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 36,400\",\"total_payable\":\"MYR 38,594\",\"lines\":[{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Jade Packaging Enterprise\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 16,000\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-08-09\",\"expiry_date\":\"2027-08-09\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Jade Packaging Enterprise\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"MYR 6,900\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-08-09\",\"expiry_date\":\"2027-08-09\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Jade Packaging Enterprise\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 13,500\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-08-09\",\"expiry_date\":\"2027-08-09\"}]}",
+ "response": {
+  "id": "chatcmpl-a754f76c-bb16-4430-8e94-27590aa00644",
+  "created": 1798034823,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-949064\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 36,400\",\"total_payable\":\"MYR 38,594\",\"lines\":[{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Jade Packaging Enterprise\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 16,000\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-08-09\",\"expiry_date\":\"2027-08-09\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Jade Packaging Enterprise\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"MYR 6,900\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-08-09\",\"expiry_date\":\"2027-08-09\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Jade Packaging Enterprise\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 13,500\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-08-09\",\"expiry_date\":\"2027-08-09\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting the policy number POL-MY-949064 and that no previous policy number or renewal due date is stated, so both stay blank. The tax is SST at 6%, and the pre-tax total is MYR 36,400. The total payable is MYR 38,594 per the Premium Summary, and the tax invoice shows the same figure but adds a 10 document processing fee.\n\nI'm working through the rest of the schedule now: the three covers (Property/Fire, Burglary, Workmen's Compensation), the insurer, insured, broker and industry details, and the premium, limit and deductible for each line. The premiums are stated before SST, and the policy runs from 2026-08-09 to 2027-08-09.\n\nNoting the Section 2 Burglary product text, then recording the Workmen's Compensation premium of MYR 13,500. The output should be a single-line JSON with every required field filled, and the insurer and broker are the same for that cover.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting the policy number POL-MY-949064 and that no previous policy number or renewal due date is stated, so both stay blank. The tax is SST at 6%, and the pre-tax total is MYR 36,400. The total payable is MYR 38,594 per the Premium Summary, and the tax invoice shows the same figure but adds a 10 document processing fee.\n\nI'm working through the rest of the schedule now: the three covers (Property/Fire, Burglary, Workmen's Compensation), the insurer, insured, broker and industry details, and the premium, limit and deductible for each line. The premiums are stated before SST, and the policy runs from 2026-08-09 to 2027-08-09.\n\nNoting the Section 2 Burglary product text, then recording the Workmen's Compensation premium of MYR 13,500. The output should be a single-line JSON with every required field filled, and the insurer and broker are the same for that cover.\n\n",
+       "signature": "CAQS9RAKEAgkGAI4AUIIdGhpbmtpbmcSDIrXCon3ssNesKmsBBoMlwKvIN6W0NczqU06IjBx29rssSyukiZRakiyt6zQbyLATucau/9Hxymsr/VdNjTG52s0ZG/Bj9G79i4GdSQqkhDxxxWzSGei946VO3fUwdx/Sg4USEg5znWknDEPr4Cz77A9FxJJ4dwcoLwlUw9b/CqllUlpA8edX9zqlmH1HgOrLEAdSEJGT63bE3epDv1NUtfTUmXA+afcEKdlWT2xGRuo45/kFa40llJ0j8tdbNlr07Ndi6fn2VwAnegGEARUH/7cREGY9RO5JUZi80CJoC0l+XtV93ZeFdoscILMVtycy0sx2O2qzdtL/WDs7W8VV7gpukIK8H0oxdmiQ+OUn/t+8aQYWbeJhkct9BKUX6D0+YqT3gB17Xg4IWTF1/GEzYlcDrWvon/r0YmVEUqvxikdWbPNQ6fS1LEYdW/xuVhag/LQqSyUNm/c4ws3+itOr8FiZ4eqS+w5EcnMp7caYqNCD/U4OiGSCcHivBD1aezGX+g3Mle0/0V5roD1aXo5422Idx6lbF4Q0wo8QMQdX0DMdfo5K4oN7/zb3iVN1kOQOhEqv7x1br8Dm+r1U5oLLujZbKFWi4rp/0yar7Tv5Z6TMWsskFltan6Ht4a3IjjPXxOigLGrd5wVZXYTr6/y46QTZilItHzl27ZULbGUzV90UpcXwEZxJ4p3ADuji1OgTSFKNC/QE7d6VBYVp1vxeHo68+Pth4pZAiQoDVexu/URtlohm3riTsqWXkshPYypTBr4smETA6yzb8gzgcQkQPb3ha3w+l6IGyXU4DzrKRsCrbYbqwhKWqyI72C/9eG0oVHSyMlzwNf7hl/EYK78bicxTPG10H4JXRYucUtRimrESwhjmnrCMT0h6LMcX2v9k5+c9YIdGYyRyWjeHXm+hfS0VbKSmyIlxpod2n5COucAZyfsfcmggT8G+mI5twO6JIYmxf/I3kb7Iwrgo2TU/UVfFNjBs3spUtup1huJjbUZL9FU232jzd8mgHed0Gb39vVUVKcD9iXJz2shpaVv4wk7sy4HguvsNJ5/V8jiIWTL9Z9urE1YQc7XMVX7CGZM2HWSdKgTPI+V6fqXBskyDCWk8n3H7a5M4f/MzCOKc5HdaJFhYayfQp7zb87RpBBK6Un0MsV5W+tbzvaGO9ZFMnWQ0zKc+Zd+2bJrbhZrgSy5N4AkeZgBYMM23x9gHITj2HNIha+qK1vhW8AWp/CH3kc9MTZirrMQtsLbemQaNF20w0myIvRF/ZZiuqwmJdLKUzUmhYlhdjilfaBYuAk/6p2hJ3OcUW2wPbVpN3ZU+sXh9OLKur+dnGvoukGklulyqKKe35g4rGOIFr4J7zBe4X7Bn2PvGaRECK3/qixgE1TMZMI5wzIlGqVAMW4R1ruWpBsjzIBGv4Fp9/SvqNbIz3+1MiT3aYAWIMOgKAXxhKrB1GZDPxgu/FArqWwLmK1X6qPmIP+Hx9Agar0uq1ZWIC9OzZItV2AwM99eu7SpgFob20X07gSHqVTEuwmDuDk7eQqqj5qFpOOgpyqfQ2mjHvmQtTh1UkT5GHUdyUcyymfimYmjQpsjFRhaQuCUVgxzNYbzvOydvisCF29XSARSjwnOqcVcasQySXIbd9k7AKCWtBAlTe2tqaTeLmsbZ5Adu2REPn31S4+S1ZhDu8FQ81lRC4K93psFbX3uq5oLswK4/zm/0LlbA1t4KQ27wNfd/UKPjSmWE2VTn+qNHekY4EvNGxRBqrVQflIYGvVBtzOutEKfUeCsTghRY1b4APWSARjn1Nkj7RxKWvsTLrnguIuPUpuP7aVi2Kf/VwyLUaoK8LCg2FKUD9KM9Te/bnRhglXDz2lTuLbUrvIcnbfPkxSZKsgJiDnOxpnqdjYkTI1bB9eL5JI+SXhONCSW6A8U0uIvc0Zc/DE7jKVdHjsfMZHpdMAEaLkrKbkD6mdQU+e3M49EC3j32yD7A8p80VkALMdTvVKccuIKD/VV2XObaOJ2mtkHRco2oV+cEpl4WfjU/6+ow8tXwkIFtvaot+ylh/XkLIX3HApgG1fvU0Qm2B+IL6kE3+c5xMko/gKwdVCXx+H4xU2m7Pq/GgBHuJZlgEBh7sv/6OVZsD3kerNmx7ujJUaydqDQ8yKEchdshh2cTeO/q2gGMb9gZhnYT0SpMq6oijrBNxqri6JvlM0C+In+cDqdaA355+OPPF3dMVWsPcKmj1DDTueFTqdE/Rox3emWfO2G7u2L7gdnkh5MVCySGPL2hiKaOlIWXOdcRIrWSf7AukEINceKqe+Gbc18g4uiawmZr39yjyj+Sy42z6lMmAxQJsOZHX/10DCuz//pVUIR20Y+LEffLQ5pdtvWtQY1pGuucYbZ3hGP1L7EGT/+KSlNG8fYeMF7+8uXDtrqQZzDXZv5KHYhOZDZk/Cxh/Tv8Ss321A6+ZYukBQqoOpiMMNV7ZrsmF+bRLvlu7qiX4WI83PJfO3y59r18cf8iOiGfoiI2u+ZV0EQdb1/p13/f34U+Cr+kF+6tZ2JkJ/7o/mG9AJjH/wypo5VAJ61YlGx++++iizXGK/4XRgLGHMm7jUdpv69/PdcmkR/jqP8vW4Lc+L6E73kJHGOmiAIoyYteCO5nmtf+sGqe1ZNXmADbBYiuFLsFstpoIebanI4pY8bHjtJSVK9IW3uLHaHAUmvw75kpMYo5GS8l5KKWUGF0ziOsvW2Ft7K73cVrfNNtwRGpkxkLidevAlDFUoAiAq6jPh3iOVTepcvbtmEQKsm5esM7FX5I/5ldxPtXo3F7GL8mgfWOIzY5RNcgIIqciq7vE/TULGwHPcvIysLwYRfsu29Qs1FMkNiZgP2IYzECxgB"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting the policy number POL-MY-949064 and that no previous policy number or renewal due date is stated, so both stay blank. The tax is SST at 6%, and the pre-tax total is MYR 36,400. The total payable is MYR 38,594 per the Premium Summary, and the tax invoice shows the same figure but adds a 10 document processing fee.\n\nI'm working through the rest of the schedule now: the three covers (Property/Fire, Burglary, Workmen's Compensation), the insurer, insured, broker and industry details, and the premium, limit and deductible for each line. The premiums are stated before SST, and the policy runs from 2026-08-09 to 2027-08-09.\n\nNoting the Section 2 Burglary product text, then recording the Workmen's Compensation premium of MYR 13,500. The output should be a single-line JSON with every required field filled, and the insurer and broker are the same for that cover.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1384,
+   "prompt_tokens": 5352,
+   "total_tokens": 6736,
+   "completion_tokens_details": {
+    "reasoning_tokens": 672,
+    "text_tokens": 712
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5352,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

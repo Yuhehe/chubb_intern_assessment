@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/all_others/prime_contractors_trading_sdn_bhd_quotation.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4707,
+ "output_tokens": 728,
+ "cost_usd": 0.0008347,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Kinabalu Peak Mutual\",\"insured_name\":\"Prime Contractors Trading Sdn. Bhd.\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"Menjalankan perniagaan runcit pelbagai cawangan / Operates a multi-outlet retail business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"MYR 4,400\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"31/07/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-b0b3b83e-4b8f-4ecf-ab01-a135fff2d045",
+  "created": 1798034719,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Kinabalu Peak Mutual\",\"insured_name\":\"Prime Contractors Trading Sdn. Bhd.\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"Menjalankan perniagaan runcit pelbagai cawangan / Operates a multi-outlet retail business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"MYR 4,400\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"31/07/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key details from this Kinabalu Peak Mutal quote: the insured is Prime Contractors Trading Sdn. Bhd., a multi-outlet retail business, so it maps to the Retail Trade industry label. The product is Burglary, with a MYR 4,400 premium, a MYR 2,000,000 limit, and a MYR 1,000 deductible.\n\nI'm working through the rest of the quote fields now: effective date of 31/07/2026, no expiry, and no tax or broker stated, with the insurer being Kinabalu Peak Mutual. The document is a single quote with the policy number, previous policy, renewal date, and tax fields left empty, and no printed total, so I'm treating the premium as the only figure. The insured name stays exactly as printed, and the output will be a single-line JSON with the product set to Burglary.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key details from this Kinabalu Peak Mutal quote: the insured is Prime Contractors Trading Sdn. Bhd., a multi-outlet retail business, so it maps to the Retail Trade industry label. The product is Burglary, with a MYR 4,400 premium, a MYR 2,000,000 limit, and a MYR 1,000 deductible.\n\nI'm working through the rest of the quote fields now: effective date of 31/07/2026, no expiry, and no tax or broker stated, with the insurer being Kinabalu Peak Mutual. The document is a single quote with the policy number, previous policy, renewal date, and tax fields left empty, and no printed total, so I'm treating the premium as the only figure. The insured name stays exactly as printed, and the output will be a single-line JSON with the product set to Burglary.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key details from this Kinabalu Peak Mutal quote: the insured is Prime Contractors Trading Sdn. Bhd., a multi-outlet retail business, so it maps to the Retail Trade industry label. The product is Burglary, with a MYR 4,400 premium, a MYR 2,000,000 limit, and a MYR 1,000 deductible.\n\nI'm working through the rest of the quote fields now: effective date of 31/07/2026, no expiry, and no tax or broker stated, with the insurer being Kinabalu Peak Mutual. The document is a single quote with the policy number, previous policy, renewal date, and tax fields left empty, and no printed total, so I'm treating the premium as the only figure. The insured name stays exactly as printed, and the output will be a single-line JSON with the product set to Burglary.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 728,
+   "prompt_tokens": 4707,
+   "total_tokens": 5435,
+   "completion_tokens_details": {
+    "reasoning_tokens": 431,
+    "text_tokens": 297
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4707,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/barrier_reef/sunrise_builders_group_pty_ltd_quotation.txt",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2857,
+ "output_tokens": 723,
+ "cost_usd": 0.0006472,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Sunrise Builders Group Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"undertakes residential and commercial building construction projects\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 18,200\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"30 Jun 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-fd215af9-068a-4fa1-a482-fb080d155623",
+  "created": 1798034710,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Sunrise Builders Group Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"undertakes residential and commercial building construction projects\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 18,200\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"30 Jun 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm settling the single-insurer details: Barrier Reef Mutual Assurance as the insurer, Sunrise Builders Group Pty. Ltd. as the insured, no broker named, Australia as the country, and Construction as the industry. The product line is \"Property / Fire,\" taken from the stated Line of Business.\n\nI'm working through the money and date fields now. The premium is AUD 18,200 and it's the only cover, but no printed total or tax is given, so I'm leaving those empty rather than calculating them. The effective date comes from the quotation validity, 30 Jun 2026, while the policy number, expiry and renewal fields stay blank, and the limit and deductible are AUD 1,000,000 and AUD 5,000.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm settling the single-insurer details: Barrier Reef Mutual Assurance as the insurer, Sunrise Builders Group Pty. Ltd. as the insured, no broker named, Australia as the country, and Construction as the industry. The product line is \"Property / Fire,\" taken from the stated Line of Business.\n\nI'm working through the money and date fields now. The premium is AUD 18,200 and it's the only cover, but no printed total or tax is given, so I'm leaving those empty rather than calculating them. The effective date comes from the quotation validity, 30 Jun 2026, while the policy number, expiry and renewal fields stay blank, and the limit and deductible are AUD 1,000,000 and AUD 5,000.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm settling the single-insurer details: Barrier Reef Mutual Assurance as the insurer, Sunrise Builders Group Pty. Ltd. as the insured, no broker named, Australia as the country, and Construction as the industry. The product line is \"Property / Fire,\" taken from the stated Line of Business.\n\nI'm working through the money and date fields now. The premium is AUD 18,200 and it's the only cover, but no printed total or tax is given, so I'm leaving those empty rather than calculating them. The effective date comes from the quotation validity, 30 Jun 2026, while the policy number, expiry and renewal fields stay blank, and the limit and deductible are AUD 1,000,000 and AUD 5,000.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 723,
+   "prompt_tokens": 2857,
+   "total_tokens": 3580,
+   "completion_tokens_details": {
+    "reasoning_tokens": 444,
+    "text_tokens": 279
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2857,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

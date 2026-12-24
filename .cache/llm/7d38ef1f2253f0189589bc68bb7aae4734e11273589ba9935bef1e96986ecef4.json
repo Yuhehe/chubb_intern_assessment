@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/victoria_harbour/landmark_brothers_holdings_ltd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4662,
+ "output_tokens": 1139,
+ "cost_usd": 0.0010357,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-722174\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 24,700\",\"total_payable\":\"HKD 24,750\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Landmark & Brothers Holdings Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 24,700\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-05-20\",\"expiry_date\":\"2027-05-20\"}]}",
+ "response": {
+  "id": "chatcmpl-a51f622b-a660-424e-9058-d6f6ad5c9316",
+  "created": 1798034801,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-722174\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 24,700\",\"total_payable\":\"HKD 24,750\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Landmark & Brothers Holdings Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 24,700\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-05-20\",\"expiry_date\":\"2027-05-20\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "Next I'm checking the policy schedule for POL-HK-722174, where the previous policy and renewal date are blank and no tax name or rate is given. The printed base premium is HKD 24,700 before tax and charges, and the total payable is HKD 24,750. I also see a document processing fee of 50 noted on the debit note.\n\nI'm settling the cover details next: the cover is Property / Fire, the insurer is Victoria Harbour Mutual, and the broker is Trident Broking. I'm weighing the industry label for the insured business, which describes a logistics and distribution network, and I'm trying to decide on the exact wording for the product name.\n\nNow I'm settling the remaining figures: the premium of HKD 24,700 covers the property cover alone, with no tax added, so it's recorded as not stated. The sum insured is HKD 2,000,000 with a HKD 1,000 deductible, running from 20 May 2026 to 20 May 2027. Since the clauses are only sub-limits, there's just the one line to fill in, and I'm getting the output ready as a single-line JSON object.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "Next I'm checking the policy schedule for POL-HK-722174, where the previous policy and renewal date are blank and no tax name or rate is given. The printed base premium is HKD 24,700 before tax and charges, and the total payable is HKD 24,750. I also see a document processing fee of 50 noted on the debit note.\n\nI'm settling the cover details next: the cover is Property / Fire, the insurer is Victoria Harbour Mutual, and the broker is Trident Broking. I'm weighing the industry label for the insured business, which describes a logistics and distribution network, and I'm trying to decide on the exact wording for the product name.\n\nNow I'm settling the remaining figures: the premium of HKD 24,700 covers the property cover alone, with no tax added, so it's recorded as not stated. The sum insured is HKD 2,000,000 with a HKD 1,000 deductible, running from 20 May 2026 to 20 May 2027. Since the clauses are only sub-limits, there's just the one line to fill in, and I'm getting the output ready as a single-line JSON object.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "Next I'm checking the policy schedule for POL-HK-722174, where the previous policy and renewal date are blank and no tax name or rate is given. The printed base premium is HKD 24,700 before tax and charges, and the total payable is HKD 24,750. I also see a document processing fee of 50 noted on the debit note.\n\nI'm settling the cover details next: the cover is Property / Fire, the insurer is Victoria Harbour Mutual, and the broker is Trident Broking. I'm weighing the industry label for the insured business, which describes a logistics and distribution network, and I'm trying to decide on the exact wording for the product name.\n\nNow I'm settling the remaining figures: the premium of HKD 24,700 covers the property cover alone, with no tax added, so it's recorded as not stated. The sum insured is HKD 2,000,000 with a HKD 1,000 deductible, running from 20 May 2026 to 20 May 2027. Since the clauses are only sub-limits, there's just the one line to fill in, and I'm getting the output ready as a single-line JSON object.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1139,
+   "prompt_tokens": 4662,
+   "total_tokens": 5801,
+   "completion_tokens_details": {
+    "reasoning_tokens": 811,
+    "text_tokens": 328
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4662,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

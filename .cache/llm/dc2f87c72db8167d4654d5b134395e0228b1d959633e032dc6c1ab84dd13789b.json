@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/pacific_produce_group_pty_ltd_quotation.txt",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2850,
+ "output_tokens": 1103,
+ "cost_usd": 0.0008364999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"AUD18,100\",\"total_payable\":\"AUD18,100\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Pacific Produce Group Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire cover\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD18,100\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD5,000,000\",\"deductible\":\"AUD5,000\",\"effective_date\":\"2026-10-04\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-7f53ef1e-1b22-4560-bc38-833c32ca73c7",
+  "created": 1798034733,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"AUD18,100\",\"total_payable\":\"AUD18,100\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Pacific Produce Group Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire cover\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD18,100\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD5,000,000\",\"deductible\":\"AUD5,000\",\"effective_date\":\"2026-10-04\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting that the quote comes from Koala Comfort Insurance, with the insured as Pacific Produce Group Pty. Ltd. and no broker stated. The industry text describes a client based in Australia providing corporate financial and advisory services, which is labeled Financial Services, even though the insured's name suggests produce. I'll copy the details as printed and leave that mismatch as it is.\n\nI'm treating the country as AU and the currency as AUD, with the premium of AUD18,100 stated per annum and no tax mentioned, so premium tax is not stated. I'm unsure whether to treat that premium as the printed total before tax, since the document shows only the one figure and I don't want to guess.\n\nI'm filling both the total before tax and the total payable with AUD18,100, since that's the only printed amount and no tax is stated. Policy number, previous policy, renewal date and tax details stay empty. The effective date is 2026-10-04 from the quote's validity wording, with the limit at AUD5,000,000 and the deductible at AUD5,000 as product text Property / Fire cover.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting that the quote comes from Koala Comfort Insurance, with the insured as Pacific Produce Group Pty. Ltd. and no broker stated. The industry text describes a client based in Australia providing corporate financial and advisory services, which is labeled Financial Services, even though the insured's name suggests produce. I'll copy the details as printed and leave that mismatch as it is.\n\nI'm treating the country as AU and the currency as AUD, with the premium of AUD18,100 stated per annum and no tax mentioned, so premium tax is not stated. I'm unsure whether to treat that premium as the printed total before tax, since the document shows only the one figure and I don't want to guess.\n\nI'm filling both the total before tax and the total payable with AUD18,100, since that's the only printed amount and no tax is stated. Policy number, previous policy, renewal date and tax details stay empty. The effective date is 2026-10-04 from the quote's validity wording, with the limit at AUD5,000,000 and the deductible at AUD5,000 as product text Property / Fire cover.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting that the quote comes from Koala Comfort Insurance, with the insured as Pacific Produce Group Pty. Ltd. and no broker stated. The industry text describes a client based in Australia providing corporate financial and advisory services, which is labeled Financial Services, even though the insured's name suggests produce. I'll copy the details as printed and leave that mismatch as it is.\n\nI'm treating the country as AU and the currency as AUD, with the premium of AUD18,100 stated per annum and no tax mentioned, so premium tax is not stated. I'm unsure whether to treat that premium as the printed total before tax, since the document shows only the one figure and I don't want to guess.\n\nI'm filling both the total before tax and the total payable with AUD18,100, since that's the only printed amount and no tax is stated. Policy number, previous policy, renewal date and tax details stay empty. The effective date is 2026-10-04 from the quote's validity wording, with the limit at AUD5,000,000 and the deductible at AUD5,000 as product text Property / Fire cover.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1103,
+   "prompt_tokens": 2850,
+   "total_tokens": 3953,
+   "completion_tokens_details": {
+    "reasoning_tokens": 823,
+    "text_tokens": 280
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2850,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

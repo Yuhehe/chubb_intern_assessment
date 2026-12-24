@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/egg_tart/diamond_produce_company_limited_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4783,
+ "output_tokens": 1144,
+ "cost_usd": 0.0010503,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-675964\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 26,300\",\"total_payable\":\"HKD 26,350\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Diamond Produce Co. Limited\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 20,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-08-31\",\"expiry_date\":\"2027-08-31\"},{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Diamond Produce Co. Limited\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 6,200\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-08-31\",\"expiry_date\":\"2027-08-31\"}]}",
+ "response": {
+  "id": "chatcmpl-d4a5d52f-95c7-4abd-83bb-df0fa84ae081",
+  "created": 1798034778,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-675964\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 26,300\",\"total_payable\":\"HKD 26,350\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Diamond Produce Co. Limited\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 20,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-08-31\",\"expiry_date\":\"2027-08-31\"},{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Diamond Produce Co. Limited\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 6,200\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-08-31\",\"expiry_date\":\"2027-08-31\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the policy number POL-HK-675964 from the schedule, and leaving the previous policy number and renewal date empty since neither is stated. There's no tax named or rated, so those fields stay blank too. I'm checking the total before tax, which is HKD 26,300, and now I'm looking at the total payable line.\n\nI'm working through the remaining schedule fields: the two insurance covers, the insurer and insured details, premiums of HKD 20,100 and 6,200, the limits and deductibles, and the effective and expiry dates. I'm leaving the tax fields as not stated and writing the result as a single line of JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the policy number POL-HK-675964 from the schedule, and leaving the previous policy number and renewal date empty since neither is stated. There's no tax named or rated, so those fields stay blank too. I'm checking the total before tax, which is HKD 26,300, and now I'm looking at the total payable line.\n\nI'm working through the remaining schedule fields: the two insurance covers, the insurer and insured details, premiums of HKD 20,100 and 6,200, the limits and deductibles, and the effective and expiry dates. I'm leaving the tax fields as not stated and writing the result as a single line of JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the policy number POL-HK-675964 from the schedule, and leaving the previous policy number and renewal date empty since neither is stated. There's no tax named or rated, so those fields stay blank too. I'm checking the total before tax, which is HKD 26,300, and now I'm looking at the total payable line.\n\nI'm working through the remaining schedule fields: the two insurance covers, the insurer and insured details, premiums of HKD 20,100 and 6,200, the limits and deductibles, and the effective and expiry dates. I'm leaving the tax fields as not stated and writing the result as a single line of JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1144,
+   "prompt_tokens": 4783,
+   "total_tokens": 5927,
+   "completion_tokens_details": {
+    "reasoning_tokens": 629,
+    "text_tokens": 515
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4783,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

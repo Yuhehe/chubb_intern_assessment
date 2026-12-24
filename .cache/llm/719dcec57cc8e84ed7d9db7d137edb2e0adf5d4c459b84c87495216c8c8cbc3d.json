@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/egg_tart/grand_foods_limited_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4681,
+ "output_tokens": 847,
+ "cost_usd": 0.0008916,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-383668\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 15,500\",\"total_payable\":\"HKD 15,550\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Grand Foods Ltd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 15,500\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-12-25\",\"expiry_date\":\"2027-12-25\"}]}",
+ "response": {
+  "id": "chatcmpl-cff8532b-0d94-41be-86ea-9016fc666b49",
+  "created": 1798034773,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-383668\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 15,500\",\"total_payable\":\"HKD 15,550\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Grand Foods Ltd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 15,500\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-12-25\",\"expiry_date\":\"2027-12-25\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the policy number, the base premium of HKD 15,500, and the total payable of HKD 15,550 from the schedule, leaving the previous policy, renewal date, and tax fields blank since none are stated. I'm also noting that the 15,550 figure appears to include a processing fee.\n\nI'm filling in the rest of the schedule fields: the cover is Property / Fire, insurer Egg Tart Insurance Group, insured Grand Foods Ltd, broker Keystone Risk Partners, country HK, currency HKD, and the policy runs from 2026-12-25 to 2027-12-25. I'm also marking premium tax as not stated, since none is mentioned, and ignoring the sub-limit clause.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the policy number, the base premium of HKD 15,500, and the total payable of HKD 15,550 from the schedule, leaving the previous policy, renewal date, and tax fields blank since none are stated. I'm also noting that the 15,550 figure appears to include a processing fee.\n\nI'm filling in the rest of the schedule fields: the cover is Property / Fire, insurer Egg Tart Insurance Group, insured Grand Foods Ltd, broker Keystone Risk Partners, country HK, currency HKD, and the policy runs from 2026-12-25 to 2027-12-25. I'm also marking premium tax as not stated, since none is mentioned, and ignoring the sub-limit clause.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the policy number, the base premium of HKD 15,500, and the total payable of HKD 15,550 from the schedule, leaving the previous policy, renewal date, and tax fields blank since none are stated. I'm also noting that the 15,550 figure appears to include a processing fee.\n\nI'm filling in the rest of the schedule fields: the cover is Property / Fire, insurer Egg Tart Insurance Group, insured Grand Foods Ltd, broker Keystone Risk Partners, country HK, currency HKD, and the policy runs from 2026-12-25 to 2027-12-25. I'm also marking premium tax as not stated, since none is mentioned, and ignoring the sub-limit clause.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 847,
+   "prompt_tokens": 4681,
+   "total_tokens": 5528,
+   "completion_tokens_details": {
+    "reasoning_tokens": 538,
+    "text_tokens": 309
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4681,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

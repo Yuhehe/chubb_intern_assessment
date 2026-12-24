@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/boomerang_insurance/crystal_builders_pty_ltd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4741,
+ "output_tokens": 1092,
+ "cost_usd": 0.0010201,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-128467\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 16,900\",\"total_payable\":\"AUD 18,605\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Crystal Builders Pty. Ltd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 16,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-02\",\"expiry_date\":\"2027-10-02\"}]}",
+ "response": {
+  "id": "chatcmpl-8f0d9cfa-d000-4526-a625-2e003752c392",
+  "created": 1798034714,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-128467\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 16,900\",\"total_payable\":\"AUD 18,605\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Crystal Builders Pty. Ltd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 16,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-02\",\"expiry_date\":\"2027-10-02\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reading through the policy schedule: policy number POL-AU-128467, no previous policy and no renewal date stated, GST at 10%. The total before tax is 16,900 AUD, and I'm deciding whether to keep the currency with it. The total payable is 18,605 AUD, and I'm checking that against the premium figure.\n\nI'm settling the remaining schedule fields: the insured is Crystal Builders Pty. Ltd. with Boomerang Insurance Group as insurer and Keystone Risk Partners as broker, and the country is AU. For the business description I'll keep what the schedule prints, \"offers financial advisory and wealth management services,\" and label the industry Financial Services, even though the insured's name suggests building work. For the product I'm weighing the cover name \"Property / Fire\" against the fuller class-of-business wording.\n\nI'm weighing how to phrase the cover name: the full class-of-business string as printed, or just \"Property / Fire.\" I'll take the printed wording. The currency is AUD, the premium for this cover is 16,900, and GST is added on top of premiums, so the premium stays exclusive of tax. The sum insured is AUD 1,000,000 and the deductible is AUD 1,000, running from 2026-10-02 to 2027-10-02. The clauses are sub-limits rather than separate lines, so they don't go in the list.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reading through the policy schedule: policy number POL-AU-128467, no previous policy and no renewal date stated, GST at 10%. The total before tax is 16,900 AUD, and I'm deciding whether to keep the currency with it. The total payable is 18,605 AUD, and I'm checking that against the premium figure.\n\nI'm settling the remaining schedule fields: the insured is Crystal Builders Pty. Ltd. with Boomerang Insurance Group as insurer and Keystone Risk Partners as broker, and the country is AU. For the business description I'll keep what the schedule prints, \"offers financial advisory and wealth management services,\" and label the industry Financial Services, even though the insured's name suggests building work. For the product I'm weighing the cover name \"Property / Fire\" against the fuller class-of-business wording.\n\nI'm weighing how to phrase the cover name: the full class-of-business string as printed, or just \"Property / Fire.\" I'll take the printed wording. The currency is AUD, the premium for this cover is 16,900, and GST is added on top of premiums, so the premium stays exclusive of tax. The sum insured is AUD 1,000,000 and the deductible is AUD 1,000, running from 2026-10-02 to 2027-10-02. The clauses are sub-limits rather than separate lines, so they don't go in the list.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reading through the policy schedule: policy number POL-AU-128467, no previous policy and no renewal date stated, GST at 10%. The total before tax is 16,900 AUD, and I'm deciding whether to keep the currency with it. The total payable is 18,605 AUD, and I'm checking that against the premium figure.\n\nI'm settling the remaining schedule fields: the insured is Crystal Builders Pty. Ltd. with Boomerang Insurance Group as insurer and Keystone Risk Partners as broker, and the country is AU. For the business description I'll keep what the schedule prints, \"offers financial advisory and wealth management services,\" and label the industry Financial Services, even though the insured's name suggests building work. For the product I'm weighing the cover name \"Property / Fire\" against the fuller class-of-business wording.\n\nI'm weighing how to phrase the cover name: the full class-of-business string as printed, or just \"Property / Fire.\" I'll take the printed wording. The currency is AUD, the premium for this cover is 16,900, and GST is added on top of premiums, so the premium stays exclusive of tax. The sum insured is AUD 1,000,000 and the deductible is AUD 1,000, running from 2026-10-02 to 2027-10-02. The clauses are sub-limits rather than separate lines, so they don't go in the list.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1092,
+   "prompt_tokens": 4741,
+   "total_tokens": 5833,
+   "completion_tokens_details": {
+    "reasoning_tokens": 758,
+    "text_tokens": 334
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4741,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "task": "extract",
+ "item": "au/kangaroo_hop/jade_apparel_holdings_pty_ltd_quotation.xlsx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2856,
+ "output_tokens": 282,
+ "cost_usd": 0.00042659999999999996,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Jade Apparel Holdings Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 16,900\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-05-15\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-89f9464c-6e90-4e41-b8f8-eb015e5095d1",
+  "created": 1798034720,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Jade Apparel Holdings Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 16,900\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-05-15\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": null
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 282,
+   "prompt_tokens": 2856,
+   "total_tokens": 3138,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "text_tokens": 282
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2856,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/all_others/summit_contractors_limited_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5520,
+ "output_tokens": 1492,
+ "cost_usd": 0.001298,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-234955\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 48,300\",\"total_payable\":\"HKD 48,350\",\"lines\":[{\"insurer\":\"Bauhinia Mutual Insurance\",\"insured_name\":\"Summit Contractors Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 20,000\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-10-20\",\"expiry_date\":\"2027-10-20\"},{\"insurer\":\"Bauhinia Mutual Insurance\",\"insured_name\":\"Summit Contractors Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"HKD\",\"premium\":\"HKD 11,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-10-20\",\"expiry_date\":\"2027-10-20\"},{\"insurer\":\"Bauhinia Mutual Insurance\",\"insured_name\":\"Summit Contractors Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 16,900\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-10-20\",\"expiry_date\":\"2027-10-20\"}]}",
+ "response": {
+  "id": "chatcmpl-dac7af9d-e8ac-442e-9ab6-e16e84ed4058",
+  "created": 1798034760,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-234955\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 48,300\",\"total_payable\":\"HKD 48,350\",\"lines\":[{\"insurer\":\"Bauhinia Mutual Insurance\",\"insured_name\":\"Summit Contractors Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 20,000\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-10-20\",\"expiry_date\":\"2027-10-20\"},{\"insurer\":\"Bauhinia Mutual Insurance\",\"insured_name\":\"Summit Contractors Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"HKD\",\"premium\":\"HKD 11,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-10-20\",\"expiry_date\":\"2027-10-20\"},{\"insurer\":\"Bauhinia Mutual Insurance\",\"insured_name\":\"Summit Contractors Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 16,900\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-10-20\",\"expiry_date\":\"2027-10-20\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the policy number POL-HK-234955 from the schedule, and noting that no previous policy number, renewal date, tax name, or tax rate is stated, so those stay blank. The base premium is HKD 48,300, while the total payable is HKD 48,350, which includes a processing fee.\n\nI'm settling the printed total to pay at HKD 48,350 and sorting the schedule's parties: the insurer is Bauhinia Mutual Insurance, the insured is Summit Contractors Limited, and the broker is Meridian Risk Solutions. I'm also recording the three covers as Property / Fire, Public Liability, and Workmen's Compensation, with their premiums of HKD 20,000, 11,400, and 16,900, and no tax stated, so I'll mark it not_stated.\n\nI'm setting the remaining limits and deductibles: HKD 2,000,000, 500,000, and 2,000,000 for the three covers, with deductibles of HKD 1,000, 1,000, and 2,500. The effective date runs from 2026-10-20 to 2027-10-20, and the printed total of HKD 48,350 matches the debit note, so I'll just format it as one compact JSON object in schema order.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the policy number POL-HK-234955 from the schedule, and noting that no previous policy number, renewal date, tax name, or tax rate is stated, so those stay blank. The base premium is HKD 48,300, while the total payable is HKD 48,350, which includes a processing fee.\n\nI'm settling the printed total to pay at HKD 48,350 and sorting the schedule's parties: the insurer is Bauhinia Mutual Insurance, the insured is Summit Contractors Limited, and the broker is Meridian Risk Solutions. I'm also recording the three covers as Property / Fire, Public Liability, and Workmen's Compensation, with their premiums of HKD 20,000, 11,400, and 16,900, and no tax stated, so I'll mark it not_stated.\n\nI'm setting the remaining limits and deductibles: HKD 2,000,000, 500,000, and 2,000,000 for the three covers, with deductibles of HKD 1,000, 1,000, and 2,500. The effective date runs from 2026-10-20 to 2027-10-20, and the printed total of HKD 48,350 matches the debit note, so I'll just format it as one compact JSON object in schema order.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the policy number POL-HK-234955 from the schedule, and noting that no previous policy number, renewal date, tax name, or tax rate is stated, so those stay blank. The base premium is HKD 48,300, while the total payable is HKD 48,350, which includes a processing fee.\n\nI'm settling the printed total to pay at HKD 48,350 and sorting the schedule's parties: the insurer is Bauhinia Mutual Insurance, the insured is Summit Contractors Limited, and the broker is Meridian Risk Solutions. I'm also recording the three covers as Property / Fire, Public Liability, and Workmen's Compensation, with their premiums of HKD 20,000, 11,400, and 16,900, and no tax stated, so I'll mark it not_stated.\n\nI'm setting the remaining limits and deductibles: HKD 2,000,000, 500,000, and 2,000,000 for the three covers, with deductibles of HKD 1,000, 1,000, and 2,500. The effective date runs from 2026-10-20 to 2027-10-20, and the printed total of HKD 48,350 matches the debit note, so I'll just format it as one compact JSON object in schema order.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1492,
+   "prompt_tokens": 5520,
+   "total_tokens": 7012,
+   "completion_tokens_details": {
+    "reasoning_tokens": 757,
+    "text_tokens": 735
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5520,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

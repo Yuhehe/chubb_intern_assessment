@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/batik_pattern/sunrise_sons_enterprise_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4992,
+ "output_tokens": 1262,
+ "cost_usd": 0.0011302,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-MY-312873\",\"previous_policy_number\":\"POL-MY-312873-PY\",\"renewal_due_date\":\"2027-04-22\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"34,700\",\"total_payable\":\"36,792\",\"lines\":[{\"insurer\":\"Batik Pattern Underwriters\",\"insured_name\":\"Sunrise and Sons Enterprise\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 20,400\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-05-22\",\"expiry_date\":\"2027-05-22\"},{\"insurer\":\"Batik Pattern Underwriters\",\"insured_name\":\"Sunrise and Sons Enterprise\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 14,300\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-05-22\",\"expiry_date\":\"2027-05-22\"}]}",
+ "response": {
+  "id": "chatcmpl-6c4885b7-efbf-418c-9dc2-0cdc569c20c5",
+  "created": 1798034806,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-MY-312873\",\"previous_policy_number\":\"POL-MY-312873-PY\",\"renewal_due_date\":\"2027-04-22\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"34,700\",\"total_payable\":\"36,792\",\"lines\":[{\"insurer\":\"Batik Pattern Underwriters\",\"insured_name\":\"Sunrise and Sons Enterprise\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 20,400\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-05-22\",\"expiry_date\":\"2027-05-22\"},{\"insurer\":\"Batik Pattern Underwriters\",\"insured_name\":\"Sunrise and Sons Enterprise\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 14,300\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-05-22\",\"expiry_date\":\"2027-05-22\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm putting together a single-line JSON result for this renewal notice, with the policy number, the previous policy number, and the renewal due date, plus the SST tax at 6%. I'm checking the figures too: the base premium before tax is MYR 34,700 and the total payable is MYR 36,792.\n\nI'm settling on the remaining fields for the first line: the insurer, insured, broker, country, industry, product line, currency, premium, the limit and deductible, and the policy period from May 2026 to May 2027.\n\nI'm working through the Workmen's Compensation line now: premium MYR 14,300, limit MYR 500,000, deductible MYR 5,000, with the same construction industry as the first line. I'm also confirming the document-level policy number and that the output stays on a single line without markdown.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm putting together a single-line JSON result for this renewal notice, with the policy number, the previous policy number, and the renewal due date, plus the SST tax at 6%. I'm checking the figures too: the base premium before tax is MYR 34,700 and the total payable is MYR 36,792.\n\nI'm settling on the remaining fields for the first line: the insurer, insured, broker, country, industry, product line, currency, premium, the limit and deductible, and the policy period from May 2026 to May 2027.\n\nI'm working through the Workmen's Compensation line now: premium MYR 14,300, limit MYR 500,000, deductible MYR 5,000, with the same construction industry as the first line. I'm also confirming the document-level policy number and that the output stays on a single line without markdown.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm putting together a single-line JSON result for this renewal notice, with the policy number, the previous policy number, and the renewal due date, plus the SST tax at 6%. I'm checking the figures too: the base premium before tax is MYR 34,700 and the total payable is MYR 36,792.\n\nI'm settling on the remaining fields for the first line: the insurer, insured, broker, country, industry, product line, currency, premium, the limit and deductible, and the policy period from May 2026 to May 2027.\n\nI'm working through the Workmen's Compensation line now: premium MYR 14,300, limit MYR 500,000, deductible MYR 5,000, with the same construction industry as the first line. I'm also confirming the document-level policy number and that the output stays on a single line without markdown.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1262,
+   "prompt_tokens": 4992,
+   "total_tokens": 6254,
+   "completion_tokens_details": {
+    "reasoning_tokens": 686,
+    "text_tokens": 576
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4992,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

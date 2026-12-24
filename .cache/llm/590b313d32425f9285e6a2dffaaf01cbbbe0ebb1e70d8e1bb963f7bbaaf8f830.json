@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/durian_shield/eastern_seafood_holdings_sdn_bhd_renewal_notice.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5511,
+ "output_tokens": 1491,
+ "cost_usd": 0.0012966000000000002,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-MY-225420\",\"previous_policy_number\":\"POL-MY-225420-PY\",\"renewal_due_date\":\"2027-08-05\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 47,100\",\"total_payable\":\"MYR 49,936\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Eastern Seafood Holdings Sdn. Bhd.\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 21,200\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-09-04\",\"expiry_date\":\"2027-09-04\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Eastern Seafood Holdings Sdn. Bhd.\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"MYR\",\"premium\":\"MYR 15,300\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-09-04\",\"expiry_date\":\"2027-09-04\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Eastern Seafood Holdings Sdn. Bhd.\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 10,600\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-09-04\",\"expiry_date\":\"2027-09-04\"}]}",
+ "response": {
+  "id": "chatcmpl-bf409925-4683-4fc2-ad9f-62ac7fa50e54",
+  "created": 1798034809,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-MY-225420\",\"previous_policy_number\":\"POL-MY-225420-PY\",\"renewal_due_date\":\"2027-08-05\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 47,100\",\"total_payable\":\"MYR 49,936\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Eastern Seafood Holdings Sdn. Bhd.\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 21,200\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-09-04\",\"expiry_date\":\"2027-09-04\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Eastern Seafood Holdings Sdn. Bhd.\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"MYR\",\"premium\":\"MYR 15,300\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-09-04\",\"expiry_date\":\"2027-09-04\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Eastern Seafood Holdings Sdn. Bhd.\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 10,600\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-09-04\",\"expiry_date\":\"2027-09-04\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm working out the JSON output for the renewal notice, with the policy numbers and renewal date going in as-is. The tax is split into a name of \"SST\" and a rate of \"6%\", and the base premium comes through as \"MYR 47,100\".\n\nI'm mapping the insurer, insured, broker and country fields, and checking the industry label against the printed \"Construction (1402)\". I'm also filling in the three product lines from the section headings and deciding how to handle the premium tax field.\n\nI'm finishing the tax treatment: the premiums are stated before SST, so it's exclusive. Next I'm listing the sum insured limits for each of the three sections, the excesses, and the effective and expiry dates. I'm also noting that the period of insurance includes both end dates, and then I'll write the single-line JSON with all required keys in schema order.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm working out the JSON output for the renewal notice, with the policy numbers and renewal date going in as-is. The tax is split into a name of \"SST\" and a rate of \"6%\", and the base premium comes through as \"MYR 47,100\".\n\nI'm mapping the insurer, insured, broker and country fields, and checking the industry label against the printed \"Construction (1402)\". I'm also filling in the three product lines from the section headings and deciding how to handle the premium tax field.\n\nI'm finishing the tax treatment: the premiums are stated before SST, so it's exclusive. Next I'm listing the sum insured limits for each of the three sections, the excesses, and the effective and expiry dates. I'm also noting that the period of insurance includes both end dates, and then I'll write the single-line JSON with all required keys in schema order.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm working out the JSON output for the renewal notice, with the policy numbers and renewal date going in as-is. The tax is split into a name of \"SST\" and a rate of \"6%\", and the base premium comes through as \"MYR 47,100\".\n\nI'm mapping the insurer, insured, broker and country fields, and checking the industry label against the printed \"Construction (1402)\". I'm also filling in the three product lines from the section headings and deciding how to handle the premium tax field.\n\nI'm finishing the tax treatment: the premiums are stated before SST, so it's exclusive. Next I'm listing the sum insured limits for each of the three sections, the excesses, and the effective and expiry dates. I'm also noting that the period of insurance includes both end dates, and then I'll write the single-line JSON with all required keys in schema order.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1491,
+   "prompt_tokens": 5511,
+   "total_tokens": 7002,
+   "completion_tokens_details": {
+    "reasoning_tokens": 768,
+    "text_tokens": 723
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5511,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

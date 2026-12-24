@@ -1,0 +1,62 @@
+{
+ "task": "extract",
+ "item": "au/boomerang_insurance/silver_pine_motors_group_pty_ltd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5578,
+ "output_tokens": 816,
+ "cost_usd": 0.0009658,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-746364\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 50,000\",\"total_payable\":\"AUD 55,015\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Silver Pine Motors Group Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 22,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-26\",\"expiry_date\":\"2027-05-26\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Silver Pine Motors Group Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Workmen's Compensation - Statutory compensation for injury to employees arising from employment\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 17,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-26\",\"expiry_date\":\"2027-05-26\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Silver Pine Motors Group Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Public Liability - Legal liability to third parties for bodily injury or property damage\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 10,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-26\",\"expiry_date\":\"2027-05-26\"}]}",
+ "response": {
+  "id": "chatcmpl-638f7471-cbd1-4b8a-813f-bb963aae779c",
+  "created": 1798034717,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-746364\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 50,000\",\"total_payable\":\"AUD 55,015\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Silver Pine Motors Group Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 22,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-26\",\"expiry_date\":\"2027-05-26\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Silver Pine Motors Group Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Workmen's Compensation - Statutory compensation for injury to employees arising from employment\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 17,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-26\",\"expiry_date\":\"2027-05-26\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Silver Pine Motors Group Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Public Liability - Legal liability to third parties for bodily injury or property damage\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 10,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-26\",\"expiry_date\":\"2027-05-26\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": null
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 816,
+   "prompt_tokens": 5578,
+   "total_tokens": 6394,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "text_tokens": 816
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5578,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

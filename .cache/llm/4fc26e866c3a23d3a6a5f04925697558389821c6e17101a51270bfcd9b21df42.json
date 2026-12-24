@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/victoria_harbour/evergreen_pharma_holdings_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4610,
+ "output_tokens": 914,
+ "cost_usd": 0.000918,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-300549\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 19,600\",\"total_payable\":\"HKD 19,650\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Evergreen Pharma Holdings Limited\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 19,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-02\",\"expiry_date\":\"2027-11-02\"}]}",
+ "response": {
+  "id": "chatcmpl-295f0c16-a3c4-43df-ab9a-751624aadbf7",
+  "created": 1798034798,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-300549\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 19,600\",\"total_payable\":\"HKD 19,650\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Evergreen Pharma Holdings Limited\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 19,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-02\",\"expiry_date\":\"2027-11-02\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting the basics of this cover: a Property / Fire line written by Victoria Harbour Mutual for Evergreen Pharma Holdings Limited, placed through ABC Brokers in Hong Kong. The insured is described as a packaged food manufacturer serving wholesale distribution, filed under Food Manufacturing, covering buildings, contents and stock against fire and allied perils.\n\nI'm settling the remaining fields: the cover name is \"Property / Fire\", the premium is HKD 19,600 for this cover alone, and no tax is stated, so that field gets not_stated since the processing fee isn't tax. The limit is HKD 5,000,000, the deductible HKD 5,000, and the term runs from 2026-11-02 to 2027-11-02. At document level I have the policy number POL-HK-300549, total before tax HKD 19,600, total payable HKD 19,650, and I'll output a single-line JSON in schema key order.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting the basics of this cover: a Property / Fire line written by Victoria Harbour Mutual for Evergreen Pharma Holdings Limited, placed through ABC Brokers in Hong Kong. The insured is described as a packaged food manufacturer serving wholesale distribution, filed under Food Manufacturing, covering buildings, contents and stock against fire and allied perils.\n\nI'm settling the remaining fields: the cover name is \"Property / Fire\", the premium is HKD 19,600 for this cover alone, and no tax is stated, so that field gets not_stated since the processing fee isn't tax. The limit is HKD 5,000,000, the deductible HKD 5,000, and the term runs from 2026-11-02 to 2027-11-02. At document level I have the policy number POL-HK-300549, total before tax HKD 19,600, total payable HKD 19,650, and I'll output a single-line JSON in schema key order.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting the basics of this cover: a Property / Fire line written by Victoria Harbour Mutual for Evergreen Pharma Holdings Limited, placed through ABC Brokers in Hong Kong. The insured is described as a packaged food manufacturer serving wholesale distribution, filed under Food Manufacturing, covering buildings, contents and stock against fire and allied perils.\n\nI'm settling the remaining fields: the cover name is \"Property / Fire\", the premium is HKD 19,600 for this cover alone, and no tax is stated, so that field gets not_stated since the processing fee isn't tax. The limit is HKD 5,000,000, the deductible HKD 5,000, and the term runs from 2026-11-02 to 2027-11-02. At document level I have the policy number POL-HK-300549, total before tax HKD 19,600, total payable HKD 19,650, and I'll output a single-line JSON in schema key order.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 914,
+   "prompt_tokens": 4610,
+   "total_tokens": 5524,
+   "completion_tokens_details": {
+    "reasoning_tokens": 598,
+    "text_tokens": 316
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4610,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

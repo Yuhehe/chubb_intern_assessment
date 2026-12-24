@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/victoria_harbour/blue_ocean_sons_limited_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4410,
+ "output_tokens": 988,
+ "cost_usd": 0.000935,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-166281\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 13,400\",\"total_payable\":\"HKD 13,450\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Blue Ocean & Sons Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 13,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-09-06\",\"expiry_date\":\"2027-09-06\"}]}",
+ "response": {
+  "id": "chatcmpl-41b49315-3d6f-4f02-84e0-662219a4a650",
+  "created": 1798034799,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-166281\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 13,400\",\"total_payable\":\"HKD 13,450\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Blue Ocean & Sons Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 13,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-09-06\",\"expiry_date\":\"2027-09-06\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting the policy number POL-HK-166281 and that no previous policy number or renewal due date is stated, so those stay blank. No tax is listed, so the tax name and rate stay empty too. The base premium total is HKD 13,400 and the total due is HKD 13,450, and the debit note shows 13,450 without a currency, so I'm working out how to handle that.\n\nNow I'm going through the rest of the schedule fields: insurer, insured, broker, country, and the Property / Fire cover with its HKD 13,400 premium, HKD 2,000,000 sum insured, and HKD 10,000 deductible, running from 2026-09-06 to 2027-09-06.\n\nI'm settling on the remaining fields: the product line goes as Property / Fire, since that's the cover, and the industry as Financial Services, since that's the business. Next I'm checking that the JSON stays on one line with the listed keys.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting the policy number POL-HK-166281 and that no previous policy number or renewal due date is stated, so those stay blank. No tax is listed, so the tax name and rate stay empty too. The base premium total is HKD 13,400 and the total due is HKD 13,450, and the debit note shows 13,450 without a currency, so I'm working out how to handle that.\n\nNow I'm going through the rest of the schedule fields: insurer, insured, broker, country, and the Property / Fire cover with its HKD 13,400 premium, HKD 2,000,000 sum insured, and HKD 10,000 deductible, running from 2026-09-06 to 2027-09-06.\n\nI'm settling on the remaining fields: the product line goes as Property / Fire, since that's the cover, and the industry as Financial Services, since that's the business. Next I'm checking that the JSON stays on one line with the listed keys.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting the policy number POL-HK-166281 and that no previous policy number or renewal due date is stated, so those stay blank. No tax is listed, so the tax name and rate stay empty too. The base premium total is HKD 13,400 and the total due is HKD 13,450, and the debit note shows 13,450 without a currency, so I'm working out how to handle that.\n\nNow I'm going through the rest of the schedule fields: insurer, insured, broker, country, and the Property / Fire cover with its HKD 13,400 premium, HKD 2,000,000 sum insured, and HKD 10,000 deductible, running from 2026-09-06 to 2027-09-06.\n\nI'm settling on the remaining fields: the product line goes as Property / Fire, since that's the cover, and the industry as Financial Services, since that's the business. Next I'm checking that the JSON stays on one line with the listed keys.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 988,
+   "prompt_tokens": 4410,
+   "total_tokens": 5398,
+   "completion_tokens_details": {
+    "reasoning_tokens": 680,
+    "text_tokens": 308
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4410,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

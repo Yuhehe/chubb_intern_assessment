@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/vegemite_shield/landmark_imports_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5531,
+ "output_tokens": 1614,
+ "cost_usd": 0.0013601,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-967773\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 28,300\",\"total_payable\":\"AUD 31,145\",\"lines\":[{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Landmark Imports Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 13,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-16\",\"expiry_date\":\"2027-05-16\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Landmark Imports Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 6,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-05-16\",\"expiry_date\":\"2027-05-16\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Landmark Imports Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 7,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-16\",\"expiry_date\":\"2027-05-16\"}]}",
+ "response": {
+  "id": "chatcmpl-37cd61eb-8ae0-4e1c-90d8-e1bb3cec3c8e",
+  "created": 1798034743,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-967773\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 28,300\",\"total_payable\":\"AUD 31,145\",\"lines\":[{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Landmark Imports Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 13,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-16\",\"expiry_date\":\"2027-05-16\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Landmark Imports Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 6,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-05-16\",\"expiry_date\":\"2027-05-16\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Landmark Imports Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 7,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-16\",\"expiry_date\":\"2027-05-16\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm working through the policy schedule's document-level fields: the policy number, the GST at 10%, and the pre-tax premium total of AUD 28,300. I'm checking whether to keep the currency prefix as printed, and I'm starting on the total payable.\n\nI'm filling in the remaining document fields: the country is AU, the insurer and insured names, the broker, and the industry label for an IT services business. I'm also listing the three covers, each with its premium in AUD, and noting that the premiums are exclusive of GST.\n\nI'm working out the cover limits and deductibles: AUD 5,000,000 for each of the three sections, and deductibles of AUD 10,000, AUD 2,500 and AUD 10,000. I'm also noting the policy period from 2026-05-16 to 2027-05-16, the GST rate of 10%, and that every line will carry the same industry description.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm working through the policy schedule's document-level fields: the policy number, the GST at 10%, and the pre-tax premium total of AUD 28,300. I'm checking whether to keep the currency prefix as printed, and I'm starting on the total payable.\n\nI'm filling in the remaining document fields: the country is AU, the insurer and insured names, the broker, and the industry label for an IT services business. I'm also listing the three covers, each with its premium in AUD, and noting that the premiums are exclusive of GST.\n\nI'm working out the cover limits and deductibles: AUD 5,000,000 for each of the three sections, and deductibles of AUD 10,000, AUD 2,500 and AUD 10,000. I'm also noting the policy period from 2026-05-16 to 2027-05-16, the GST rate of 10%, and that every line will carry the same industry description.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm working through the policy schedule's document-level fields: the policy number, the GST at 10%, and the pre-tax premium total of AUD 28,300. I'm checking whether to keep the currency prefix as printed, and I'm starting on the total payable.\n\nI'm filling in the remaining document fields: the country is AU, the insurer and insured names, the broker, and the industry label for an IT services business. I'm also listing the three covers, each with its premium in AUD, and noting that the premiums are exclusive of GST.\n\nI'm working out the cover limits and deductibles: AUD 5,000,000 for each of the three sections, and deductibles of AUD 10,000, AUD 2,500 and AUD 10,000. I'm also noting the policy period from 2026-05-16 to 2027-05-16, the GST rate of 10%, and that every line will carry the same industry description.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1614,
+   "prompt_tokens": 5531,
+   "total_tokens": 7145,
+   "completion_tokens_details": {
+    "reasoning_tokens": 888,
+    "text_tokens": 726
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5531,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

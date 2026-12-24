@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/barrier_reef/vista_electronics_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4907,
+ "output_tokens": 1197,
+ "cost_usd": 0.0010891999999999998,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-664017\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 37,300\",\"total_payable\":\"AUD 41,045\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Vista Electronics Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 22,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"},{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Vista Electronics Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 15,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"}]}",
+ "response": {
+  "id": "chatcmpl-209a799d-1da1-4341-a409-bbd4c3893eae",
+  "created": 1798034714,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-664017\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 37,300\",\"total_payable\":\"AUD 41,045\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Vista Electronics Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 22,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"},{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Vista Electronics Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 15,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the policy details: the policy number POL-AU-664017, GST at 10%, and the printed base premium of AUD 37,300 with the total payable of AUD 41,045. The renewal date and previous policy number aren't stated, so I'll leave those blank and copy the totals as printed.\n\nI'm working through the policy's line items now: one property cover from Barrier Reef Mutual Assurance at AUD 22,000 premium, and a second Workmen's Compensation line at AUD 15,300.\n\nI'm checking the remaining cover details: the second line's policy limit of AUD 2,000,000 with a AUD 2,500 deductible, and the same effective dates. I'm also confirming the industry label and country, and that the clauses don't belong as lines since they aren't covers offered. Then I'll format the output as a single-line JSON with keys in schema order.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the policy details: the policy number POL-AU-664017, GST at 10%, and the printed base premium of AUD 37,300 with the total payable of AUD 41,045. The renewal date and previous policy number aren't stated, so I'll leave those blank and copy the totals as printed.\n\nI'm working through the policy's line items now: one property cover from Barrier Reef Mutual Assurance at AUD 22,000 premium, and a second Workmen's Compensation line at AUD 15,300.\n\nI'm checking the remaining cover details: the second line's policy limit of AUD 2,000,000 with a AUD 2,500 deductible, and the same effective dates. I'm also confirming the industry label and country, and that the clauses don't belong as lines since they aren't covers offered. Then I'll format the output as a single-line JSON with keys in schema order.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the policy details: the policy number POL-AU-664017, GST at 10%, and the printed base premium of AUD 37,300 with the total payable of AUD 41,045. The renewal date and previous policy number aren't stated, so I'll leave those blank and copy the totals as printed.\n\nI'm working through the policy's line items now: one property cover from Barrier Reef Mutual Assurance at AUD 22,000 premium, and a second Workmen's Compensation line at AUD 15,300.\n\nI'm checking the remaining cover details: the second line's policy limit of AUD 2,000,000 with a AUD 2,500 deductible, and the same effective dates. I'm also confirming the industry label and country, and that the clauses don't belong as lines since they aren't covers offered. Then I'll format the output as a single-line JSON with keys in schema order.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1197,
+   "prompt_tokens": 4907,
+   "total_tokens": 6104,
+   "completion_tokens_details": {
+    "reasoning_tokens": 664,
+    "text_tokens": 533
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4907,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

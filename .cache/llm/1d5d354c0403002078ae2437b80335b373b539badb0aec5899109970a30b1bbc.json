@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/peak_tram/northern_furniture_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5955,
+ "output_tokens": 1675,
+ "cost_usd": 0.0014329999999999998,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-760834\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 62,000\",\"total_payable\":\"HKD 62,050\",\"lines\":[{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Northern Furniture Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 25,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-08-17\",\"expiry_date\":\"2027-08-17\"},{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Northern Furniture Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 7,500\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-08-17\",\"expiry_date\":\"2027-08-17\"},{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Northern Furniture Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 17,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-08-17\",\"expiry_date\":\"2027-08-17\"},{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Northern Furniture Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"HKD\",\"premium\":\"HKD 11,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-08-17\",\"expiry_date\":\"2027-08-17\"}]}",
+ "response": {
+  "id": "chatcmpl-a1eee3a6-eb88-4484-bf69-4b84a5393e85",
+  "created": 1798034787,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-760834\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 62,000\",\"total_payable\":\"HKD 62,050\",\"lines\":[{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Northern Furniture Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 25,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-08-17\",\"expiry_date\":\"2027-08-17\"},{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Northern Furniture Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 7,500\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-08-17\",\"expiry_date\":\"2027-08-17\"},{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Northern Furniture Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 17,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-08-17\",\"expiry_date\":\"2027-08-17\"},{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Northern Furniture Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"operates a logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"HKD\",\"premium\":\"HKD 11,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-08-17\",\"expiry_date\":\"2027-08-17\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reading through this policy schedule, noting the insurer, insured, broker, and country, and then the policy number and the blank previous-policy and renewal fields.\n\nI'm going through the financial figures next: total before tax of HKD 62,000, total payable HKD 62,050, and no tax stated. Then I'm listing the four cover lines, each with its limit, deductible and premium, starting with Property/Fire at HKD 25,100.\n\nI'm checking the remaining fields now: the country, the insurer name, and that each cover line carries the insured and broker details. I'm also noting that the sub-limits in the clauses don't count as the limits, so I'll leave them out, and that the document-level total payable is HKD 62,050. Then I'll write the whole thing as one compact JSON line.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reading through this policy schedule, noting the insurer, insured, broker, and country, and then the policy number and the blank previous-policy and renewal fields.\n\nI'm going through the financial figures next: total before tax of HKD 62,000, total payable HKD 62,050, and no tax stated. Then I'm listing the four cover lines, each with its limit, deductible and premium, starting with Property/Fire at HKD 25,100.\n\nI'm checking the remaining fields now: the country, the insurer name, and that each cover line carries the insured and broker details. I'm also noting that the sub-limits in the clauses don't count as the limits, so I'll leave them out, and that the document-level total payable is HKD 62,050. Then I'll write the whole thing as one compact JSON line.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reading through this policy schedule, noting the insurer, insured, broker, and country, and then the policy number and the blank previous-policy and renewal fields.\n\nI'm going through the financial figures next: total before tax of HKD 62,000, total payable HKD 62,050, and no tax stated. Then I'm listing the four cover lines, each with its limit, deductible and premium, starting with Property/Fire at HKD 25,100.\n\nI'm checking the remaining fields now: the country, the insurer name, and that each cover line carries the insured and broker details. I'm also noting that the sub-limits in the clauses don't count as the limits, so I'll leave them out, and that the document-level total payable is HKD 62,050. Then I'll write the whole thing as one compact JSON line.\n\n",
+        "signature": "CAQSpRIKEAgkGAI4AUIIdGhpbmtpbmcSDCrzhvOOSLte02fZuBoM+T8E5e7ElreBpDjnIjDZSvtCDv91bMop6XFMBGb0WG9AZ8Thxhs8nbGzOnuT+1odGlCOmbsu9Zeml0c09PUqwhGC+uRrX1Z001gCl38ZnRbGkHlGDQf4NKIG2/PYEg/C+VJiHKT+NnFNdDaOxIqgOrqwm+AUs62uXt6HGwhZhMKBh5VG9yFRsHpxKSWZ5tbrn0BMsNhEYuDGHvAACx+KU6pGWbLwz7/dk3wuoIHXf/NFVdj99/yj5DyqEJulH5e/OKG/+G894Jo9hczK4ulBzelmgtIQ5iqYQ0/kIRHoxZk4IH/VTGW4VVsHn47nnTVEn5SPjLPgrFphdlZWXSj5Eu2Tu+rB96JO5JPf6CZQ6yGjpM/hTBSIcZddKus3U4gAP9P4fQ7vBp4oDepRwdNNKbEEPkwgu/FgahdrHyLFrv+a8SzWruvU0XawcGG6voXaSoUu9YycJd+cIamFEBukDvypcoyExvhfM+fC/RS+hNDMIRHhRAGkYzSYRWc8RwyqhNd6ypEORhHTUUk71fbcMYC8rnsDYyPPlEgA04jC5hcIJTY0M/P0T1ZLOqgeiiursLkYXu8Dy+wp/baydPoBmCcXAAlKXjIVNsbKF0QYDJFjhMBNSk02taoXsgE6bBrfhbS9reQuzcgIZDXyR9BvOe4BJEYgJd0JnVsJ9P0P6CUKWsp9wyjRB8HD0rvjsCRMcCCT859JqM/LdtfWqSTy07P1I/yGMpFviUi7SWpJrCkf4vAOfKG0uz8qeiNAS3dWBJCt3RzXDa0bed7xUjUNq6OEiY2NKC0kl+zbvOYUYuAumh8juGHgZCxhANKrLyjTLtlPUCQOUYe2jKKE/eZsd4OWHb1EcHoIy3HyB72mVgnFuEs87CmvnPCZS7o+6AZ2v44Wechno7Ppmu9OOwBMqm1saum4z79HkoVd5XrBRBeBtYCG0QNlOCmDhFOdnS9b2VJiTkRrxoGw5RgGKTMsdR0K13F0xf91sdLhSf8QTN1ciQ6pABpW/zjcWdMtxroYcmIhMXNV+hlaaEkZ4xIZ7IkWH35S7Z1b0G2G1Z6LDzu9vTlxcMPaj7lYkdrNtrb8oRQud3Droli1i623OwtEGWmfDAv5eWUrSu+9s9V9xTI+tyWaZ8/ZvPCayUBKmPpEKZsbJ+Oj+/hwDfzw1H1TfunLb44Ydlc4Yh3GtPYr7OvkuPZ3WpDM+FqsGh7kWKz+s/WOUYEqG132FqNgcvT6w6bg8+RVGMC49ncRGRljVmrfeJyI8yTqch9KjatAPS5JZeFADinK2Y1uTHFlY+iN1ltp9CpBwRsN/46+lyDk2AwX3SAke5XzQk6ACTP93aUf612I519HaV8Hj5+5yzJY3enicc0VAC0LX64zLdpkgl1Xch9oFTk5AQZrJL4DfoE2za3/CkOyGjyEu8HQk+4HXN06MXQkqUShl0hgZ2RREbnkiwFPdR3iPvoW8SJuyZ74eTECiwHrboSDcUv3CzVoJikxC5N/JHXi2JHW61SMS+C8GBV/5CZGAMCf6+fVE2JoqUWOvFROsHEFK7ilP4VTxuYmAmUoxv5DlXKAt4xMTARSt0gNvSjkxzBOTYaObR9lrQlMykNaNjtkI0KX6SV8qzY2Zn/Iw81/fkaXDiL4WAbPTxYU6a2kwDv1Ie+2XfUOwcv3NUjNGUDkvOCZnTWV39AlrLA+EusJm7axLoipXQTmgwkwwoYfk4aUU1BJNHDLg8eq7XHBEG9qcmurFhYZJJm5YNb6sJii8ThWHQR/yr2oD/9hIhcHbiNu/a+gzDQ4RIPUclkX6B/1T/htINS5NNbzsYZgDqDW5FkDqDn0LE9knJ6+MAgj0fvn56U5CyTu+9JmVtjs8Bzt4gTmIGRrNkXfq7LFEis4Q7wjj5G3p1GpezkXkRkkOFk9q0I2GCM1F0Os929yVEKQ+J0xfmqzq9RMcbjkhBvmF7PKtWzWFQxkzbO0zZfWLfv5iimRaJ1s8MljKRh+rAYvkgJ8kadKRqUtiEKuqD8h6HNzocVW14BvpSTATa2umDK9CIqbQokb//1/SLgqFO/Sg1mEWrebANQZws2M45h/d2fMfy7eHkoWY1NTyMrQH+ZSrc0G3EOrT0ZtecD6k+xmHG9Po6BYZ1h5v9K7izONHHT6Nv1PT7T7dbJNiYiOnEEDMxi7afb9/qLv4DYbtYy23nxO9rFM3MJdxwOMn2srjfzH4UhbqAG9+B3RUzPAgJkw38LYxYSg3CYUBJg9sQ91d6sDaCLtas8p+X9/ltppvjPW0u3hwZZ+UNEPeNGUr8r4OZ8nuW6fGNhpN0aXVIlzYE6/YxTIfq9osHscRI8Cax82ItYbzzYGPNg7pKSGHgW/YzqZEI4BH2kMH0YmzKBW7FCNASqhVQNvhiUGMRSHu4NgVGGt4rBI6TReTAGHVGyWwM4qzzbDXe9sswnFTG4Hi8uJ3Gmt5LtxGdEGEc0xdEB03/lceQ2EZz9mujPE7Y0k3OD5mDs/Q0HoUDazkKAMWgVd2Ca/oVcY72utpA4X+S1GZMw4bFS3+RYyngQ3SR8uPrzVkpHbD3uR3JPb+H82S9wFdmp88uB2B5uifVaY2geCvO51OYSbiopHPLGzqRwImWA1GqKjiP/WZr7lpQQM89kdrw1bsp8h4nBiATcPq88QTZdKU8ZD2WhNiUACQ7XRDL8cH3+lMio2K7PWLOaUZPl2TUoyU2cmLjcxdU2h6KMq7OePNBca05BJJBVlL/9MmBMSzpEXXqQJITQYrRlok4vHaKDrxsAFgL+Vq6o80R4vRG9PyYgy9uMqIEOldaE+H2K4eCM7RkDkAuN2O6IyIs2l4cH/f4YSmkMjX2hcrAlFzB+P7aCGr8L7/3ATf2t120Y+PXzR5qSboXtgeTAPiW4hcFCoiQagxBqtonwLp05oTG3Mc780DA1Ws+nhL50w5SfkjcFgIBWjzqgjT6n7KNrN3P+XqMAYAnnCnmoCr6E0fZZcb7k0azfFBVlDq021BBQLlYksEKw7kBrdE/gBeSxPUiN9LbcXQMZohPl45b5QSy5IAVeimjzHd66C/MSfg3al9y1CijQxGAE="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1675,
+   "prompt_tokens": 5955,
+   "total_tokens": 7630,
+   "completion_tokens_details": {
+    "reasoning_tokens": 766,
+    "text_tokens": 909
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5955,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

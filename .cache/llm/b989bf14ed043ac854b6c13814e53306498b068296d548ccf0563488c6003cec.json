@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/kangaroo_hop/golden_phoenix_trading_group_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4725,
+ "output_tokens": 1143,
+ "cost_usd": 0.001044,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-705667\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 25,000\",\"total_payable\":\"AUD 27,515\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Golden Phoenix Trading Group Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 16,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-11-06\",\"expiry_date\":\"2027-11-06\"},{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Golden Phoenix Trading Group Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 8,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-11-06\",\"expiry_date\":\"2027-11-06\"}]}",
+ "response": {
+  "id": "chatcmpl-e86080af-5a21-4ef5-9522-43f01e7f4171",
+  "created": 1798034721,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-705667\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 25,000\",\"total_payable\":\"AUD 27,515\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Golden Phoenix Trading Group Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 16,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-11-06\",\"expiry_date\":\"2027-11-06\"},{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Golden Phoenix Trading Group Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 8,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-11-06\",\"expiry_date\":\"2027-11-06\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm working out the JSON for this policy schedule: policy number POL-AU-705667, with GST at 10%. The pre-tax total is AUD 25,000, and the payable amount of AUD 27,515 appears to include a 2,500 processing fee on top of that.\n\nI'm settling the payable figure of AUD 27,515 as printed, then filling in the two lines: the Property / Fire cover with premium AUD 16,900 and limit AUD 2,000,000, and the Public Liability cover at AUD 8,100, both in AUD and marked as premiums exclusive of GST.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm working out the JSON for this policy schedule: policy number POL-AU-705667, with GST at 10%. The pre-tax total is AUD 25,000, and the payable amount of AUD 27,515 appears to include a 2,500 processing fee on top of that.\n\nI'm settling the payable figure of AUD 27,515 as printed, then filling in the two lines: the Property / Fire cover with premium AUD 16,900 and limit AUD 2,000,000, and the Public Liability cover at AUD 8,100, both in AUD and marked as premiums exclusive of GST.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm working out the JSON for this policy schedule: policy number POL-AU-705667, with GST at 10%. The pre-tax total is AUD 25,000, and the payable amount of AUD 27,515 appears to include a 2,500 processing fee on top of that.\n\nI'm settling the payable figure of AUD 27,515 as printed, then filling in the two lines: the Property / Fire cover with premium AUD 16,900 and limit AUD 2,000,000, and the Public Liability cover at AUD 8,100, both in AUD and marked as premiums exclusive of GST.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1143,
+   "prompt_tokens": 4725,
+   "total_tokens": 5868,
+   "completion_tokens_details": {
+    "reasoning_tokens": 616,
+    "text_tokens": 527
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4725,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

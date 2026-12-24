@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/landmark_agro_pty_ltd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4889,
+ "output_tokens": 1245,
+ "cost_usd": 0.0011114,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-278741\",\"previous_policy_number\":\"POL-AU-278741-PY\",\"renewal_due_date\":\"2027-04-27\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 26,200\",\"total_payable\":\"AUD 28,835\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Landmark Agro Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 16,400\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-05-27\",\"expiry_date\":\"2027-05-27\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Landmark Agro Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 9,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-05-27\",\"expiry_date\":\"2027-05-27\"}]}",
+ "response": {
+  "id": "chatcmpl-6b9b1573-983f-493d-a887-b8942648259b",
+  "created": 1798034696,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-278741\",\"previous_policy_number\":\"POL-AU-278741-PY\",\"renewal_due_date\":\"2027-04-27\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 26,200\",\"total_payable\":\"AUD 28,835\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Landmark Agro Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 16,400\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-05-27\",\"expiry_date\":\"2027-05-27\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Landmark Agro Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 9,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-05-27\",\"expiry_date\":\"2027-05-27\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields from the renewal notice: the policy numbers, the renewal due date, and the GST rate of 10%. The pre-tax premium total reads AUD 26,200, and I'm checking the payable amount, which seems to be AUD 28,835.\n\nI'm settling the payable total at AUD 28,835, since the summary prints it that way. Then I'm pulling the rest of the schedule: two lines under Outback Trail Underwriters for Landmark Agro Pty. Ltd. through Meridian Risk Solutions, premiums of AUD 16,400 and AUD 9,800 with GST added on top, and the deductibles and limits for each section.\n\nI'm finishing the document-level totals, with the before-tax figure at AUD 26,200 and the payable at AUD 28,835. The sub-limit section isn't needed for the limit field, so I'm leaving that out. Next is making sure the output is a single valid JSON line with every required key in the schema.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields from the renewal notice: the policy numbers, the renewal due date, and the GST rate of 10%. The pre-tax premium total reads AUD 26,200, and I'm checking the payable amount, which seems to be AUD 28,835.\n\nI'm settling the payable total at AUD 28,835, since the summary prints it that way. Then I'm pulling the rest of the schedule: two lines under Outback Trail Underwriters for Landmark Agro Pty. Ltd. through Meridian Risk Solutions, premiums of AUD 16,400 and AUD 9,800 with GST added on top, and the deductibles and limits for each section.\n\nI'm finishing the document-level totals, with the before-tax figure at AUD 26,200 and the payable at AUD 28,835. The sub-limit section isn't needed for the limit field, so I'm leaving that out. Next is making sure the output is a single valid JSON line with every required key in the schema.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields from the renewal notice: the policy numbers, the renewal due date, and the GST rate of 10%. The pre-tax premium total reads AUD 26,200, and I'm checking the payable amount, which seems to be AUD 28,835.\n\nI'm settling the payable total at AUD 28,835, since the summary prints it that way. Then I'm pulling the rest of the schedule: two lines under Outback Trail Underwriters for Landmark Agro Pty. Ltd. through Meridian Risk Solutions, premiums of AUD 16,400 and AUD 9,800 with GST added on top, and the deductibles and limits for each section.\n\nI'm finishing the document-level totals, with the before-tax figure at AUD 26,200 and the payable at AUD 28,835. The sub-limit section isn't needed for the limit field, so I'm leaving that out. Next is making sure the output is a single valid JSON line with every required key in the schema.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1245,
+   "prompt_tokens": 4889,
+   "total_tokens": 6134,
+   "completion_tokens_details": {
+    "reasoning_tokens": 695,
+    "text_tokens": 550
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4889,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/egg_tart/sunrise_imports_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5043,
+ "output_tokens": 1163,
+ "cost_usd": 0.0010858,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-274852\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 29,700\",\"total_payable\":\"HKD 29,750\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Sunrise Imports Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 19,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-16\",\"expiry_date\":\"2027-11-16\"},{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Sunrise Imports Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 10,300\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-16\",\"expiry_date\":\"2027-11-16\"}]}",
+ "response": {
+  "id": "chatcmpl-3c0b081f-481e-4cb7-9a3c-47a46cc923d9",
+  "created": 1798034777,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-274852\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 29,700\",\"total_payable\":\"HKD 29,750\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Sunrise Imports Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 19,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-16\",\"expiry_date\":\"2027-11-16\"},{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Sunrise Imports Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 10,300\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-16\",\"expiry_date\":\"2027-11-16\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the policy number and the blank fields for the previous policy, renewal date, and tax, then noting the base premium of HKD 29,700 against the total payable of HKD 29,750, which seems to include a document processing fee.\n\nI'm working out the two insurance cover lines now, with the insurer, insured, broker, and country all taken from the schedule. Section 1 is Property / Fire at HKD 19,400 with a HKD 5,000,000 limit, and Section 2 is Business Interruption at HKD 10,300 with a HKD 1,000,000 limit, both with a HKD 5,000 deductible and the same dates. Premium tax is not stated for either, so I'll mark it that way.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the policy number and the blank fields for the previous policy, renewal date, and tax, then noting the base premium of HKD 29,700 against the total payable of HKD 29,750, which seems to include a document processing fee.\n\nI'm working out the two insurance cover lines now, with the insurer, insured, broker, and country all taken from the schedule. Section 1 is Property / Fire at HKD 19,400 with a HKD 5,000,000 limit, and Section 2 is Business Interruption at HKD 10,300 with a HKD 1,000,000 limit, both with a HKD 5,000 deductible and the same dates. Premium tax is not stated for either, so I'll mark it that way.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the policy number and the blank fields for the previous policy, renewal date, and tax, then noting the base premium of HKD 29,700 against the total payable of HKD 29,750, which seems to include a document processing fee.\n\nI'm working out the two insurance cover lines now, with the insurer, insured, broker, and country all taken from the schedule. Section 1 is Property / Fire at HKD 19,400 with a HKD 5,000,000 limit, and Section 2 is Business Interruption at HKD 10,300 with a HKD 1,000,000 limit, both with a HKD 5,000 deductible and the same dates. Premium tax is not stated for either, so I'll mark it that way.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1163,
+   "prompt_tokens": 5043,
+   "total_tokens": 6206,
+   "completion_tokens_details": {
+    "reasoning_tokens": 640,
+    "text_tokens": 523
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5043,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

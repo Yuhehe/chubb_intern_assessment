@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/pioneer_partners_holdings_pty_ltd_quotation.jpg",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3246,
+ "output_tokens": 762,
+ "cost_usd": 0.0007055999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Opera House Mutual\",\"insured_name\":\"Pioneer & Partners Holdings Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 7,100\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"05 Nov 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-4d1f0a6f-8903-4ccd-b441-7750d53ab41f",
+  "created": 1798034709,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Opera House Mutual\",\"insured_name\":\"Pioneer & Partners Holdings Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 7,100\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"05 Nov 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting the quote is a single line: the insurer is Opera House Mutual, the insured is Pioneer & Partners Holdings Pty Ltd, and there's no broker stated. It's an Australian risk in healthcare services, covering burglary, with an annual premium of AUD 7,100 and no tax stated, so I'm working out how to record the premium.\n\nI'm settling the remaining fields: the limit is AUD 1,000,000 and the deductible AUD 10,000, with the effective date taken as 05 Nov 2026 from the quotation validity. Expiry, policy numbers, renewal and tax fields have no source, so they stay empty. For the totals, the document prints only one premium and no total, so I'm leaving both total fields empty rather than guessing.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting the quote is a single line: the insurer is Opera House Mutual, the insured is Pioneer & Partners Holdings Pty Ltd, and there's no broker stated. It's an Australian risk in healthcare services, covering burglary, with an annual premium of AUD 7,100 and no tax stated, so I'm working out how to record the premium.\n\nI'm settling the remaining fields: the limit is AUD 1,000,000 and the deductible AUD 10,000, with the effective date taken as 05 Nov 2026 from the quotation validity. Expiry, policy numbers, renewal and tax fields have no source, so they stay empty. For the totals, the document prints only one premium and no total, so I'm leaving both total fields empty rather than guessing.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting the quote is a single line: the insurer is Opera House Mutual, the insured is Pioneer & Partners Holdings Pty Ltd, and there's no broker stated. It's an Australian risk in healthcare services, covering burglary, with an annual premium of AUD 7,100 and no tax stated, so I'm working out how to record the premium.\n\nI'm settling the remaining fields: the limit is AUD 1,000,000 and the deductible AUD 10,000, with the effective date taken as 05 Nov 2026 from the quotation validity. Expiry, policy numbers, renewal and tax fields have no source, so they stay empty. For the totals, the document prints only one premium and no total, so I'm leaving both total fields empty rather than guessing.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 762,
+   "prompt_tokens": 3246,
+   "total_tokens": 4008,
+   "completion_tokens_details": {
+    "reasoning_tokens": 493,
+    "text_tokens": 269
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3246,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

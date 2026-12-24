@@ -90,6 +90,17 @@ def test_changed_document_is_not_served_from_cache(fake_claude, tmp_path):
     assert not ask(client, "another document").cached
 
 
+def test_same_content_in_other_bytes_is_served_from_cache(fake_claude, tmp_path):
+    """A scan becomes a picture, which another computer may pack into other bytes."""
+    fake_claude.answer(GOOD)
+    client = make_client(tmp_path)
+    question = {"task": "test", "item": "a.pdf", "system": "Read it.", "schema": Quote}
+    client.ask(**question, content="one way", cache_as="scan 1")
+    assert client.ask(**question, content="another way", cache_as="scan 1").cached
+    assert not client.ask(**question, content="another way", cache_as="scan 2").cached
+    assert "another way" in json.dumps(fake_claude.requests[1])  # The model gets the content
+
+
 def test_damaged_cache_file_is_replaced(fake_claude, tmp_path):
     fake_claude.answer(GOOD)
     client = make_client(tmp_path)

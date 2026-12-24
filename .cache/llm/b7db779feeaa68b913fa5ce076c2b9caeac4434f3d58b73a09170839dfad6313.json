@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/boomerang_insurance/ironbark_wholesale_holdings_pty_ltd_renewal_notice.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4728,
+ "output_tokens": 927,
+ "cost_usd": 0.0009362999999999999,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-913260\",\"previous_policy_number\":\"POL-AU-913260-PY\",\"renewal_due_date\":\"2027-07-24\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 23,300\",\"total_payable\":\"AUD 25,645\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Ironbark Wholesale Holdings Pty Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 23,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-08-23\",\"expiry_date\":\"2027-08-23\"}]}",
+ "response": {
+  "id": "chatcmpl-3f228874-807f-4379-8cdf-3d0613897f28",
+  "created": 1798034716,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-913260\",\"previous_policy_number\":\"POL-AU-913260-PY\",\"renewal_due_date\":\"2027-07-24\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 23,300\",\"total_payable\":\"AUD 25,645\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Ironbark Wholesale Holdings Pty Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 23,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-08-23\",\"expiry_date\":\"2027-08-23\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling out the key fields from this renewal notice: the policy number and its prior version, the renewal due date, and the GST rate of 10%. I'm checking the pre-tax total against the printed base premium of AUD 23,300 so I can copy it exactly, and now I'm turning to what the total payable comes to.\n\nI'm settling on the remaining fields: insurer Boomerang Insurance Group, the insured and broker names, and the AU country code. I'm labelling the industry as Food Manufacturing, and I'm using \"Property / Fire\" as the product line, with the AUD 23,300 premium for that cover, a AUD 5,000,000 limit, a AUD 10,000 deductible, and the 2026-08-23 to 2027-08-23 term, then writing it out as one line of JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling out the key fields from this renewal notice: the policy number and its prior version, the renewal due date, and the GST rate of 10%. I'm checking the pre-tax total against the printed base premium of AUD 23,300 so I can copy it exactly, and now I'm turning to what the total payable comes to.\n\nI'm settling on the remaining fields: insurer Boomerang Insurance Group, the insured and broker names, and the AU country code. I'm labelling the industry as Food Manufacturing, and I'm using \"Property / Fire\" as the product line, with the AUD 23,300 premium for that cover, a AUD 5,000,000 limit, a AUD 10,000 deductible, and the 2026-08-23 to 2027-08-23 term, then writing it out as one line of JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling out the key fields from this renewal notice: the policy number and its prior version, the renewal due date, and the GST rate of 10%. I'm checking the pre-tax total against the printed base premium of AUD 23,300 so I can copy it exactly, and now I'm turning to what the total payable comes to.\n\nI'm settling on the remaining fields: insurer Boomerang Insurance Group, the insured and broker names, and the AU country code. I'm labelling the industry as Food Manufacturing, and I'm using \"Property / Fire\" as the product line, with the AUD 23,300 premium for that cover, a AUD 5,000,000 limit, a AUD 10,000 deductible, and the 2026-08-23 to 2027-08-23 term, then writing it out as one line of JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 927,
+   "prompt_tokens": 4728,
+   "total_tokens": 5655,
+   "completion_tokens_details": {
+    "reasoning_tokens": 586,
+    "text_tokens": 341
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4728,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

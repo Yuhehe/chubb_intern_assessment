@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/boomerang_insurance/pioneer_foods_holdings_pty_ltd_renewal_notice.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5013,
+ "output_tokens": 1285,
+ "cost_usd": 0.0011438,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-864136\",\"previous_policy_number\":\"POL-AU-864136-PY\",\"renewal_due_date\":\"2027-11-28\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 28,100\",\"total_payable\":\"AUD 30,925\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Pioneer Foods Holdings Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 18,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-12-28\",\"expiry_date\":\"2027-12-28\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Pioneer Foods Holdings Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 9,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-12-28\",\"expiry_date\":\"2027-12-28\"}]}",
+ "response": {
+  "id": "chatcmpl-a912e9ed-5d17-4b63-a95f-dcee451f51d2",
+  "created": 1798034719,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-864136\",\"previous_policy_number\":\"POL-AU-864136-PY\",\"renewal_due_date\":\"2027-11-28\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 28,100\",\"total_payable\":\"AUD 30,925\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Pioneer Foods Holdings Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 18,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-12-28\",\"expiry_date\":\"2027-12-28\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Pioneer Foods Holdings Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 9,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-12-28\",\"expiry_date\":\"2027-12-28\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the renewal notice fields into a single-line JSON: the policy and previous policy numbers, the due date of 2027-11-28, and GST at 10%. I'm matching the pre-tax total to the base premium of AUD 28,100 and the amount payable to AUD 30,925, and I'm checking the last figure against its label.\n\nNow I'm setting the insurer, insured, broker and country fields, and deciding how the industry and product labels should read for the two sections. Section 1 is the property cover at AUD 18,200 premium, with a AUD 1,000 deductible and a 2026-12-28 to 2027-12-28 term. I still need to write section 2, the public liability cover.\n\nI'm wrapping up the section 2 public liability details: a AUD 2,000,000 limit, a AUD 9,900 premium and a AUD 1,000 deductible. The renewal due date and the period of insurance apply to the whole document, so I'll carry them across to the lines, and the policy numbers stay at the top level only.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the renewal notice fields into a single-line JSON: the policy and previous policy numbers, the due date of 2027-11-28, and GST at 10%. I'm matching the pre-tax total to the base premium of AUD 28,100 and the amount payable to AUD 30,925, and I'm checking the last figure against its label.\n\nNow I'm setting the insurer, insured, broker and country fields, and deciding how the industry and product labels should read for the two sections. Section 1 is the property cover at AUD 18,200 premium, with a AUD 1,000 deductible and a 2026-12-28 to 2027-12-28 term. I still need to write section 2, the public liability cover.\n\nI'm wrapping up the section 2 public liability details: a AUD 2,000,000 limit, a AUD 9,900 premium and a AUD 1,000 deductible. The renewal due date and the period of insurance apply to the whole document, so I'll carry them across to the lines, and the policy numbers stay at the top level only.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the renewal notice fields into a single-line JSON: the policy and previous policy numbers, the due date of 2027-11-28, and GST at 10%. I'm matching the pre-tax total to the base premium of AUD 28,100 and the amount payable to AUD 30,925, and I'm checking the last figure against its label.\n\nNow I'm setting the insurer, insured, broker and country fields, and deciding how the industry and product labels should read for the two sections. Section 1 is the property cover at AUD 18,200 premium, with a AUD 1,000 deductible and a 2026-12-28 to 2027-12-28 term. I still need to write section 2, the public liability cover.\n\nI'm wrapping up the section 2 public liability details: a AUD 2,000,000 limit, a AUD 9,900 premium and a AUD 1,000 deductible. The renewal due date and the period of insurance apply to the whole document, so I'll carry them across to the lines, and the policy numbers stay at the top level only.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1285,
+   "prompt_tokens": 5013,
+   "total_tokens": 6298,
+   "completion_tokens_details": {
+    "reasoning_tokens": 743,
+    "text_tokens": 542
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5013,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

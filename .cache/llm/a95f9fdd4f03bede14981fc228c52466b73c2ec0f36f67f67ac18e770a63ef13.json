@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/blue_ocean_motors_holdings_pty_ltd_renewal_notice.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4464,
+ "output_tokens": 1042,
+ "cost_usd": 0.0009674,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-338021\",\"previous_policy_number\":\"POL-AU-338021-PY\",\"renewal_due_date\":\"2027-11-14\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 17,700\",\"total_payable\":\"AUD 19,485\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Blue Ocean Motors Holdings Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-12-14\",\"expiry_date\":\"2027-12-14\"}]}",
+ "response": {
+  "id": "chatcmpl-249a4a6d-d7dd-4dca-8b9c-434e5421d941",
+  "created": 1798034696,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-338021\",\"previous_policy_number\":\"POL-AU-338021-PY\",\"renewal_due_date\":\"2027-11-14\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 17,700\",\"total_payable\":\"AUD 19,485\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Blue Ocean Motors Holdings Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-12-14\",\"expiry_date\":\"2027-12-14\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields for a renewal notice: the policy numbers, the renewal due date, and the GST at 10%. I'm also reading the base premium total of AUD 17,700 and starting on the total payable.\n\nI'm settling the remaining fields for the renewal JSON: the insurer, insured, broker, country, and the Property/Fire product with its AUD 17,700 premium, GST treated as exclusive, AUD 2,000,000 limit, AUD 5,000 deductible, and the 2026-12-14 to 2027-12-14 term. I'm also weighing whether to include the E401 Extraordinary Weather clause.\n\nI'm deciding how to handle the E401 clause, and I'm settling on one line since it's a clause rather than a separate cover. The renewal due date applies to the whole document and isn't repeated per line, since the schema doesn't carry it there. I'm writing the output as a single line of JSON and keeping the quoting clean.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields for a renewal notice: the policy numbers, the renewal due date, and the GST at 10%. I'm also reading the base premium total of AUD 17,700 and starting on the total payable.\n\nI'm settling the remaining fields for the renewal JSON: the insurer, insured, broker, country, and the Property/Fire product with its AUD 17,700 premium, GST treated as exclusive, AUD 2,000,000 limit, AUD 5,000 deductible, and the 2026-12-14 to 2027-12-14 term. I'm also weighing whether to include the E401 Extraordinary Weather clause.\n\nI'm deciding how to handle the E401 clause, and I'm settling on one line since it's a clause rather than a separate cover. The renewal due date applies to the whole document and isn't repeated per line, since the schema doesn't carry it there. I'm writing the output as a single line of JSON and keeping the quoting clean.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields for a renewal notice: the policy numbers, the renewal due date, and the GST at 10%. I'm also reading the base premium total of AUD 17,700 and starting on the total payable.\n\nI'm settling the remaining fields for the renewal JSON: the insurer, insured, broker, country, and the Property/Fire product with its AUD 17,700 premium, GST treated as exclusive, AUD 2,000,000 limit, AUD 5,000 deductible, and the 2026-12-14 to 2027-12-14 term. I'm also weighing whether to include the E401 Extraordinary Weather clause.\n\nI'm deciding how to handle the E401 clause, and I'm settling on one line since it's a clause rather than a separate cover. The renewal due date applies to the whole document and isn't repeated per line, since the schema doesn't carry it there. I'm writing the output as a single line of JSON and keeping the quoting clean.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1042,
+   "prompt_tokens": 4464,
+   "total_tokens": 5506,
+   "completion_tokens_details": {
+    "reasoning_tokens": 686,
+    "text_tokens": 356
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4464,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

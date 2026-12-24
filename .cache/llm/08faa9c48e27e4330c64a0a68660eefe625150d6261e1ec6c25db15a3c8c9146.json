@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/peak_tram/southern_cross_fabrication_limited_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4430,
+ "output_tokens": 1019,
+ "cost_usd": 0.0009525,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-816009\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 16,100\",\"total_payable\":\"HKD 16,150\",\"lines\":[{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Southern Cross Fabrication Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 16,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-06-04\",\"expiry_date\":\"2027-06-04\"}]}",
+ "response": {
+  "id": "chatcmpl-f3fd88d4-12c4-43f1-b7e7-1e7ce64066dc",
+  "created": 1798034797,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-816009\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 16,100\",\"total_payable\":\"HKD 16,150\",\"lines\":[{\"insurer\":\"Peak Tram Guarantee Co.\",\"insured_name\":\"Southern Cross Fabrication Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 16,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-06-04\",\"expiry_date\":\"2027-06-04\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm looking at this policy schedule: a single Property / Fire cover written by Peak Tram Guarantee Co. for Southern Cross Fabrication Limited, placed through Meridian Risk Solutions. The risk is in Hong Kong, with the address in Causeway Bay and premiums in HKD. The business description calls it a chain of general merchandise retail stores, which doesn't quite match the insured's fabrication name, so I'm noting that the industry label is still coming in.\n\nI'm settling the product text on the printed Property / Fire schedule wording, and I'm checking the premium figures: 16,100 for the cover, a 50 processing fee, and a 16,150 total. The document never says tax is added, so the tax field goes to not_stated with the name and rate left empty. I'm now working out the total before tax.\n\nI'm now setting the limit at HKD 500,000 with a HKD 1,000 deductible, the policy running from 2026-06-04 to 2027-06-04 under POL-HK-816009. The previous policy and renewal date stay empty, the currency is HKD, and there's a single line to output as one-line JSON with the schema's field names kept exact.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm looking at this policy schedule: a single Property / Fire cover written by Peak Tram Guarantee Co. for Southern Cross Fabrication Limited, placed through Meridian Risk Solutions. The risk is in Hong Kong, with the address in Causeway Bay and premiums in HKD. The business description calls it a chain of general merchandise retail stores, which doesn't quite match the insured's fabrication name, so I'm noting that the industry label is still coming in.\n\nI'm settling the product text on the printed Property / Fire schedule wording, and I'm checking the premium figures: 16,100 for the cover, a 50 processing fee, and a 16,150 total. The document never says tax is added, so the tax field goes to not_stated with the name and rate left empty. I'm now working out the total before tax.\n\nI'm now setting the limit at HKD 500,000 with a HKD 1,000 deductible, the policy running from 2026-06-04 to 2027-06-04 under POL-HK-816009. The previous policy and renewal date stay empty, the currency is HKD, and there's a single line to output as one-line JSON with the schema's field names kept exact.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm looking at this policy schedule: a single Property / Fire cover written by Peak Tram Guarantee Co. for Southern Cross Fabrication Limited, placed through Meridian Risk Solutions. The risk is in Hong Kong, with the address in Causeway Bay and premiums in HKD. The business description calls it a chain of general merchandise retail stores, which doesn't quite match the insured's fabrication name, so I'm noting that the industry label is still coming in.\n\nI'm settling the product text on the printed Property / Fire schedule wording, and I'm checking the premium figures: 16,100 for the cover, a 50 processing fee, and a 16,150 total. The document never says tax is added, so the tax field goes to not_stated with the name and rate left empty. I'm now working out the total before tax.\n\nI'm now setting the limit at HKD 500,000 with a HKD 1,000 deductible, the policy running from 2026-06-04 to 2027-06-04 under POL-HK-816009. The previous policy and renewal date stay empty, the currency is HKD, and there's a single line to output as one-line JSON with the schema's field names kept exact.\n\n",
+        "signature": "CAQSixMKEAgkGAI4AUIIdGhpbmtpbmcSDNcCtTYdwyIFbQua+hoMXDz+b5M1KrUE2n2uIjA+WItQS8J6oDmzZD9YXU71UDo7DrYdBOxC93cEroJuv38Lc5uHCiPYh7ZD7IBQfoUqqBJ5Zzm5XkIs4p5JLxPTjP/i2KRNGVglM9keybYnIUn+fVv/0KtsYWjXl6WO9rHLblUqy71Rf0ajKLBeNnKOyVGtfPsM7IMngmdZhTfvOwRXEdVmGzqs8mU27TrE/ifEJjTxziWyKde98qI9j4BWAvk5KwRD00YOc7MbgkI/tEb/IoNsYkaqZXuCGdTWFownTVBjfONUd/uRi+LDBbNTYyDEMcpFW/EWDziuH3emiO4XrZHPc5tc5ag1yhZ7FW+4nkBNJJP6KkNQNNH0ErZENoek9GF5XLYuYfseUvVZH9bR4FRQd1AJ885OilE3Jlx6wj1z6Yt34s1ajNu/xLqYR0v5gfa8Vk7+2XcVMuu5Z5jniV9Q4E99Lb5qnRjKbFX8A6UI2jGHF3OdP+yhHv8uywWznThqP/8Wzy2F93MhHQMVF/Oli3Sxt9dofWkNzWgpulL+09he79joNe8GJMxvWXulbYz04JAi+J+kYDMT9AOrO1sHIfOqh0jdQbMl7K49ro+71qmiyZDyA33EtRl/y11zU9USM1OVToAXkUR39uU5A1t7LKstgO2T60B6UZwheRwaU/UWAdn6Ixd8aeCo8Y5mvyLNiUJuhqxqPiRb6x5QKw0o1X+rsY/0dG2b122RWmnA3jRfPd9fpRTDH2r63xPF+DKl+Kfr09HUImvpVfIWJJTOqIwndEvbWGTQ8Sjs/E0G7MsT4wCKD7scitQe2VXl3xDYsDCaU/G3MR5FdZzYj8jos1M8IFkwJ6PQuppC66vkElre3r6KUHTpaxIXGkQteF/L1rDRavI9CIOvv5cOYe5mrCZLGsQHbLPf/emJ7gxAboESEUGxkYrvo8SH7GCjBtAmco0FfQxGdz9oza97c+Ce62uDcP34WvCHv8J1RTEtuxaaAXrh4k9MLXRtGvlw/fhdwsOw3tsmnhu0g2Y+SPjDQgp2FiyZGF2rpW6saJB1hVEG/0TQJljMRA2UY5aSyMFkm2xvqna+HuGqtA+z3KPzETl7TIH1VeMxxh7nDIKasgyR+v1G10QtXW0rJbb9WJHM2i3gvbt/uRADotPgXuB6QAavDpoUaO69qVhzaQcFAoC8JzJ00XS8Ok73tj5NmtqeegjVZH3fC4v9/fSP8nPfVqmgCmj9iOqtdg5OgKA4WZXJmBFvJv9OX/lB9ErDjXEd7IPuQi4B7rv7IvbLdTFzOUwAoiJwLANk6HYhs6Ps8BUSm5KpbrFQU8Jey5Pb7TvHcYCo9gZCQg+Zs8HpC6zI33HQiV0BqRyyq2CTRRjLZLIpVLxvZWAIUryQEzaDq5cQr/80FrFdt8SY0iV3GiTNKm3+rPx8Xo9xaavSzE0GrArV1KkCcUyUu5sNMwodxVu13+VpF4GVdmQLzz5i0Wmd8A37ApW2Zlwo0FgbuXbp9RZ0ZHah4CdOkcuRw4usDY2Xf0uatGFljJAsntpMCoV4OhS7ALCqMEybXS4xdSyJ4Az1zyhQJVrxLPJRSA0WSBVR2qg+67F9oocOfp5LokKMwYl7DR/xjbleCyHmGveledCApIVVj16iBk0LIJ0s6xHUzd+NfsjbDiNlkq+qiy3y6dRNkQSLSHYBYp8LticEdqwwKvZ2RO7o+c2uihBX57HtHyJzYf0kBx4wEye1CPZsBhTB4H4sgOGnBQDPonnLWyVbklZ1wEGDSYR3OXWPN5g+uIgV25IfZAXdwvooQm+eP8aYIokVWwyDMY//Owwg8T0Wm/LNuHbxrk1woWuEmGEjwwhRDpcgDVO4NC4gkx4a8P1jTG+FQaT71IJtRvdlG/uEiVlpttU6nxl4pRQK45X7Ov5AlOwQNqiQnn3ZDsAm9ArpdV0JkFe8i+LnIBkT2DrT7JzyV/U1eoYmXkc/yT1UaWZwrmcfUmcM4+kT5EMMoClWXRkZ2SBQdTv6BjPXDr5WTbeG5weBQ9HX+P17E9sNHByfr6hz7YU61wNJ6rHPFiZ/XZOSvrXltyxOI9oqzDLf5edsCa7+1iqyMzy3OBvYWdPgPYm9aumvNumhuc5GNouz+nPcLHEbD9+zr9tD3ffrcnBdMQ780asaYdpWJL/S+lOXcpBPWdoykZRDzXoceY6+FGMMz38/yviUce3M68c2XyB8dQVSAT4rDR5NQI8FgDyF4JpzzTFCjeakaxbfO8t4qIbcm4OeDabriGjF951EDAXAOcvjTeGtBmQNy+NQ1mf552ib6Qc4sE+4axX0zF294P/uxWaF5ly4bbMfVr2o2tNjtvESz1A1DeSdklB9yi1yZ0k6mXjv293HPcAEV8teqPe3r3+CMHUiU3pNxqctbb750e+cEiWoIZelLcb2zDPc/9rbnlqiEXjy62f9nAJzwZtDJ+BJxmJLKB0m3vxmq+59gWbHtyTJm75J5uPV7TqQ1SvKGqrBLWKv/BAYEjpx7OtLTTNSipieyvUX3ptwJJW9YGq3sAvCK3Nix8J3juZojkB7dTwD6UY6NK7fvlc0P/MnvRVusXqldy1TJ2ax9rJZ++rvWufb/ZE8l/m8QRcA5ZvLXGWewRwM5WllekSnwtKYzs4moQByP4eE9t/E3UhHvBUZBICXfA0B+7+it0ExIqXckrGcZ0cye4m56Em15LO4yYTMC6PmTvNYi24co9DVKf1+Rj2fC0Y+yzhQJyW2ik0CBrnCcc50/NqzD/c0G85qeTEWOj7KJ1HiX5HxyK23P/1CR2qYGsrFgiczRlz8ZJdjSyZZL68ytDORlx/isx3I02hj6CSC+cP3oJSsox2OTuSToelK3C2zWnpfYY2HMgce06u0i++z6jfgPQ+RocWN27hejYjB4i/rGvpFixMw/lgiJX0OyD8FNzI+E/3pcgh5n0ycCAqBUOrImbXKbnkkk1EceiT/BIG5W528rqomCbL6jHot3GW02hAzYE2Q6+uthRQpW7uYanZPcXTIenD9DbIROaruuFmrf6Aa9iQqYAVV4EP7LnlzK/mRlJdQPAhnUjc9i17BqW2QhimgrcC3xWfidRbVnwciRmTvJFXp3lfKjwGarqlS7QFTd/2MHKX8ClcqUzhfqgwG43zVbhEXeLidXYKCAt4MabQtNvxXHyWfKMZlBOnBQbcVxMF+IQ/ejqdFysvmHE23PTGvXwK+GAE="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1019,
+   "prompt_tokens": 4430,
+   "total_tokens": 5449,
+   "completion_tokens_details": {
+    "reasoning_tokens": 686,
+    "text_tokens": 333
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4430,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/silver_furniture_pty_ltd_renewal_notice.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5619,
+ "output_tokens": 1648,
+ "cost_usd": 0.0013858999999999998,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-216661\",\"previous_policy_number\":\"POL-AU-216661-PY\",\"renewal_due_date\":\"2027-11-12\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"59,300\",\"total_payable\":\"65,245\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Furniture Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Section 1 Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"21,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-12\",\"expiry_date\":\"2027-12-12\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Furniture Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Section 2 Burglary - Loss of contents or stock due to forcible and violent entry\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"8,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-12\",\"expiry_date\":\"2027-12-12\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Furniture Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Section 3 Business Interruption - Loss of gross profit following an insured property damage event\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"13,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-12\",\"expiry_date\":\"2027-12-12\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Furniture Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Section 4 Workmen's Compensation - Statutory compensation for injury to employees arising from employment\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"15,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-12\",\"expiry_date\":\"2027-12-12\"}]}",
+ "response": {
+  "id": "chatcmpl-e8856a3b-21ab-4e9e-a98b-3d5b500ce047",
+  "created": 1798034702,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-216661\",\"previous_policy_number\":\"POL-AU-216661-PY\",\"renewal_due_date\":\"2027-11-12\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"59,300\",\"total_payable\":\"65,245\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Furniture Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Section 1 Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"21,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-12\",\"expiry_date\":\"2027-12-12\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Furniture Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Section 2 Burglary - Loss of contents or stock due to forcible and violent entry\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"8,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-12\",\"expiry_date\":\"2027-12-12\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Furniture Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Section 3 Business Interruption - Loss of gross profit following an insured property damage event\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"13,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-12\",\"expiry_date\":\"2027-12-12\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Furniture Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Section 4 Workmen's Compensation - Statutory compensation for injury to employees arising from employment\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"15,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-12\",\"expiry_date\":\"2027-12-12\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm assembling the renewal notice as a single-line JSON object, with the policy and previous policy numbers and the renewal due date. The GST rate is 10%, and I'm checking whether the 65,245 total payable actually matches 59,300 plus the tax, since that comes to 65,230 and I'm not sure whether the 15 fee accounts for the gap.\n\nI'm filling in the remaining fields now: the insurer as Outback Trail Underwriters, the broker as ABC Brokers, the insured, the four product lines with their premiums and limits, and the dates.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm assembling the renewal notice as a single-line JSON object, with the policy and previous policy numbers and the renewal due date. The GST rate is 10%, and I'm checking whether the 65,245 total payable actually matches 59,300 plus the tax, since that comes to 65,230 and I'm not sure whether the 15 fee accounts for the gap.\n\nI'm filling in the remaining fields now: the insurer as Outback Trail Underwriters, the broker as ABC Brokers, the insured, the four product lines with their premiums and limits, and the dates.\n\n",
+       "signature": "CAQStRAKEAgkGAI4AUIIdGhpbmtpbmcSDGElYmRf/GJJUMjW+hoM5ee5IG4A25wGFUWHIjDRPQnLRdeRpHiapeKmj512GQUxW4+93ih6SIeMAzRLhGfDSPmvoeHksq8nf3Ntozoq0g9C4FGjigDwLgdlPEqDY4z1gR+QRayOr8hGzTK8CtR/mC8bhIzg1Yw/jT9ISxUH/XCOiealu4cWlJt4oStC7qeh+0XFxNqumJm+iGV6OV6s+oWDtIPfHje6AfPjkr8RK/B2ye/rxZSN72OFMpix3jZ2CUgg3Ocq4z0tCnJbYWHWqwePOoeTAMUbh6vq/SfRRTxOhyundgDUxoFFO6B/l8g08pVpD0tx6ug5DnAgudABTb/AwsBPsLsQN2Kxa12cKSFHavd1wXW6KQQ19VumP9Qe5z6dQqEyoRdDj14FQIzgkewvg+SVaXJtAccn93iveVIWk9pyq546RzP4iM51uglxVguvKg2fJhdNS7wRzfUWqy2lZtHMv/5zvQfX9H14kDm0CxUA2vp7sUOPkyI5k3zbebe5vXN8rpXLMkqQbeSkTo6f8tGypM639rWkVW4+S4o0jAFWef9pp42of7YroLMUfFnHCyxmsKTmsBimM/PGkOU5e098P/xQNom1fzCuBvkfC0mxkX9omDJdDgHneQMJjlI93rsYp7J8Aq6TJZTE4gQ4VvSHBOwlMWI/7IYiL99CNtiBp7SAonuw459cpVPcfqPh7/yFTL9jffosNF/MXX5/DxUcMzXDe8YYi4BCXeizzFGltg8WhYvGXJZOWLG8BR7IDA8u1twADdqdHxGQSDDbdPq9Y65HUL5HdmN8iz/f9c/eLaGobkLUgnhp5PORO5B9X5yNMRtgwlH80p22pGGllr4nrm5vUt71ldnh3+Kjf8II94EuJeXrsGHw03R6GMJ7aRruuryOt9eZaSn+v4qf7EhnnhjVByR9Zr7HVfdhOW7auDVz+14AXSP/6vGySkil+ShCvkzKBZ9CgkYUUzK9w85zd+eh5SdIJqv8E5n4iUZuXG4G59po6gSIP9vU9yMQ+LiXK9rZZnRORfsWFP5mKoEkXf3oAJB+9Hi19LzjW3Q9iwWle7jRzemPLlrynShnsj9i8IUOyveb0tzspzifMe5setwFzVJxcXBvVK9y+hrcVHeLlZXtoGWlBRx01X6WTMX00Ba8FYmzTRclqj15Ir01Kc2/3nn6l3vrocZb4sq5V/WBukuFR95KC4wRN4DXJ0UtpvDEkWVddRuFqdSKxl98wPutdmutF6cYfL4b/P6tjCecf4Jo+ipty+Fpgvm0L6pZ0GArGqS8rx+81b/WSzhyWwxhmGg2sScCXvNJTZiMp1X8w5uPbxLjaGmrnyfOi9LCXutq9NXKyJo4kIiF8ITTZwR4j65+GDre7KafLlTUgzHCbOP8RjvDzsgWP27jvAw2U21LqKHTScikX86/SWaQBx2Kay7QtFJ5JuYvFgQtpx8rsbor1Tc9PnRWqB308pR9nxZVaevL5CmL+GC2LvaHHwIRF5sXcqDg9NlZW2HxpJSv+T0vSUmU5kTAECXumZupGNNs/JVjTRA0qxAJp5NYHVpkn9Dra7EZE9jkP9H0qzQC/l5kRoVmILpFIuULiiPTbbhrPPtnb3ZzwHhYPhY2k00hpt7XRgfa79RW24cAoCx3kAU5bNCOqXOzK8jLFJ8Xdkf8bWW3JNmSl/ITFAi+MWFqIYDH6tU6UkVGeafB87N1sOHZdVK/tTy6DzwKBqPMQw3bVTk8YSoMQrl7Dhut7duTOBTeLTgnsHx33vLnswA9SeKZwS9r8JqJASOfjrcRfTp1abptoVtNccPm9gfo/+aWvakqrJPLFkWhTHBYpO1TQ95GygAeLOyvI8EYBXpZjNFNx9/GL7bJbm46j4JTld62ioVu2Rd625ppmeWIIy77Jnh1WBGj8SfM0bPtsdifGiKl6Xd2F/OT/gGD8R6ZAqClntgMWMbdmyAlmvGT6VKt7bKlJizd8YsUqU1wFirvgnEBUrJLFyFRgJOK0gDG3M72fPyjukN4AlSpeG1EaA0RUnfQmHSo2ecp8cs24fy6dFTcRJHTsFqET/6HNdCSSfn975ut9VtzSQnvTyuEOWiReWShLECovt6I9mNXAfIkvuPx0oNWeToG9vNguwN523NJfJb0QXy0OsIaXeK11/loiKFeIhvOwz20R1K+lVkKFaUjVkvPDNAVWRCNR6RKDBEkuNkwszBseW7YL+9tOWT4uR0iTeW/M0rE9sgK/GH65i+aQQBY9B6YqPktz66pmNy7EaOh8dQPBVQ0DBjwR0caaTGmcBMD0JDap51zWQfDuotCjcORt6SaR080cA17MQ590CIqJJGI1cJoc4qdXj/BtUc/bW/snuBytpwS9w+Y/KrmIxm3LWb7ZE+UFNq6vomQpPg2gHWAUbA4SK0YF4+GzGgS3T0ygU2TUCk2hXWskQ+8+MY37A3sH7FYj0zFs3DJmm9MY97qTqzpLwLXJEnxVDSOEug4wROsOw2WYdVxnYhY753YR6SH7WoSTl8offaqwRwoxshVCMTxjGykGxiuzy0f1SLja7zz3QJMNB4At8k6nQWtNtk2MJKBQMAr5c7HD0FZ0n7NaaIzAYB5vEjtcKxx0C6l5G6ReBR7dsG8QFYbaoLpA+DgDeE5qLUP2pQ8o6Jc2fOu+WzlxKobPRsVsCIExY8quAk2LcocAXT0Tb0X/96klqMNKDVEIeiHkdJEWkNfGmu8yh6xUTDQzAr5jycpkes0HJBvredgM0n42KakRyY/QaLCs7SHGAE="
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm assembling the renewal notice as a single-line JSON object, with the policy and previous policy numbers and the renewal due date. The GST rate is 10%, and I'm checking whether the 65,245 total payable actually matches 59,300 plus the tax, since that comes to 65,230 and I'm not sure whether the 15 fee accounts for the gap.\n\nI'm filling in the remaining fields now: the insurer as Outback Trail Underwriters, the broker as ABC Brokers, the insured, the four product lines with their premiums and limits, and the dates.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1648,
+   "prompt_tokens": 5619,
+   "total_tokens": 7267,
+   "completion_tokens_details": {
+    "reasoning_tokens": 617,
+    "text_tokens": 1031
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5619,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

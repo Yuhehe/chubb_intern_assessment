@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/all_others/meridian_furniture_holdings_ltd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4493,
+ "output_tokens": 937,
+ "cost_usd": 0.0009178,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-100195\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 18,800\",\"total_payable\":\"HKD 18,850\",\"lines\":[{\"insurer\":\"Ding Ding Tram Insurance\",\"insured_name\":\"Meridian Furniture Holdings Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 18,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-08-14\",\"expiry_date\":\"2027-08-14\"}]}",
+ "response": {
+  "id": "chatcmpl-0f5c9931-38c4-4f1e-85b8-4bd862740084",
+  "created": 1798034757,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-100195\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 18,800\",\"total_payable\":\"HKD 18,850\",\"lines\":[{\"insurer\":\"Ding Ding Tram Insurance\",\"insured_name\":\"Meridian Furniture Holdings Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 18,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-08-14\",\"expiry_date\":\"2027-08-14\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields from this policy schedule: policy number POL-HK-100195, no previous policy, no renewal date, and no tax stated. The base premium before tax is HKD 18,800, and the total payable appears to be HKD 18,850, so I'm checking how the debit note labels that figure.\n\nI'm settling on the printed total to pay as HKD 18,850, which includes the processing fee. I'm also listing out the cover details: Ding Ding Tram Insurance as insurer, Meridian Furniture Holdings Ltd as insured, Horizon Insurance Brokers as broker, HKD 18,800 premium with no tax stated, a HKD 5,000,000 limit, a HKD 2,500 deductible, and a term from 2026-08-14 to 2027-08-14, then I'll output it as a single JSON line.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields from this policy schedule: policy number POL-HK-100195, no previous policy, no renewal date, and no tax stated. The base premium before tax is HKD 18,800, and the total payable appears to be HKD 18,850, so I'm checking how the debit note labels that figure.\n\nI'm settling on the printed total to pay as HKD 18,850, which includes the processing fee. I'm also listing out the cover details: Ding Ding Tram Insurance as insurer, Meridian Furniture Holdings Ltd as insured, Horizon Insurance Brokers as broker, HKD 18,800 premium with no tax stated, a HKD 5,000,000 limit, a HKD 2,500 deductible, and a term from 2026-08-14 to 2027-08-14, then I'll output it as a single JSON line.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields from this policy schedule: policy number POL-HK-100195, no previous policy, no renewal date, and no tax stated. The base premium before tax is HKD 18,800, and the total payable appears to be HKD 18,850, so I'm checking how the debit note labels that figure.\n\nI'm settling on the printed total to pay as HKD 18,850, which includes the processing fee. I'm also listing out the cover details: Ding Ding Tram Insurance as insurer, Meridian Furniture Holdings Ltd as insured, Horizon Insurance Brokers as broker, HKD 18,800 premium with no tax stated, a HKD 5,000,000 limit, a HKD 2,500 deductible, and a term from 2026-08-14 to 2027-08-14, then I'll output it as a single JSON line.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 937,
+   "prompt_tokens": 4493,
+   "total_tokens": 5430,
+   "completion_tokens_details": {
+    "reasoning_tokens": 603,
+    "text_tokens": 334
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4493,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

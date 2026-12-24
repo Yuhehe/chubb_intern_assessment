@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/vegemite_shield/pacific_partners_group_pty_ltd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4996,
+ "output_tokens": 1365,
+ "cost_usd": 0.0011821,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-458566\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 26,300\",\"total_payable\":\"AUD 28,945\",\"lines\":[{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Pacific & Partners Group Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 19,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-11-30\",\"expiry_date\":\"2027-11-30\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Pacific & Partners Group Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Burglary - Loss of contents or stock due to forcible and violent entry\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 7,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-11-30\",\"expiry_date\":\"2027-11-30\"}]}",
+ "response": {
+  "id": "chatcmpl-c8a25ded-a315-43a2-b7f2-ac08db471277",
+  "created": 1798034744,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-458566\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 26,300\",\"total_payable\":\"AUD 28,945\",\"lines\":[{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Pacific & Partners Group Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 19,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-11-30\",\"expiry_date\":\"2027-11-30\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Pacific & Partners Group Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Burglary - Loss of contents or stock due to forcible and violent entry\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 7,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-11-30\",\"expiry_date\":\"2027-11-30\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm going through the policy schedule now, noting the policy number and that there's no previous policy or renewal date listed. I'm also picking out the GST rate of 10% and checking the base premium against the total payable, which appears to be AUD 28,945.\n\nI'm now filling in the cover details: the insurer, the insured, the broker, and the country, then the line-item fields like premium, sum insured, deductible, and the policy dates.\n\nI'm settling the line-level fields for the second cover: Food & Beverage Service as the industry label, a premium of AUD 7,200, a limit of AUD 2,000,000, and a deductible of AUD 10,000 with the same dates. I'm skipping the sub-limits since they're clauses rather than limits, and I'm noting that the premium is tax-exclusive and the currency is AUD.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm going through the policy schedule now, noting the policy number and that there's no previous policy or renewal date listed. I'm also picking out the GST rate of 10% and checking the base premium against the total payable, which appears to be AUD 28,945.\n\nI'm now filling in the cover details: the insurer, the insured, the broker, and the country, then the line-item fields like premium, sum insured, deductible, and the policy dates.\n\nI'm settling the line-level fields for the second cover: Food & Beverage Service as the industry label, a premium of AUD 7,200, a limit of AUD 2,000,000, and a deductible of AUD 10,000 with the same dates. I'm skipping the sub-limits since they're clauses rather than limits, and I'm noting that the premium is tax-exclusive and the currency is AUD.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm going through the policy schedule now, noting the policy number and that there's no previous policy or renewal date listed. I'm also picking out the GST rate of 10% and checking the base premium against the total payable, which appears to be AUD 28,945.\n\nI'm now filling in the cover details: the insurer, the insured, the broker, and the country, then the line-item fields like premium, sum insured, deductible, and the policy dates.\n\nI'm settling the line-level fields for the second cover: Food & Beverage Service as the industry label, a premium of AUD 7,200, a limit of AUD 2,000,000, and a deductible of AUD 10,000 with the same dates. I'm skipping the sub-limits since they're clauses rather than limits, and I'm noting that the premium is tax-exclusive and the currency is AUD.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1365,
+   "prompt_tokens": 4996,
+   "total_tokens": 6361,
+   "completion_tokens_details": {
+    "reasoning_tokens": 797,
+    "text_tokens": 568
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4996,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

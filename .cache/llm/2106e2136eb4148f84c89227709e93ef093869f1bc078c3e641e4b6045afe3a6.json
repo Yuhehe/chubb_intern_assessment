@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/boomerang_insurance/union_agro_pty_ltd_quotation.txt",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2849,
+ "output_tokens": 896,
+ "cost_usd": 0.0007328999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Union Agro Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"undertakes residential and commercial building construction projects\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 17,200\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"06 Aug 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-5f019ecb-2c4e-453e-bd85-becf468c3c0d",
+  "created": 1798034719,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Union Agro Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"undertakes residential and commercial building construction projects\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 17,200\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"06 Aug 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting this is a single-quote submission from Boomerang Insurance Group for Union Agro Pty Ltd in Australia, with no broker listed. The industry is construction, the product is Workmen's Compensation, and the premium is AUD 17,200 with tax not stated, so I'm marking that as not stated. The limit field is where I'm up to.\n\nI'm deciding how to fill the total fields. The only premium is the annual one, and the document doesn't print a total, so I'm leaning toward leaving total_before_tax and total_payable empty rather than guessing. Expiry and the other document-level fields are empty too, and the doc type is single_quote.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting this is a single-quote submission from Boomerang Insurance Group for Union Agro Pty Ltd in Australia, with no broker listed. The industry is construction, the product is Workmen's Compensation, and the premium is AUD 17,200 with tax not stated, so I'm marking that as not stated. The limit field is where I'm up to.\n\nI'm deciding how to fill the total fields. The only premium is the annual one, and the document doesn't print a total, so I'm leaning toward leaving total_before_tax and total_payable empty rather than guessing. Expiry and the other document-level fields are empty too, and the doc type is single_quote.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting this is a single-quote submission from Boomerang Insurance Group for Union Agro Pty Ltd in Australia, with no broker listed. The industry is construction, the product is Workmen's Compensation, and the premium is AUD 17,200 with tax not stated, so I'm marking that as not stated. The limit field is where I'm up to.\n\nI'm deciding how to fill the total fields. The only premium is the annual one, and the document doesn't print a total, so I'm leaning toward leaving total_before_tax and total_payable empty rather than guessing. Expiry and the other document-level fields are empty too, and the doc type is single_quote.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 896,
+   "prompt_tokens": 2849,
+   "total_tokens": 3745,
+   "completion_tokens_details": {
+    "reasoning_tokens": 622,
+    "text_tokens": 274
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2849,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

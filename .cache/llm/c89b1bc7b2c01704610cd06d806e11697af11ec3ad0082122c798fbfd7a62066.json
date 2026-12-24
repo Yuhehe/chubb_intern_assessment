@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/boomerang_insurance/sunrise_logistics_holdings_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5368,
+ "output_tokens": 1508,
+ "cost_usd": 0.0012908,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-636008\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 41,000\",\"total_payable\":\"AUD 45,115\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Sunrise Logistics Holdings Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 19,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-10-30\",\"expiry_date\":\"2027-10-30\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Sunrise Logistics Holdings Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 9,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-30\",\"expiry_date\":\"2027-10-30\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Sunrise Logistics Holdings Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 12,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-10-30\",\"expiry_date\":\"2027-10-30\"}]}",
+ "response": {
+  "id": "chatcmpl-972ee466-e34f-4402-9b26-7861443cf629",
+  "created": 1798034721,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-636008\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 41,000\",\"total_payable\":\"AUD 45,115\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Sunrise Logistics Holdings Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 19,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-10-30\",\"expiry_date\":\"2027-10-30\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Sunrise Logistics Holdings Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 9,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-30\",\"expiry_date\":\"2027-10-30\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Sunrise Logistics Holdings Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 12,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-10-30\",\"expiry_date\":\"2027-10-30\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields from this policy schedule: the policy number is POL-AU-636008, and there's no previous policy number or renewal date stated. The tax is GST at 10%, and I need to check the base premium of AUD 41,000 against the total payable of AUD 45,115 from the premium summary, which matches the invoice total.\n\nI'm filling in the rest of the schedule fields: the insurer, insured, broker, and country, with the industry recorded as Food & Beverage Service even though the occupation line says retail. For the product I'm keeping the class name \"Property / Fire,\" with premium of AUD 19,300 stated as tax-exclusive, a limit of AUD 2,000,000, and a deductible of AUD 10,000.\n\nI'm working through the remaining schedule sections: Public Liability at AUD 1,000,000 with a AUD 1,000 deductible and AUD 9,700 premium, and Business Interruption at AUD 1,000,000 with a AUD 5,000 deductible and AUD 12,000 premium. I'm noting the effective and expiry dates, the AUD currency, and confirming the AUD 41,000 pre-tax total with the 10% GST.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields from this policy schedule: the policy number is POL-AU-636008, and there's no previous policy number or renewal date stated. The tax is GST at 10%, and I need to check the base premium of AUD 41,000 against the total payable of AUD 45,115 from the premium summary, which matches the invoice total.\n\nI'm filling in the rest of the schedule fields: the insurer, insured, broker, and country, with the industry recorded as Food & Beverage Service even though the occupation line says retail. For the product I'm keeping the class name \"Property / Fire,\" with premium of AUD 19,300 stated as tax-exclusive, a limit of AUD 2,000,000, and a deductible of AUD 10,000.\n\nI'm working through the remaining schedule sections: Public Liability at AUD 1,000,000 with a AUD 1,000 deductible and AUD 9,700 premium, and Business Interruption at AUD 1,000,000 with a AUD 5,000 deductible and AUD 12,000 premium. I'm noting the effective and expiry dates, the AUD currency, and confirming the AUD 41,000 pre-tax total with the 10% GST.\n\n",
+       "signature": "CAQS9BIKEAgkGAI4AUIIdGhpbmtpbmcSDO0u7kP7FWLDKBxraxoMqZeu0sEON7GEE7LRIjCtetvs4IrFW/eHtly/GP5tvVeQsM7f9D+8BKhp8Nh521s5eXd7HJzg++a2OFdGZWQqkRLCYia9D/h1VT8UeZP5vMYR0k4TVVvZmatVrOSqFEKq1T/1ZFXqC84SzV7YmUlBWyfMN3SAZa4nKvsCdSNuNFZLcyNp6d8EK6lJVrInuwhc0dX1/kJm/i3rPNYWkCEEdRCb0+x4U0//12Xu9KnX/XuPp8VPxkSMaGbKSKkjs8HE3I7nWfHsBhe3tiYzWF1wGFoBBImh6p52sLQ1BA2+jFu+/QaTI7S2AjkPn3WH+9reWHHRykt41TtJ+pKHhBxncYf2++iXKi4r+zI5qX8Onp1sRXAIgOSOl6p0axvctWEYyeZCa7L7qd+HLI/mhY2GSILfQ2t5WSKlfwwIMEu3+5Y12pE5SSJ4BgFnpwOu/tkqimBrcuP1NeuZWhMLlk/JdEM2pzxEpotTPc5g/UxEIXuAKYC/KxB9GTLmB+wgpItIouLWzOCDN9gY2iMUn/2Jp3Ae46H9TU505+Tt8HIpegsK7eKUIA3WGkKho/A5SanbSrr8rCgCRS5Lbc15CstvZcoN69JuVDQ8qV6/g2rT/wCINHx6Xw1jgdEDqvOuL+tkoCOzLHlE0DtbxuPiXyl4djEjDgKxeIXXOEex55Ee1cnRDwsakKv2LKS4E5ZKX8Szytf/JlIwVv55mtuW7jFjuXXRHNlvWudN5o3nQwBNaMbNkoSU6XJRSL5WW7sR6XH2r22TpR8rnj8N2Mq7AEP+qgAZSxWuQGCwsxaxoYQbK+gJRj0XZ6NHKkha3QBP/xjBbqJJbGC3a9TC45aPpnHqyH5gu0Kv5UPgU+eXE+kUHQFh8TzNOOzsBPpltwymDsZm6uY5mN00ZUxDrHyGMZhCs7h6AzqGPL4jkgRa1L0/tfXvqKt003XC+U2oglW+1FGZ9/+rqW3Jrf7l+fXFXXlF4lLn5X5WPeTxj/SwJtee1qWDlIcgsgNlcR/587KRKAd/lqcO9qpHiWTIs+oAsvbVYDJZB4/D5TI5Tl2tWMwsQBCgeAnLdEyaKwSfUne/mWE80uXXqXKnPjiquFCC6k8jklmY2ZmOuPRmpuAjenO/mLG8UoavnZO2h7o9G9DRBquCyASCcOCFjzr+k/PoGNpKV7NHdr2uCidILC7S3dVKqISkREh9cQl3JY3jtDKKmYU1qSNdfKp4ghE/uQh+6mHn8EOZYhPFskO427SauUaiYnWLsF4VJIUYcM9j6/5jDQGQIfchNuiR/MODblMxnOXTIIyIJ0HJv4qYCCFhoDi2JnS8qoUpBVu0F6hWIs8v344XvYvtaYje/c4QEqedBdWPhaVJK2ehf3J3Tdj5HMLHVTcnsM2nIA3Nd9o/mBkpVc9yGd3OmhAguP60NgoEBsZ7vqmSSF08etrS1zO4fSOgNkuDnlEnHfLQ4Y891FGBwEr7GfOOggQltdTI1IVC4Dw0vPlZsHeno5W3CuXwCqIIfyhkqpQGzHTf8GPCzKJBn9y5a8p1EjC6H9ObFz2aIwr/KYARl4LMagxoMfHjwFTgWvTIrmKsAtOb4WivUlO5luzNmeHnl3gX/GgdO6ZbsqdQrodJ1qmtzLCN08dt4gWwFpdkcUWVNwlN+01jFmgioepj8yDOIZJKlS4Qs3fZqW1kXClmeB5T4lHFK0N9VIZRViGyzklMImrtAT9ZQdw71bW8auQlTq0y8skXAWPmoJtFf6F3aCVjeqqdN5MQ9jYXJjfeNSeunQoJF3xSIK14b835q1AdJss7BhAQ4bNTZnW35JQfw40vvT7IjkFf9wzzdGl9iTuxsnEr8qaF0WMt6hRkPvjccWk3+MrMEUOKKE4rR5CnFSwAWCTRlLBd9FBp7jIorns7STSoMZni0F0XClxhN8/u3oS4PxhqH86WZ0hav45j3PBJObe562NB2kZVzLP2a1wQwcfmIb8D4UOlBuR8V4zaKBdRHJAJXUTEdi0ePDvk7XZOO9gznNvfoDSO8uFENrIb1G27LP9VW/xGYSYWIEjwIet4yGs3UcqIpSwmGJ7y6N8+AlgIqwxC/taCVcg3ap8tq4frozs+Ha2C3ETr0B9d7zRNPcp95gpMmz4ra+Eg2/yeSfMQW92hXwkiUKpmucQH28WINnALOip9gLaJYdvqeqG5fIkZ7T+PWx5oQNOWMoXwG4TvmCt7JsFrWDwSYuqmBEpWQ/aHB2+p7iEKrNBAEJh49EhoBnQV6qKRt/V3xmkwDB7h/pSibzirXCbcruLCQQC2LbKxAVgeP3cxp9ojwz4t0+N0n2Nka11J7IqrZwa5VSCCu1A47ea6Uf81Xm0l3pxztLAn3HtGGkZ5e9KlnPO6eRkf1dNuJClEjkmy3KFxhPVLy+nw7vTaSXmSWhdu9XHC64XPCLpAUHvMTkCSpYOGggpZAUmZNahGbCJ0qvvVX0EhXOmSzza362duU5/ysfvPcVYpcQ4H+714lJp6/O8YlDEjWmviVfB3KMlL5oqlx0S8EOBCXmHm3LS2Od97Znzx3CTmCVpFXlH2zlPvfbXkNA5lq/zdiTv1GK0mXwsnwlkeVY5wGROBllDe75KA1vI9rPmgYZUxAnmdwRDjSSmXRqIkc/vvASje45DsHeg45lRaBIb3xi5v5LfBYbalTHtsb2UOUgMsMv+10oTC3PSBgOjrrRlNIaClgjetL7FgneETAEzHz/H+ZsWyo2ewKtDupuT7awBVu5p3YHQln/J6V39lR+W/Xgps1aPVM756nudeJEaCbfL5IgL4sCLLI7Lubjiaxkl+swWKbni56GdWjTNmcZATl5dIYMDiawlWwuMlMqcFtpivWHG8u/6KE5jEaSEE/xjM6QpfwcM0whVEJpBnADQcZfi50sjf7Zh7qS+5qjZYwUGoTzApeNXMxDiZKJc8XZnPKre90y0y6gArawWoMLLgaQx6EGQoy34baVkiB3iVZXpQkNiRUvocOQTL8mErbMxTgI1tswsJ0kBQxPatkO3lEOkQGCCCP6fbikiyrrHs1YxlkwjjdZrbtXRN2tZugDiMWans8W79SXmdSFr+Jo6g2dh99xWLx3XlQ2+ASSNUTcGbwCjwNswy3uHSK3OuGNDAz5j413ecqIF+0s5V2gC/wmFRxKfpVUtAXX9gsLNgLp+huJIMpBgB"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields from this policy schedule: the policy number is POL-AU-636008, and there's no previous policy number or renewal date stated. The tax is GST at 10%, and I need to check the base premium of AUD 41,000 against the total payable of AUD 45,115 from the premium summary, which matches the invoice total.\n\nI'm filling in the rest of the schedule fields: the insurer, insured, broker, and country, with the industry recorded as Food & Beverage Service even though the occupation line says retail. For the product I'm keeping the class name \"Property / Fire,\" with premium of AUD 19,300 stated as tax-exclusive, a limit of AUD 2,000,000, and a deductible of AUD 10,000.\n\nI'm working through the remaining schedule sections: Public Liability at AUD 1,000,000 with a AUD 1,000 deductible and AUD 9,700 premium, and Business Interruption at AUD 1,000,000 with a AUD 5,000 deductible and AUD 12,000 premium. I'm noting the effective and expiry dates, the AUD currency, and confirming the AUD 41,000 pre-tax total with the 10% GST.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1508,
+   "prompt_tokens": 5368,
+   "total_tokens": 6876,
+   "completion_tokens_details": {
+    "reasoning_tokens": 746,
+    "text_tokens": 762
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5368,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/all_others/victory_hardware_holdings_ltd_quotation.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5283,
+ "output_tokens": 763,
+ "cost_usd": 0.0009098,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Junk Boat Assurance\",\"insured_name\":\"Victory Hardware Holdings Ltd\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 13,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD2,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"11/08/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-27d79c37-3b51-43ad-8ad7-8551b2130086",
+  "created": 1798034716,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Junk Boat Assurance\",\"insured_name\":\"Victory Hardware Holdings Ltd\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 13,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD2,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"11/08/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reading through this Junk Boat Assurance quote for Victory Hardware Holdings Ltd., a Business Interruption policy for their outpatient clinics in Hong Kong. The premium is HKD 13,400 a year with a HKD 2,000,000 limit and a HKD 2,500 deductible, effective 11/08/2026. The expiry and broker aren't stated, and I'm checking the tax details next.\n\nI'm copying the remaining fields as printed: the premium of HKD 13,400, the insured name Victory Hardware Holdings Ltd, the date 11/08/2026, and the limit and deductible. The business is clinics even though the name says hardware, so I'm keeping the name exactly as it appears. Next I'll format the output as a single line of JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reading through this Junk Boat Assurance quote for Victory Hardware Holdings Ltd., a Business Interruption policy for their outpatient clinics in Hong Kong. The premium is HKD 13,400 a year with a HKD 2,000,000 limit and a HKD 2,500 deductible, effective 11/08/2026. The expiry and broker aren't stated, and I'm checking the tax details next.\n\nI'm copying the remaining fields as printed: the premium of HKD 13,400, the insured name Victory Hardware Holdings Ltd, the date 11/08/2026, and the limit and deductible. The business is clinics even though the name says hardware, so I'm keeping the name exactly as it appears. Next I'll format the output as a single line of JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reading through this Junk Boat Assurance quote for Victory Hardware Holdings Ltd., a Business Interruption policy for their outpatient clinics in Hong Kong. The premium is HKD 13,400 a year with a HKD 2,000,000 limit and a HKD 2,500 deductible, effective 11/08/2026. The expiry and broker aren't stated, and I'm checking the tax details next.\n\nI'm copying the remaining fields as printed: the premium of HKD 13,400, the insured name Victory Hardware Holdings Ltd, the date 11/08/2026, and the limit and deductible. The business is clinics even though the name says hardware, so I'm keeping the name exactly as it appears. Next I'll format the output as a single line of JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 763,
+   "prompt_tokens": 5283,
+   "total_tokens": 6046,
+   "completion_tokens_details": {
+    "reasoning_tokens": 493,
+    "text_tokens": 270
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5283,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

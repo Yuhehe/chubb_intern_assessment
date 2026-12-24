@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/proton_drive/pacific_ventures_holdings_sdn_bhd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5641,
+ "output_tokens": 1494,
+ "cost_usd": 0.0013111,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-106082\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 37,700\",\"total_payable\":\"MYR 39,972\",\"lines\":[{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Pacific Ventures Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Retail Trade (1106)\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 15,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-10-26\",\"expiry_date\":\"2027-10-26\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Pacific Ventures Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Retail Trade (1106)\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"MYR\",\"premium\":\"MYR 10,400\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-10-26\",\"expiry_date\":\"2027-10-26\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Pacific Ventures Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Retail Trade (1106)\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 11,500\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-10-26\",\"expiry_date\":\"2027-10-26\"}]}",
+ "response": {
+  "id": "chatcmpl-b01b7186-fa35-412c-8d9d-fcf972f84d6d",
+  "created": 1798034823,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-106082\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 37,700\",\"total_payable\":\"MYR 39,972\",\"lines\":[{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Pacific Ventures Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Retail Trade (1106)\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 15,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-10-26\",\"expiry_date\":\"2027-10-26\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Pacific Ventures Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Retail Trade (1106)\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"MYR\",\"premium\":\"MYR 10,400\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-10-26\",\"expiry_date\":\"2027-10-26\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Pacific Ventures Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Retail Trade (1106)\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 11,500\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-10-26\",\"expiry_date\":\"2027-10-26\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm putting together a single-line JSON record for this policy schedule, with the policy number and tax details filled in. For the base premium I'm deciding whether to keep the \"MYR 37,700\" exactly as printed, and I'm starting on the total payable figure.\n\nI'm settling on the total payable as the printed \"MYR 39,972\" and skipping the processing-fee note. For the header fields I'm using Proton Drive Assurance as the insurer, Keystone Risk Partners as broker, and Pacific Ventures Holdings Sdn. Bhd. as the insured. I'm now working through the first cover, Property / Fire, with its premium, limit, deductible and dates.\n\nI'm now setting the three cover lines, all in MYR: Business Interruption at a premium of MYR 10,400 with a MYR 5,000,000 limit and MYR 2,500 deductible, then Workmen's Compensation at MYR 11,500, MYR 2,000,000 and MYR 5,000, with the product names kept as printed. Next I'm producing the single-line JSON output in the schema's field order.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm putting together a single-line JSON record for this policy schedule, with the policy number and tax details filled in. For the base premium I'm deciding whether to keep the \"MYR 37,700\" exactly as printed, and I'm starting on the total payable figure.\n\nI'm settling on the total payable as the printed \"MYR 39,972\" and skipping the processing-fee note. For the header fields I'm using Proton Drive Assurance as the insurer, Keystone Risk Partners as broker, and Pacific Ventures Holdings Sdn. Bhd. as the insured. I'm now working through the first cover, Property / Fire, with its premium, limit, deductible and dates.\n\nI'm now setting the three cover lines, all in MYR: Business Interruption at a premium of MYR 10,400 with a MYR 5,000,000 limit and MYR 2,500 deductible, then Workmen's Compensation at MYR 11,500, MYR 2,000,000 and MYR 5,000, with the product names kept as printed. Next I'm producing the single-line JSON output in the schema's field order.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm putting together a single-line JSON record for this policy schedule, with the policy number and tax details filled in. For the base premium I'm deciding whether to keep the \"MYR 37,700\" exactly as printed, and I'm starting on the total payable figure.\n\nI'm settling on the total payable as the printed \"MYR 39,972\" and skipping the processing-fee note. For the header fields I'm using Proton Drive Assurance as the insurer, Keystone Risk Partners as broker, and Pacific Ventures Holdings Sdn. Bhd. as the insured. I'm now working through the first cover, Property / Fire, with its premium, limit, deductible and dates.\n\nI'm now setting the three cover lines, all in MYR: Business Interruption at a premium of MYR 10,400 with a MYR 5,000,000 limit and MYR 2,500 deductible, then Workmen's Compensation at MYR 11,500, MYR 2,000,000 and MYR 5,000, with the product names kept as printed. Next I'm producing the single-line JSON output in the schema's field order.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1494,
+   "prompt_tokens": 5641,
+   "total_tokens": 7135,
+   "completion_tokens_details": {
+    "reasoning_tokens": 748,
+    "text_tokens": 746
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5641,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/all_others/coastal_timber_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4638,
+ "output_tokens": 944,
+ "cost_usd": 0.0009358,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-142843\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 19,600\",\"total_payable\":\"HKD 19,650\",\"lines\":[{\"insurer\":\"Ding Ding Tram Insurance\",\"insured_name\":\"Coastal Timber Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 19,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-07-01\",\"expiry_date\":\"2027-07-01\"}]}",
+ "response": {
+  "id": "chatcmpl-db4c0bb2-402f-4dc8-85cf-c1e93e69dfb3",
+  "created": 1798034757,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-142843\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 19,600\",\"total_payable\":\"HKD 19,650\",\"lines\":[{\"insurer\":\"Ding Ding Tram Insurance\",\"insured_name\":\"Coastal Timber Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 19,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-07-01\",\"expiry_date\":\"2027-07-01\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm looking at a policy schedule with a single Property/Fire cover, issued by Ding Ding Tram Insurance to Coastal Timber Ltd through Keystone Risk Partners. The risk is in Tsuen Wan, Hong Kong, in HKD, and the insured is described as running casual dining restaurants and cafes, which puts it under Food & Beverage Service.\n\nI'm pinning down the premium figures: the cover alone is HKD 19,600, no tax is stated, and the total payable with the 50 processing fee is HKD 19,650. I'm also settling the limit at HKD 5,000,000 with a HKD 2,500 deductible, the policy period as 2026-07-01 to 2027-07-01, and the industry as Food & Beverage Service based on the casual dining and cafe description.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm looking at a policy schedule with a single Property/Fire cover, issued by Ding Ding Tram Insurance to Coastal Timber Ltd through Keystone Risk Partners. The risk is in Tsuen Wan, Hong Kong, in HKD, and the insured is described as running casual dining restaurants and cafes, which puts it under Food & Beverage Service.\n\nI'm pinning down the premium figures: the cover alone is HKD 19,600, no tax is stated, and the total payable with the 50 processing fee is HKD 19,650. I'm also settling the limit at HKD 5,000,000 with a HKD 2,500 deductible, the policy period as 2026-07-01 to 2027-07-01, and the industry as Food & Beverage Service based on the casual dining and cafe description.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm looking at a policy schedule with a single Property/Fire cover, issued by Ding Ding Tram Insurance to Coastal Timber Ltd through Keystone Risk Partners. The risk is in Tsuen Wan, Hong Kong, in HKD, and the insured is described as running casual dining restaurants and cafes, which puts it under Food & Beverage Service.\n\nI'm pinning down the premium figures: the cover alone is HKD 19,600, no tax is stated, and the total payable with the 50 processing fee is HKD 19,650. I'm also settling the limit at HKD 5,000,000 with a HKD 2,500 deductible, the policy period as 2026-07-01 to 2027-07-01, and the industry as Food & Beverage Service based on the casual dining and cafe description.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 944,
+   "prompt_tokens": 4638,
+   "total_tokens": 5582,
+   "completion_tokens_details": {
+    "reasoning_tokens": 628,
+    "text_tokens": 316
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4638,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/evergreen_packaging_holdings_pty_ltd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5331,
+ "output_tokens": 1479,
+ "cost_usd": 0.0012726,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-642267\",\"previous_policy_number\":\"POL-AU-642267-PY\",\"renewal_due_date\":\"2027-08-02\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 34,400\",\"total_payable\":\"AUD 37,855\",\"lines\":[{\"insurer\":\"Uluru Sunrise Guarantee Co.\",\"insured_name\":\"Evergreen Packaging Holdings Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-09-01\",\"expiry_date\":\"2027-09-01\"},{\"insurer\":\"Uluru Sunrise Guarantee Co.\",\"insured_name\":\"Evergreen Packaging Holdings Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 5,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-09-01\",\"expiry_date\":\"2027-09-01\"},{\"insurer\":\"Uluru Sunrise Guarantee Co.\",\"insured_name\":\"Evergreen Packaging Holdings Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 11,400\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-09-01\",\"expiry_date\":\"2027-09-01\"}]}",
+ "response": {
+  "id": "chatcmpl-e55723c3-8509-4c62-a714-77bc7d74511f",
+  "created": 1798034696,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-642267\",\"previous_policy_number\":\"POL-AU-642267-PY\",\"renewal_due_date\":\"2027-08-02\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 34,400\",\"total_payable\":\"AUD 37,855\",\"lines\":[{\"insurer\":\"Uluru Sunrise Guarantee Co.\",\"insured_name\":\"Evergreen Packaging Holdings Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-09-01\",\"expiry_date\":\"2027-09-01\"},{\"insurer\":\"Uluru Sunrise Guarantee Co.\",\"insured_name\":\"Evergreen Packaging Holdings Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 5,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-09-01\",\"expiry_date\":\"2027-09-01\"},{\"insurer\":\"Uluru Sunrise Guarantee Co.\",\"insured_name\":\"Evergreen Packaging Holdings Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 11,400\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-09-01\",\"expiry_date\":\"2027-09-01\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pinning down the JSON fields for this renewal notice: the current and previous policy numbers, the renewal due date, and the GST line at 10%. I'm checking whether the base premium should keep its \"AUD\" prefix, and I'm leaning toward copying the printed \"AUD 34,400\" exactly as it appears.\n\nI'm settling on the remaining fields for the notice: the total payable of AUD 37,855 is the printed figure, and I'm filling in the three cover lines with the shared insurer, insured, broker and industry details. For the limits I'm using AUD 500,000, AUD 500,000 and AUD 2,000,000, with the deductible starting at AUD 10,000.\n\nI'm working out the three cover lines, giving each the same insurer, insured, broker and industry details, with product labels like \"Property / Fire\" and \"Burglary\". The limits run AUD 500,000, AUD 500,000 and AUD 2,000,000, with deductibles of AUD 10,000, AUD 10,000 and AUD 5,000. Last, I'm setting the effective and expiry dates and keeping the JSON on a single line.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pinning down the JSON fields for this renewal notice: the current and previous policy numbers, the renewal due date, and the GST line at 10%. I'm checking whether the base premium should keep its \"AUD\" prefix, and I'm leaning toward copying the printed \"AUD 34,400\" exactly as it appears.\n\nI'm settling on the remaining fields for the notice: the total payable of AUD 37,855 is the printed figure, and I'm filling in the three cover lines with the shared insurer, insured, broker and industry details. For the limits I'm using AUD 500,000, AUD 500,000 and AUD 2,000,000, with the deductible starting at AUD 10,000.\n\nI'm working out the three cover lines, giving each the same insurer, insured, broker and industry details, with product labels like \"Property / Fire\" and \"Burglary\". The limits run AUD 500,000, AUD 500,000 and AUD 2,000,000, with deductibles of AUD 10,000, AUD 10,000 and AUD 5,000. Last, I'm setting the effective and expiry dates and keeping the JSON on a single line.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pinning down the JSON fields for this renewal notice: the current and previous policy numbers, the renewal due date, and the GST line at 10%. I'm checking whether the base premium should keep its \"AUD\" prefix, and I'm leaning toward copying the printed \"AUD 34,400\" exactly as it appears.\n\nI'm settling on the remaining fields for the notice: the total payable of AUD 37,855 is the printed figure, and I'm filling in the three cover lines with the shared insurer, insured, broker and industry details. For the limits I'm using AUD 500,000, AUD 500,000 and AUD 2,000,000, with the deductible starting at AUD 10,000.\n\nI'm working out the three cover lines, giving each the same insurer, insured, broker and industry details, with product labels like \"Property / Fire\" and \"Burglary\". The limits run AUD 500,000, AUD 500,000 and AUD 2,000,000, with deductibles of AUD 10,000, AUD 10,000 and AUD 5,000. Last, I'm setting the effective and expiry dates and keeping the JSON on a single line.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1479,
+   "prompt_tokens": 5331,
+   "total_tokens": 6810,
+   "completion_tokens_details": {
+    "reasoning_tokens": 703,
+    "text_tokens": 776
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5331,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

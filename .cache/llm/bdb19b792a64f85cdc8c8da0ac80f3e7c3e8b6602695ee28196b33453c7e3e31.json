@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/lion_rock/vantage_partners_limited_quotation.jpg",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3087,
+ "output_tokens": 582,
+ "cost_usd": 0.0005997,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Vantage & Partners Limited\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire cover\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD17,400 per annum\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD5,000,000\",\"deductible\":\"HKD1,000\",\"effective_date\":\"2026-06-17\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-d4f6794c-cf3f-4716-842a-c6f26212346f",
+  "created": 1798034716,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Vantage & Partners Limited\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire cover\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD17,400 per annum\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD5,000,000\",\"deductible\":\"HKD1,000\",\"effective_date\":\"2026-06-17\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "The quote is a single one from Lion Rock Underwriters, insuring Vantage & Partners Limited in Hong Kong, a restaurant and food-outlet operator, so I'm filing it under Food & Beverage Service. It's a Property / Fire cover at HKD17,400 a year, and the premium tax isn't stated.\n\nI'm noting the limit at HKD5,000,000 and the HKD1,000 excess, with the effective date of 2026-06-17. Expiry, policy number, previous policy, renewal date and tax are all absent, and since there's only one premium I'm leaving the total before tax blank, along with total payable. The output should be a single-line JSON with no markdown.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "The quote is a single one from Lion Rock Underwriters, insuring Vantage & Partners Limited in Hong Kong, a restaurant and food-outlet operator, so I'm filing it under Food & Beverage Service. It's a Property / Fire cover at HKD17,400 a year, and the premium tax isn't stated.\n\nI'm noting the limit at HKD5,000,000 and the HKD1,000 excess, with the effective date of 2026-06-17. Expiry, policy number, previous policy, renewal date and tax are all absent, and since there's only one premium I'm leaving the total before tax blank, along with total payable. The output should be a single-line JSON with no markdown.\n\n",
+       "signature": "CAQSpQsKEAgkGAI4AUIIdGhpbmtpbmcSDMVOtbX5dROt+kYZ8hoMGD83AGPox64x8hLlIjBgiyBU4HEPisj3/IbCHZbA2s/X2MOO67ATkJrMJ9p27PsHx6E1cg+brYVnyDzl9QYqwgrmLeXksJxLTgdieamJ9V3rbKO+CACGSNWVMDFDKxPkZ8znctJ7l8Z7GhhLQP4x/axkDzOhBZbIPVZIvl0MUKQWdsUz6vHs/s0rZV/wNS5SFXQBQSQUkH3SYM1fCr50vEfWcCEQP+GkKTCn6v1f0B8v5oLeAAkoaHXadYsjaASvv8ArPcmLZhJPo432vrvlRpKVe8dMTu0h+zlQILnrfnkH2l64gbjcQVz7H5/kyy3UtUabL6vkdHRUkAutv/BXMuyz4DIjTKZFccrUlOA0YPRFCV70nccRyUmSM92Kp/QhxOO9idu7vnHPU+/eVYbo35lBTM/EWZKTAPSua4H9LPkgSbItQb0nRvpbUhk+/5uUtD3fRfo6wA17yOD1YDZl0dIk/HC6zOXGJD75eFtmU4WTc3uK4GWxV4OUeN+M1EKqPQogj+v+Dcnzs6re9hOght1rGh/aYfeEHd+JGShifMsR/Qog67J0mqTVvLWSHMPnkerJO6b3GLJCYHpRkAsqvM+xvqB6SYwtvS3EZe2K5eCUYKhA+iOIKLeSjXclLjRJOqkQAcwPiCo58U4zKPQVfFvlILehE5eTZxI21PwNWfxDz43Jn5hHqG/mwvKViiyIUvgOU+xL6MKop4DGK0dS20lsLAZr5LiDeSh7Kn/KbhL7utAd6vQp44OsaP0anETaCZq4RGu0o48/ShF7BZI8PfFLUfvsoIDO7QFvkkrbLuSJmhvc77h8RSlx9FFha3UX6hsch9CC5F+hTeo1DafSmsU0Q670leHsFI1uH8qZw88Pnp7g/s1X1+2Mka4pBvxa7Q+BCmw9eLG9+wS61X7ilJMzNmdim4KMugIvUIX7jnygK3fjFdOgfwvnU7J0RiRisECMVdQ/dZJi3VoLghJ91c0/cyRstZhL7zp5QQPmMf2Xaxd0w/CY/eMqYYaS42w2x8Hn5++oE2DrodhvroBvmmT3zG23XdfYLwmnTXY2ec5xNKMoLIdM+dwx1zhu4Gok61kD+yhB/reXJ0J5pa7oAXWykehPSFVQRy9A0O19+5ujGrUJ8/h/ukwCesuBrMZGQUCrRV4HWsq51G3tApE1/f//v88qK/f3t9yxnQklJSqlXdQ5bad5SvRxwT45EsI+s3lagxz9fnMsH6dl/JkOphO9SVbX3iYnEcdu700aKXNCNEvVbzUvZ9be3R6HqdfipRM1KyaFQNV9hk/fMTxu51Wv6gfNqdcI4b7Rtq8+MO+VUzjExjJQ2unXLMLtZIfQpOevbWcNCKJSkwJi8SxW4Te9JGq744p+LNu19KadLKWpJ6k8IMYra0tChOpJ9aaaOiBDwh99/yEzu2n0L08WlF0OaHSPmuCT3Nagqci6zQvBTJ23Cap5pvKFcBoqoiOi35VjEW6iar41xLG7NQVXoF0SRMF3Z+k7YATs9H7X9AeR2YwPSZFn14cc/AjmpUmJj5/vxD2zoDNyIwsvpn+lWPlf1ZcFCGUtihdp41JwHfJEwhpZbB/r6WfsL+JcAPbjYdr2YQclX8ekgwRIpGaHFWZWDbqSPvwJjY4ww3hnmlFfxmc3tlnHQwVPwK5easfj4h9Xz5cs+mRXW5Gyp3w6E3ijHraWZD1bbjHHrvkBQuD1KAK5COEga2dgOkVImjG/32dJus9VkM+lsLskBOvkSlhQWj/Y6zdmSnrqKclVA22pJbR0XH49g4sThb00/nbBmAnY/wC7E/Msr5OyX4KFOILsWSG37Mhiewkry1xUrSymcS3QiDG2ibXLaFBcHJiihRpz2cX4aAsfvbRrcVsr+NB1jBgB"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "The quote is a single one from Lion Rock Underwriters, insuring Vantage & Partners Limited in Hong Kong, a restaurant and food-outlet operator, so I'm filing it under Food & Beverage Service. It's a Property / Fire cover at HKD17,400 a year, and the premium tax isn't stated.\n\nI'm noting the limit at HKD5,000,000 and the HKD1,000 excess, with the effective date of 2026-06-17. Expiry, policy number, previous policy, renewal date and tax are all absent, and since there's only one premium I'm leaving the total before tax blank, along with total payable. The output should be a single-line JSON with no markdown.\n\n",
+        "signature": "CAQSpQsKEAgkGAI4AUIIdGhpbmtpbmcSDMVOtbX5dROt+kYZ8hoMGD83AGPox64x8hLlIjBgiyBU4HEPisj3/IbCHZbA2s/X2MOO67ATkJrMJ9p27PsHx6E1cg+brYVnyDzl9QYqwgrmLeXksJxLTgdieamJ9V3rbKO+CACGSNWVMDFDKxPkZ8znctJ7l8Z7GhhLQP4x/axkDzOhBZbIPVZIvl0MUKQWdsUz6vHs/s0rZV/wNS5SFXQBQSQUkH3SYM1fCr50vEfWcCEQP+GkKTCn6v1f0B8v5oLeAAkoaHXadYsjaASvv8ArPcmLZhJPo432vrvlRpKVe8dMTu0h+zlQILnrfnkH2l64gbjcQVz7H5/kyy3UtUabL6vkdHRUkAutv/BXMuyz4DIjTKZFccrUlOA0YPRFCV70nccRyUmSM92Kp/QhxOO9idu7vnHPU+/eVYbo35lBTM/EWZKTAPSua4H9LPkgSbItQb0nRvpbUhk+/5uUtD3fRfo6wA17yOD1YDZl0dIk/HC6zOXGJD75eFtmU4WTc3uK4GWxV4OUeN+M1EKqPQogj+v+Dcnzs6re9hOght1rGh/aYfeEHd+JGShifMsR/Qog67J0mqTVvLWSHMPnkerJO6b3GLJCYHpRkAsqvM+xvqB6SYwtvS3EZe2K5eCUYKhA+iOIKLeSjXclLjRJOqkQAcwPiCo58U4zKPQVfFvlILehE5eTZxI21PwNWfxDz43Jn5hHqG/mwvKViiyIUvgOU+xL6MKop4DGK0dS20lsLAZr5LiDeSh7Kn/KbhL7utAd6vQp44OsaP0anETaCZq4RGu0o48/ShF7BZI8PfFLUfvsoIDO7QFvkkrbLuSJmhvc77h8RSlx9FFha3UX6hsch9CC5F+hTeo1DafSmsU0Q670leHsFI1uH8qZw88Pnp7g/s1X1+2Mka4pBvxa7Q+BCmw9eLG9+wS61X7ilJMzNmdim4KMugIvUIX7jnygK3fjFdOgfwvnU7J0RiRisECMVdQ/dZJi3VoLghJ91c0/cyRstZhL7zp5QQPmMf2Xaxd0w/CY/eMqYYaS42w2x8Hn5++oE2DrodhvroBvmmT3zG23XdfYLwmnTXY2ec5xNKMoLIdM+dwx1zhu4Gok61kD+yhB/reXJ0J5pa7oAXWykehPSFVQRy9A0O19+5ujGrUJ8/h/ukwCesuBrMZGQUCrRV4HWsq51G3tApE1/f//v88qK/f3t9yxnQklJSqlXdQ5bad5SvRxwT45EsI+s3lagxz9fnMsH6dl/JkOphO9SVbX3iYnEcdu700aKXNCNEvVbzUvZ9be3R6HqdfipRM1KyaFQNV9hk/fMTxu51Wv6gfNqdcI4b7Rtq8+MO+VUzjExjJQ2unXLMLtZIfQpOevbWcNCKJSkwJi8SxW4Te9JGq744p+LNu19KadLKWpJ6k8IMYra0tChOpJ9aaaOiBDwh99/yEzu2n0L08WlF0OaHSPmuCT3Nagqci6zQvBTJ23Cap5pvKFcBoqoiOi35VjEW6iar41xLG7NQVXoF0SRMF3Z+k7YATs9H7X9AeR2YwPSZFn14cc/AjmpUmJj5/vxD2zoDNyIwsvpn+lWPlf1ZcFCGUtihdp41JwHfJEwhpZbB/r6WfsL+JcAPbjYdr2YQclX8ekgwRIpGaHFWZWDbqSPvwJjY4ww3hnmlFfxmc3tlnHQwVPwK5easfj4h9Xz5cs+mRXW5Gyp3w6E3ijHraWZD1bbjHHrvkBQuD1KAK5COEga2dgOkVImjG/32dJus9VkM+lsLskBOvkSlhQWj/Y6zdmSnrqKclVA22pJbR0XH49g4sThb00/nbBmAnY/wC7E/Msr5OyX4KFOILsWSG37Mhiewkry1xUrSymcS3QiDG2ibXLaFBcHJiihRpz2cX4aAsfvbRrcVsr+NB1jBgB"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 582,
+   "prompt_tokens": 3087,
+   "total_tokens": 3669,
+   "completion_tokens_details": {
+    "reasoning_tokens": 308,
+    "text_tokens": 274
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3087,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

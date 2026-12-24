@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/vegemite_shield/landmark_marine_pty_ltd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4850,
+ "output_tokens": 1249,
+ "cost_usd": 0.0011095,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-374328\",\"previous_policy_number\":\"POL-AU-374328-PY\",\"renewal_due_date\":\"2027-10-18\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 29,800\",\"total_payable\":\"AUD 32,795\",\"lines\":[{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Landmark Marine Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 22,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-11-17\",\"expiry_date\":\"2027-11-17\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Landmark Marine Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 7,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-11-17\",\"expiry_date\":\"2027-11-17\"}]}",
+ "response": {
+  "id": "chatcmpl-bd3c5ddc-e4db-48b8-b469-a92fe2a4844b",
+  "created": 1798034742,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-374328\",\"previous_policy_number\":\"POL-AU-374328-PY\",\"renewal_due_date\":\"2027-10-18\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 29,800\",\"total_payable\":\"AUD 32,795\",\"lines\":[{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Landmark Marine Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 22,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-11-17\",\"expiry_date\":\"2027-11-17\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Landmark Marine Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 7,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-11-17\",\"expiry_date\":\"2027-11-17\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm checking the renewal notice: policy POL-AU-374328, renewing from the previous POL-AU-374328-PY, due 2027-10-18. The GST rate is 10%, with pre-tax premiums of AUD 29,800 and a total payable of AUD 32,795. I also need to see whether the tax invoice total includes a fee.\n\nI'm filling in the renewal notice's parties and classification: Vegemite Shield Insurance as insurer, Landmark Marine Pty Ltd as insured, Keystone Risk Partners as broker, AU as the country. The business is a food manufacturer, so I'll label it Food Manufacturing, and the cover is Property / Fire. The premiums are AUD 22,600 and AUD 7,200, quoted before GST.\n\nI'm noting the coverage limits: AUD 2,000,000 for Section 1 and AUD 500,000 for Section 2, each with a AUD 2,500 deductible, running from 2026-11-17 to 2027-11-17. The tax is GST at 10%, with pre-tax total AUD 29,800 and payable AUD 32,795, and the renewal due date is 2027-10-18 as stated.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm checking the renewal notice: policy POL-AU-374328, renewing from the previous POL-AU-374328-PY, due 2027-10-18. The GST rate is 10%, with pre-tax premiums of AUD 29,800 and a total payable of AUD 32,795. I also need to see whether the tax invoice total includes a fee.\n\nI'm filling in the renewal notice's parties and classification: Vegemite Shield Insurance as insurer, Landmark Marine Pty Ltd as insured, Keystone Risk Partners as broker, AU as the country. The business is a food manufacturer, so I'll label it Food Manufacturing, and the cover is Property / Fire. The premiums are AUD 22,600 and AUD 7,200, quoted before GST.\n\nI'm noting the coverage limits: AUD 2,000,000 for Section 1 and AUD 500,000 for Section 2, each with a AUD 2,500 deductible, running from 2026-11-17 to 2027-11-17. The tax is GST at 10%, with pre-tax total AUD 29,800 and payable AUD 32,795, and the renewal due date is 2027-10-18 as stated.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm checking the renewal notice: policy POL-AU-374328, renewing from the previous POL-AU-374328-PY, due 2027-10-18. The GST rate is 10%, with pre-tax premiums of AUD 29,800 and a total payable of AUD 32,795. I also need to see whether the tax invoice total includes a fee.\n\nI'm filling in the renewal notice's parties and classification: Vegemite Shield Insurance as insurer, Landmark Marine Pty Ltd as insured, Keystone Risk Partners as broker, AU as the country. The business is a food manufacturer, so I'll label it Food Manufacturing, and the cover is Property / Fire. The premiums are AUD 22,600 and AUD 7,200, quoted before GST.\n\nI'm noting the coverage limits: AUD 2,000,000 for Section 1 and AUD 500,000 for Section 2, each with a AUD 2,500 deductible, running from 2026-11-17 to 2027-11-17. The tax is GST at 10%, with pre-tax total AUD 29,800 and payable AUD 32,795, and the renewal due date is 2027-10-18 as stated.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1249,
+   "prompt_tokens": 4850,
+   "total_tokens": 6099,
+   "completion_tokens_details": {
+    "reasoning_tokens": 713,
+    "text_tokens": 536
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4850,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

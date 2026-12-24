@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/victoria_harbour/heritage_partners_company_limited_quotation.png",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3339,
+ "output_tokens": 655,
+ "cost_usd": 0.0006613999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Heritage & Partners Company Limited\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 13,900\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"24 Oct 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-e6f1d072-8653-4dd7-812c-d764ff1fa0a6",
+  "created": 1798034717,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Heritage & Partners Company Limited\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 13,900\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"24 Oct 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm working through the document as a single quote, so the policy and renewal fields stay blank. The tax name and rate are empty too. There's no printed total line, so I'll leave the totals empty even though the annual premium is listed.\n\nI'm filling in the rest of the fields: the insurer is Victoria Harbour Mutual and the insured is Heritage & Partners Company Limited, with no broker since the sender is the insurer itself. The country is HK, the product is Business Interruption, and the premium is HKD 13,900 against a HKD 1,000,000 limit and HKD 5,000 deductible, with the effective date taken from the quotation's validity start.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm working through the document as a single quote, so the policy and renewal fields stay blank. The tax name and rate are empty too. There's no printed total line, so I'll leave the totals empty even though the annual premium is listed.\n\nI'm filling in the rest of the fields: the insurer is Victoria Harbour Mutual and the insured is Heritage & Partners Company Limited, with no broker since the sender is the insurer itself. The country is HK, the product is Business Interruption, and the premium is HKD 13,900 against a HKD 1,000,000 limit and HKD 5,000 deductible, with the effective date taken from the quotation's validity start.\n\n",
+       "signature": "CAQS7AwKEAgkGAI4AUIIdGhpbmtpbmcSDAYd30Yd8CaGcyl8pxoMS5vvnuFGY7VYspxPIjABL+ayE7mGsXOFMjmSi4HXM7+O4vk4EYT2kQ+DlSOD5XBR8CWel2CaDjNTBVbsuoUqiQz4LfJunoYeTnTeQqPdBXYj/2VxGDLbABT3vPfoaOw/MTBBYeKio77SAQqq4FfomWeQ6Xd4PFLi6TIpyXs8kjOUEOArL6wnfbhYxV5UL2f4wO/z/iAYTTWnuD7ZlUKyUgRPZynA9DJzpSuVaotVNun1HlvCNujxTwj2zstgzRqONQOIxykQqMoXzwPOslor0OGtFT81d/7qt28sGB5DFvWdSgCiWTSwj+rSWcor7Iybo4TXmxVdeh0BVJpK2utgiqSevKKx4VqlVqHdJKMyxIX55Bl6KPPGbOUvIQH8n1dPWfuuLcdFWWbg9IRoAts76DfMpLfQMrWH+fm7/0x0zs5EWTR7LC4O4hQUsnoPjUOhiD1DyueRuh1FYFJpCvbMWBu+kVOVNIAH9htfc54+nGyesNaq4y3CAxCZ1EWFLjQI8ooUKNFQlSxApykVTkzDeOxxaqOj5I0bQOFBoGDZLLGEcVgWmaV5MTc9X80/KybOTavmJUtR3fc4OeCXMtE5XfPIuQlHa3XBM8DbSi5QiqcebmBpII2VBt0UqiUzgchY9+9INlF7hYbHSEEIvbtQCPVWQwNekMcJdGNdZ/X6u9EAoUQ0TP9zlBfWhTnh+B15A7qWfpXNfTxRbYL3z9HEPQfJMEvKOszX5acyF5CSRNxcRkAZAi/DOWJxdldthsVGO1kkf0ZOXFb/NoLyE6qTqcaeIOEz14s4YeBag0LUKwon/v8nwcpIMHggkuH6yG2a1oEuL4gd/xWaLzKCmPLwve3ufoRndhWdD6GeanqKSlqF50W4miZ54S0Za3oUt1NGTVeTyheJlvX80iuTxtoxyklC9EMfFUSTxwm1t1biiLjdCtFUSwoSZf8MeYixMoLbtKsYe5xrsdg04sav8OuxX/zXwGlWfzxbwefNTtXjSnX1vccChU7D93qZp4yarUUJ3QTirh5F7xy6HpH+6iDCZTVh7QrhO2CCYZnyIlUflIgyZC3hegc6Ah25gsLVLaBkkF0sfH6uZ5uLhmrH2iYq2CLUiQ9pxSwccrrqBCdkwq7W3JhAjrN2+6h1JuXJghqfO6cORWZXqyWruzjbTtVIFv9rCkMZK2OEtG8+jKhpk84phmm4xbHxqJ6U5I9oorvUR26fufre0EcOXzgLDu93aPZAhIufCShG0M1haN3SoGDNscNVJQ7Z1FMLOqJWdts5hlMIcxmriAivtWw09yomjj4JzobU+R9sMF6NSEVagj7q1MZe60TnybaegCWi/pDPm8G/4seEDqWR3nL+MMgZtt9UBlYTh3UhJAmir6tNKjk2Y8m75uMb5of6Uowp7ueDucXqGtbHK2TDPYlGcnxgHptfm+7XJFGt4LwzGnH1t+PQImEQ5XMUT4ZBUgl+3oc5e41RppB84z84w1MItLhUiX8X10ixQqDiyHzX3N7ixPEZTmADwrcGUiKLI3xiuX/htd1njK3fy2gSlC99zvXl3PnMArWIummNRXUk8TA9mv8Z1xgUt0vQT4Q8+bcIhYH1OPGnOeeuQIwjsSDj05KZh5FOs47FwCmtb97vUNdpFTRYOmntQSSP9YBOrsjwirqWzcoUCl+I0Bqt9qURO7GwZzzPz5WAn5OD6b2rpNUbhP0DcZUnwbUwo0S4l9zkMh5kaXsJqYyzbOAEJ+TLjiQTP1HZM75MSOtUovTVowLrGgIOGICod4vaDxFUssK48b3q9M2ijvR1RxeQI3gWIUhu7jS8G+N4b3JWmA9U8ocTn7lUTTTKvcYd0LVYoM9tAYe0Qm1avD64KfytO8qKIgcjgYssH0HRSnwmDgCQzMpZOw8djsODXLISqqcCoa1sEJsal/wFmIWgnWIpX2A6LnrpbHVew8ZM8wgpMwb7QHw6w00fJ0xIxl2aA6kyFbqPJbB4I7Lq6NWRyRp/aqecEvmAvei32hM9mgXqYXdoOkFz1JngSttM5EsAGHE1SyzPUry+AVexC6g/buKEtdgeoI8PhtbDj4V5kMjC2Z/7G2789EtnenmUYPvebQ0puewXFIQ3UOawQ8j5JVb1FMuy5Quw6lnD8Ue/0iw2r3QYAQ=="
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm working through the document as a single quote, so the policy and renewal fields stay blank. The tax name and rate are empty too. There's no printed total line, so I'll leave the totals empty even though the annual premium is listed.\n\nI'm filling in the rest of the fields: the insurer is Victoria Harbour Mutual and the insured is Heritage & Partners Company Limited, with no broker since the sender is the insurer itself. The country is HK, the product is Business Interruption, and the premium is HKD 13,900 against a HKD 1,000,000 limit and HKD 5,000 deductible, with the effective date taken from the quotation's validity start.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 655,
+   "prompt_tokens": 3339,
+   "total_tokens": 3994,
+   "completion_tokens_details": {
+    "reasoning_tokens": 385,
+    "text_tokens": 270
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3339,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

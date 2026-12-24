@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/bright_fabrication_holdings_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4700,
+ "output_tokens": 1031,
+ "cost_usd": 0.0009855,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-268550\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 16,500\",\"total_payable\":\"AUD 18,165\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Bright Fabrication Holdings Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 16,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-11-27\",\"expiry_date\":\"2027-11-27\"}]}",
+ "response": {
+  "id": "chatcmpl-158cb69e-94a0-468d-8c8e-5ee419bc3cd4",
+  "created": 1798034731,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-268550\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 16,500\",\"total_payable\":\"AUD 18,165\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Bright Fabrication Holdings Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 16,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-11-27\",\"expiry_date\":\"2027-11-27\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling out the key figures from this policy schedule: the policy number is POL-AU-268550, the base premium is AUD 16,500, and GST at 10% brings the total payable to AUD 18,165. I'm also noting that the tax invoice shows the same 18,165 total without a currency prefix, and I want to check that against the premium summary.\n\nI'm settling the totals at AUD 18,165 and AUD 16,500 to match the printed lines, since the 15 processing fee accounts for the difference. I'm also filling in the header details: Koala Comfort Insurance as insurer, Bright Fabrication Holdings Pty Ltd as insured, ABC Brokers, country AU, and Property / Fire as the cover, with currency AUD.\n\nI'm setting the remaining schedule fields: the premium is AUD 16,500 for this cover alone, with GST added on top rather than included. I'm also recording the limit at AUD 2,000,000, the deductible at AUD 1,000, and the period from 2026-11-27 to 2027-11-27, with the Z301 items treated as clauses rather than separate covers.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling out the key figures from this policy schedule: the policy number is POL-AU-268550, the base premium is AUD 16,500, and GST at 10% brings the total payable to AUD 18,165. I'm also noting that the tax invoice shows the same 18,165 total without a currency prefix, and I want to check that against the premium summary.\n\nI'm settling the totals at AUD 18,165 and AUD 16,500 to match the printed lines, since the 15 processing fee accounts for the difference. I'm also filling in the header details: Koala Comfort Insurance as insurer, Bright Fabrication Holdings Pty Ltd as insured, ABC Brokers, country AU, and Property / Fire as the cover, with currency AUD.\n\nI'm setting the remaining schedule fields: the premium is AUD 16,500 for this cover alone, with GST added on top rather than included. I'm also recording the limit at AUD 2,000,000, the deductible at AUD 1,000, and the period from 2026-11-27 to 2027-11-27, with the Z301 items treated as clauses rather than separate covers.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling out the key figures from this policy schedule: the policy number is POL-AU-268550, the base premium is AUD 16,500, and GST at 10% brings the total payable to AUD 18,165. I'm also noting that the tax invoice shows the same 18,165 total without a currency prefix, and I want to check that against the premium summary.\n\nI'm settling the totals at AUD 18,165 and AUD 16,500 to match the printed lines, since the 15 processing fee accounts for the difference. I'm also filling in the header details: Koala Comfort Insurance as insurer, Bright Fabrication Holdings Pty Ltd as insured, ABC Brokers, country AU, and Property / Fire as the cover, with currency AUD.\n\nI'm setting the remaining schedule fields: the premium is AUD 16,500 for this cover alone, with GST added on top rather than included. I'm also recording the limit at AUD 2,000,000, the deductible at AUD 1,000, and the period from 2026-11-27 to 2027-11-27, with the Z301 items treated as clauses rather than separate covers.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1031,
+   "prompt_tokens": 4700,
+   "total_tokens": 5731,
+   "completion_tokens_details": {
+    "reasoning_tokens": 717,
+    "text_tokens": 314
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4700,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

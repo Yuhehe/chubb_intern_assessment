@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/barrier_reef/northern_produce_pty_ltd_quotation.xlsx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2851,
+ "output_tokens": 880,
+ "cost_usd": 0.0007251,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"AUD 6,900\",\"total_payable\":\"AUD 6,900\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Northern Produce Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 6,900\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-09-19\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-86d44efd-8079-4009-8115-2d98d953ffaa",
+  "created": 1798034709,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"AUD 6,900\",\"total_payable\":\"AUD 6,900\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Northern Produce Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 6,900\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-09-19\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm filling in the single-quote fields now: no policy number, no previous policy, and no renewal date, tax name, or tax rate are stated, so those stay blank. For the total before tax, I'm checking whether the \"Annual Premium AUD 6,900\" line is really the pre-tax premium total, since it's the only premium shown and no tax appears.\n\nI'm settling the total before tax, since the only premium shown is the annual premium of AUD 6,900 and no tax appears. I'll take that figure as both the total before tax and the total payable, and I'm filling in the remaining fields from the document: the insurer, the insured, the burglary product, the AUD currency, the AUD 1,000,000 limit, the AUD 10,000 deductible, and the 2026-09-19 effective date.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm filling in the single-quote fields now: no policy number, no previous policy, and no renewal date, tax name, or tax rate are stated, so those stay blank. For the total before tax, I'm checking whether the \"Annual Premium AUD 6,900\" line is really the pre-tax premium total, since it's the only premium shown and no tax appears.\n\nI'm settling the total before tax, since the only premium shown is the annual premium of AUD 6,900 and no tax appears. I'll take that figure as both the total before tax and the total payable, and I'm filling in the remaining fields from the document: the insurer, the insured, the burglary product, the AUD currency, the AUD 1,000,000 limit, the AUD 10,000 deductible, and the 2026-09-19 effective date.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm filling in the single-quote fields now: no policy number, no previous policy, and no renewal date, tax name, or tax rate are stated, so those stay blank. For the total before tax, I'm checking whether the \"Annual Premium AUD 6,900\" line is really the pre-tax premium total, since it's the only premium shown and no tax appears.\n\nI'm settling the total before tax, since the only premium shown is the annual premium of AUD 6,900 and no tax appears. I'll take that figure as both the total before tax and the total payable, and I'm filling in the remaining fields from the document: the insurer, the insured, the burglary product, the AUD currency, the AUD 1,000,000 limit, the AUD 10,000 deductible, and the 2026-09-19 effective date.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 880,
+   "prompt_tokens": 2851,
+   "total_tokens": 3731,
+   "completion_tokens_details": {
+    "reasoning_tokens": 594,
+    "text_tokens": 286
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2851,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

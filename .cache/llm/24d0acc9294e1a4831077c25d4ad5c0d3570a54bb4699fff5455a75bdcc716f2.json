@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/kangaroo_hop/meridian_meal_group_pty_ltd_quotation.jpg",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3195,
+ "output_tokens": 804,
+ "cost_usd": 0.0007214999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Meridian Meal Group Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 11,000\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"04 Dec 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-b4339620-d9c2-4e06-8d56-58245eeaa2fe",
+  "created": 1798034712,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Meridian Meal Group Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 11,000\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"04 Dec 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting the insurer as Kangaroo Hop Assurance and the insured as Meridian Meal Group Pty. Ltd., with no broker stated and Australia as the country. The industry is Financial Services, the product is Workmen's Compensation, and the premium is AUD 11,000 with premium tax not stated.\n\nI'm settling on the remaining fields: no expiry, policy number, previous policy, renewal date, or tax details. For the totals, the only figure is the AUD 11,000 annual premium, and no total is printed as such, so I'm leaving total_before_tax and total_payable empty rather than guessing.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting the insurer as Kangaroo Hop Assurance and the insured as Meridian Meal Group Pty. Ltd., with no broker stated and Australia as the country. The industry is Financial Services, the product is Workmen's Compensation, and the premium is AUD 11,000 with premium tax not stated.\n\nI'm settling on the remaining fields: no expiry, policy number, previous policy, renewal date, or tax details. For the totals, the only figure is the AUD 11,000 annual premium, and no total is printed as such, so I'm leaving total_before_tax and total_payable empty rather than guessing.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting the insurer as Kangaroo Hop Assurance and the insured as Meridian Meal Group Pty. Ltd., with no broker stated and Australia as the country. The industry is Financial Services, the product is Workmen's Compensation, and the premium is AUD 11,000 with premium tax not stated.\n\nI'm settling on the remaining fields: no expiry, policy number, previous policy, renewal date, or tax details. For the totals, the only figure is the AUD 11,000 annual premium, and no total is printed as such, so I'm leaving total_before_tax and total_payable empty rather than guessing.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 804,
+   "prompt_tokens": 3195,
+   "total_tokens": 3999,
+   "completion_tokens_details": {
+    "reasoning_tokens": 524,
+    "text_tokens": 280
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3195,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

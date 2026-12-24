@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/barrier_reef/golden_phoenix_imports_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4601,
+ "output_tokens": 1044,
+ "cost_usd": 0.0009821,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-142765\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 21,000\",\"total_payable\":\"AUD 23,115\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Golden Phoenix Imports Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 21,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-05-29\",\"expiry_date\":\"2027-05-29\"}]}",
+ "response": {
+  "id": "chatcmpl-88e3cb76-2090-4312-b685-cb00f7fde3fa",
+  "created": 1798034707,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-142765\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 21,000\",\"total_payable\":\"AUD 23,115\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Golden Phoenix Imports Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 21,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-05-29\",\"expiry_date\":\"2027-05-29\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling out the fields from the policy schedule: the policy number, GST at 10%, and the base premium of AUD 21,000, copied with its currency as printed. I'm working through the total payable next.\n\nI'm settling on the cover's details now: the insurer, the insured, and the broker who produced the schedule, with the country set to AU. For the industry I'm going with Food & Beverage Service, since the business is restaurants and cafes, even though the occupation line mentions a warehouse. I'll name the cover simply \"Property / Fire\".\n\nI'm settling the cover's terms: the premium is AUD 21,000, which is before GST, and the limit is AUD 500,000 with a AUD 1,000 deductible. The effective date is 2026-05-29 and expiry 2027-05-29, and since the clauses aren't covers, this stays a single line.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling out the fields from the policy schedule: the policy number, GST at 10%, and the base premium of AUD 21,000, copied with its currency as printed. I'm working through the total payable next.\n\nI'm settling on the cover's details now: the insurer, the insured, and the broker who produced the schedule, with the country set to AU. For the industry I'm going with Food & Beverage Service, since the business is restaurants and cafes, even though the occupation line mentions a warehouse. I'll name the cover simply \"Property / Fire\".\n\nI'm settling the cover's terms: the premium is AUD 21,000, which is before GST, and the limit is AUD 500,000 with a AUD 1,000 deductible. The effective date is 2026-05-29 and expiry 2027-05-29, and since the clauses aren't covers, this stays a single line.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling out the fields from the policy schedule: the policy number, GST at 10%, and the base premium of AUD 21,000, copied with its currency as printed. I'm working through the total payable next.\n\nI'm settling on the cover's details now: the insurer, the insured, and the broker who produced the schedule, with the country set to AU. For the industry I'm going with Food & Beverage Service, since the business is restaurants and cafes, even though the occupation line mentions a warehouse. I'll name the cover simply \"Property / Fire\".\n\nI'm settling the cover's terms: the premium is AUD 21,000, which is before GST, and the limit is AUD 500,000 with a AUD 1,000 deductible. The effective date is 2026-05-29 and expiry 2027-05-29, and since the clauses aren't covers, this stays a single line.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1044,
+   "prompt_tokens": 4601,
+   "total_tokens": 5645,
+   "completion_tokens_details": {
+    "reasoning_tokens": 714,
+    "text_tokens": 330
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4601,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

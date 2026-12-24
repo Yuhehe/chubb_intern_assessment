@@ -17,7 +17,7 @@ from competesignal.definitions.schema import DocType, ExtractionMethod, TaxBasis
 from competesignal.llm import LLMClient, LLMResult
 from competesignal.reading.documents import Document
 from competesignal.reading.evidence import OcrEvidence, TextEvidence
-from competesignal.reading.scans import image_content, ocr_pieces
+from competesignal.reading.scans import image_content, ocr_pieces, scan_id
 from competesignal.tables.normalize import parse_amount
 
 # "" means "not stated". Optional types are avoided because the API limits how many a schema has.
@@ -114,8 +114,10 @@ class Extraction(BaseModel):
 
 
 def extract_document(client: LLMClient, document: Document) -> LLMResult[ExtractedDocument]:
+    cache_as = None
     if document.method is ExtractionMethod.VISION:
         content = image_content(document.path)
+        cache_as = scan_id(document.path)
     else:
         content = f"<document>\n{document.text}\n</document>"
     return client.ask(
@@ -124,6 +126,7 @@ def extract_document(client: LLMClient, document: Document) -> LLMResult[Extract
         system=SYSTEM_PROMPT,
         content=content,
         schema=ExtractedDocument,
+        cache_as=cache_as,
     )
 
 

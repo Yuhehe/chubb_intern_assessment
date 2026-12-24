@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/lion_rock/wattle_pharma_company_limited_renewal_notice.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5882,
+ "output_tokens": 1584,
+ "cost_usd": 0.0013801999999999998,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-HK-492181\",\"previous_policy_number\":\"POL-HK-492181-PY\",\"renewal_due_date\":\"2027-05-31\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 42,800\",\"total_payable\":\"HKD 42,850\",\"lines\":[{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Wattle Pharma Company Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Section 1 Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 17,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-06-30\",\"expiry_date\":\"2027-06-30\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Wattle Pharma Company Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Section 2 Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 11,000\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-06-30\",\"expiry_date\":\"2027-06-30\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Wattle Pharma Company Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Section 3 Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 4,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-06-30\",\"expiry_date\":\"2027-06-30\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Wattle Pharma Company Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Section 4 Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 9,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-06-30\",\"expiry_date\":\"2027-06-30\"}]}",
+ "response": {
+  "id": "chatcmpl-325e1f89-c1cc-484f-a44c-8b3c466ca6eb",
+  "created": 1798034784,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-HK-492181\",\"previous_policy_number\":\"POL-HK-492181-PY\",\"renewal_due_date\":\"2027-05-31\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 42,800\",\"total_payable\":\"HKD 42,850\",\"lines\":[{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Wattle Pharma Company Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Section 1 Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 17,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-06-30\",\"expiry_date\":\"2027-06-30\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Wattle Pharma Company Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Section 2 Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 11,000\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-06-30\",\"expiry_date\":\"2027-06-30\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Wattle Pharma Company Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Section 3 Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 4,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-06-30\",\"expiry_date\":\"2027-06-30\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Wattle Pharma Company Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Section 4 Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 9,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-06-30\",\"expiry_date\":\"2027-06-30\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the renewal notice details into a single-line JSON: the document type, both policy numbers, the due date of 2027-05-31, and the premium figures. Tax name and rate are empty since none is stated, and I'm about to read through the four covers and the insurer name.\n\nI'm settling the remaining fields: the insurer Lion Rock Underwriters, the insured Wattle Pharma Company Limited, and the broker Trident Broking, with the country as HK. The industry is Financial Services and the product line lists the four covers, with each section's limit and excess noted and the policy running from 2026-06-30 to 2027-06-30.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the renewal notice details into a single-line JSON: the document type, both policy numbers, the due date of 2027-05-31, and the premium figures. Tax name and rate are empty since none is stated, and I'm about to read through the four covers and the insurer name.\n\nI'm settling the remaining fields: the insurer Lion Rock Underwriters, the insured Wattle Pharma Company Limited, and the broker Trident Broking, with the country as HK. The industry is Financial Services and the product line lists the four covers, with each section's limit and excess noted and the policy running from 2026-06-30 to 2027-06-30.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the renewal notice details into a single-line JSON: the document type, both policy numbers, the due date of 2027-05-31, and the premium figures. Tax name and rate are empty since none is stated, and I'm about to read through the four covers and the insurer name.\n\nI'm settling the remaining fields: the insurer Lion Rock Underwriters, the insured Wattle Pharma Company Limited, and the broker Trident Broking, with the country as HK. The industry is Financial Services and the product line lists the four covers, with each section's limit and excess noted and the policy running from 2026-06-30 to 2027-06-30.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1584,
+   "prompt_tokens": 5882,
+   "total_tokens": 7466,
+   "completion_tokens_details": {
+    "reasoning_tokens": 638,
+    "text_tokens": 946
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5882,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

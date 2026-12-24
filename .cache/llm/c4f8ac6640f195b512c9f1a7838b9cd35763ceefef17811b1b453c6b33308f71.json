@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/proton_drive/ironbark_textiles_holdings_sdn_bhd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 6237,
+ "output_tokens": 1763,
+ "cost_usd": 0.0015052,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-625665\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 63,100\",\"total_payable\":\"MYR 66,896\",\"lines\":[{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 18,900\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 16,000\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 10,600\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"MYR\",\"premium\":\"MYR 11,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"MYR 5,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"}]}",
+ "response": {
+  "id": "chatcmpl-4014f5ec-3849-4bc2-97d9-80358d4629c2",
+  "created": 1798034824,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-625665\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 63,100\",\"total_payable\":\"MYR 66,896\",\"lines\":[{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 18,900\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 16,000\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 10,600\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"MYR\",\"premium\":\"MYR 11,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"MYR 5,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm putting together the JSON for the policy schedule, starting with the policy number and the tax details: 6% SST, with the pre-tax total of MYR 63,100 and payable total of MYR 66,896. The renewal date and previous policy number aren't stated, so those will be empty strings, and I still need to confirm the insurer, which may be Proton.\n\nI'm settling the remaining fields for the schedule: the insurer as Proton Drive Assurance, the broker as ABC Brokers, and the insured as Ironbark Textiles Holdings Sdn. Bhd. in Malaysia. Next I'm listing the five sections' limits and deductibles and marking the premium tax as exclusive, since SST is added after the base premium.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm putting together the JSON for the policy schedule, starting with the policy number and the tax details: 6% SST, with the pre-tax total of MYR 63,100 and payable total of MYR 66,896. The renewal date and previous policy number aren't stated, so those will be empty strings, and I still need to confirm the insurer, which may be Proton.\n\nI'm settling the remaining fields for the schedule: the insurer as Proton Drive Assurance, the broker as ABC Brokers, and the insured as Ironbark Textiles Holdings Sdn. Bhd. in Malaysia. Next I'm listing the five sections' limits and deductibles and marking the premium tax as exclusive, since SST is added after the base premium.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm putting together the JSON for the policy schedule, starting with the policy number and the tax details: 6% SST, with the pre-tax total of MYR 63,100 and payable total of MYR 66,896. The renewal date and previous policy number aren't stated, so those will be empty strings, and I still need to confirm the insurer, which may be Proton.\n\nI'm settling the remaining fields for the schedule: the insurer as Proton Drive Assurance, the broker as ABC Brokers, and the insured as Ironbark Textiles Holdings Sdn. Bhd. in Malaysia. Next I'm listing the five sections' limits and deductibles and marking the premium tax as exclusive, since SST is added after the base premium.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1763,
+   "prompt_tokens": 6237,
+   "total_tokens": 8000,
+   "completion_tokens_details": {
+    "reasoning_tokens": 641,
+    "text_tokens": 1122
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 6237,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

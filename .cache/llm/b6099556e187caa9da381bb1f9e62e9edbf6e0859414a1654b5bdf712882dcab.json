@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/starlight_marine_pty_ltd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5074,
+ "output_tokens": 1292,
+ "cost_usd": 0.0011534,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-643131\",\"previous_policy_number\":\"POL-AU-643131-PY\",\"renewal_due_date\":\"2027-07-21\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 28,000\",\"total_payable\":\"AUD 30,815\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Starlight Marine Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-08-20\",\"expiry_date\":\"2027-08-20\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Starlight Marine Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 10,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-08-20\",\"expiry_date\":\"2027-08-20\"}]}",
+ "response": {
+  "id": "chatcmpl-5538cf0d-e60a-42c4-b9b2-0f4f15581948",
+  "created": 1798034735,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-643131\",\"previous_policy_number\":\"POL-AU-643131-PY\",\"renewal_due_date\":\"2027-07-21\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 28,000\",\"total_payable\":\"AUD 30,815\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Starlight Marine Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-08-20\",\"expiry_date\":\"2027-08-20\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Starlight Marine Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 10,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-08-20\",\"expiry_date\":\"2027-08-20\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields from the renewal notice: policy POL-AU-643131 with its previous number, the 2027-07-21 renewal date, and GST at 10%. The base premium is AUD 28,000 and the total payable is AUD 30,815, and I'm checking how the tax invoice's total payable figure lines up with that.\n\nI'm filling in the remaining schedule fields: the total payable of AUD 30,815 stays as is without adding the 15 fee, and the insurer, insured, broker, and country are all set. For the product I'm going with \"Property / Fire\" as the cover name, with the premium at AUD 17,300 before GST, since GST is added afterwards in the premium summary.\n\nI'm listing the remaining schedule details: a sum insured of AUD 5,000,000, a deductible of AUD 2,500, and a policy period from 2026-08-20 to 2027-08-20. The second line is Workmen's Compensation with a limit of AUD 1,000,000, a deductible of AUD 1,000, and a premium of AUD 10,700. Sub-limits are being left out, and the insurer is Koala Comfort Insurance, so the JSON needs all its fields filled.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields from the renewal notice: policy POL-AU-643131 with its previous number, the 2027-07-21 renewal date, and GST at 10%. The base premium is AUD 28,000 and the total payable is AUD 30,815, and I'm checking how the tax invoice's total payable figure lines up with that.\n\nI'm filling in the remaining schedule fields: the total payable of AUD 30,815 stays as is without adding the 15 fee, and the insurer, insured, broker, and country are all set. For the product I'm going with \"Property / Fire\" as the cover name, with the premium at AUD 17,300 before GST, since GST is added afterwards in the premium summary.\n\nI'm listing the remaining schedule details: a sum insured of AUD 5,000,000, a deductible of AUD 2,500, and a policy period from 2026-08-20 to 2027-08-20. The second line is Workmen's Compensation with a limit of AUD 1,000,000, a deductible of AUD 1,000, and a premium of AUD 10,700. Sub-limits are being left out, and the insurer is Koala Comfort Insurance, so the JSON needs all its fields filled.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields from the renewal notice: policy POL-AU-643131 with its previous number, the 2027-07-21 renewal date, and GST at 10%. The base premium is AUD 28,000 and the total payable is AUD 30,815, and I'm checking how the tax invoice's total payable figure lines up with that.\n\nI'm filling in the remaining schedule fields: the total payable of AUD 30,815 stays as is without adding the 15 fee, and the insurer, insured, broker, and country are all set. For the product I'm going with \"Property / Fire\" as the cover name, with the premium at AUD 17,300 before GST, since GST is added afterwards in the premium summary.\n\nI'm listing the remaining schedule details: a sum insured of AUD 5,000,000, a deductible of AUD 2,500, and a policy period from 2026-08-20 to 2027-08-20. The second line is Workmen's Compensation with a limit of AUD 1,000,000, a deductible of AUD 1,000, and a premium of AUD 10,700. Sub-limits are being left out, and the insurer is Koala Comfort Insurance, so the JSON needs all its fields filled.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1292,
+   "prompt_tokens": 5074,
+   "total_tokens": 6366,
+   "completion_tokens_details": {
+    "reasoning_tokens": 738,
+    "text_tokens": 554
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5074,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

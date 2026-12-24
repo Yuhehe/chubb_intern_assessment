@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/lion_rock/highland_brothers_company_limited_quotation.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2851,
+ "output_tokens": 874,
+ "cost_usd": 0.0007221,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Highland and Brothers Co. Ltd.\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 11,300\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"26 Sep 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-c98cfe29-e882-43b6-aa6d-594b1b8eec21",
+  "created": 1798034780,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Highland and Brothers Co. Ltd.\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 11,300\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"26 Sep 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields from this Lion Rock Underwriters quote for Highland and Brothers Co. Ltd. There's no broker named, the business is an IT and software services firm in Hong Kong, and the product is Workmen's Compensation priced at HKD 11,300.\n\nI'm settling the premium as printed, \"HKD 11,300\", and marking premium tax as not stated since the document doesn't mention it. The limit is HKD 2,000,000, the deductible HKD 1,000, and the effective date 26 Sep 2026 from the quotation validity line. I'm leaving the totals and other document-level fields empty, since no total is printed.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields from this Lion Rock Underwriters quote for Highland and Brothers Co. Ltd. There's no broker named, the business is an IT and software services firm in Hong Kong, and the product is Workmen's Compensation priced at HKD 11,300.\n\nI'm settling the premium as printed, \"HKD 11,300\", and marking premium tax as not stated since the document doesn't mention it. The limit is HKD 2,000,000, the deductible HKD 1,000, and the effective date 26 Sep 2026 from the quotation validity line. I'm leaving the totals and other document-level fields empty, since no total is printed.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields from this Lion Rock Underwriters quote for Highland and Brothers Co. Ltd. There's no broker named, the business is an IT and software services firm in Hong Kong, and the product is Workmen's Compensation priced at HKD 11,300.\n\nI'm settling the premium as printed, \"HKD 11,300\", and marking premium tax as not stated since the document doesn't mention it. The limit is HKD 2,000,000, the deductible HKD 1,000, and the effective date 26 Sep 2026 from the quotation validity line. I'm leaving the totals and other document-level fields empty, since no total is printed.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 874,
+   "prompt_tokens": 2851,
+   "total_tokens": 3725,
+   "completion_tokens_details": {
+    "reasoning_tokens": 594,
+    "text_tokens": 280
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2851,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

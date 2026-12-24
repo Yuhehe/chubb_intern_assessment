@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/proton_drive/silver_moon_supplies_holdings_sdn_bhd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5102,
+ "output_tokens": 1479,
+ "cost_usd": 0.0012496999999999999,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-MY-102581\",\"previous_policy_number\":\"POL-MY-102581-PY\",\"renewal_due_date\":\"2027-11-17\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 19,800\",\"total_payable\":\"MYR 20,998\",\"lines\":[{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Silver Moon Supplies Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan pembangunan perisian dan IT / Provides software development and IT services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 11,600\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-12-17\",\"expiry_date\":\"2027-12-17\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Silver Moon Supplies Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan pembangunan perisian dan IT / Provides software development and IT services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 8,200\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-12-17\",\"expiry_date\":\"2027-12-17\"}]}",
+ "response": {
+  "id": "chatcmpl-c4d897f0-2b71-4cbc-9899-eeef10ad661b",
+  "created": 1798034825,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-MY-102581\",\"previous_policy_number\":\"POL-MY-102581-PY\",\"renewal_due_date\":\"2027-11-17\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 19,800\",\"total_payable\":\"MYR 20,998\",\"lines\":[{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Silver Moon Supplies Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan pembangunan perisian dan IT / Provides software development and IT services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 11,600\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-12-17\",\"expiry_date\":\"2027-12-17\"},{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Silver Moon Supplies Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan pembangunan perisian dan IT / Provides software development and IT services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 8,200\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-12-17\",\"expiry_date\":\"2027-12-17\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm putting together the JSON for a renewal notice, with the policy number POL-MY-102581 and its previous number POL-MY-102581-PY. The renewal due date is 17 November 2027, and I'm working through the tax as SST at 6% on a base premium of 19,800, bringing the total payable to 20,998.\n\nI'm sorting out the remaining fields now: the insurer seems to be Proton Drive Assurance from the header, with Keystone Risk Partners as broker and Silver Moon Supplies Holdings as the insured. The two covers are priced at 11,600 and 8,200, and since the SST gets added on top of those premiums, I'm treating the tax as exclusive.\n\nI'm settling the output format now: a single-line JSON with the tax as exclusive, SST at 6%, and the total payable at MYR 20,998. The cover limits and premiums keep the MYR prefix as printed, while the currency field uses the bare MYR code.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm putting together the JSON for a renewal notice, with the policy number POL-MY-102581 and its previous number POL-MY-102581-PY. The renewal due date is 17 November 2027, and I'm working through the tax as SST at 6% on a base premium of 19,800, bringing the total payable to 20,998.\n\nI'm sorting out the remaining fields now: the insurer seems to be Proton Drive Assurance from the header, with Keystone Risk Partners as broker and Silver Moon Supplies Holdings as the insured. The two covers are priced at 11,600 and 8,200, and since the SST gets added on top of those premiums, I'm treating the tax as exclusive.\n\nI'm settling the output format now: a single-line JSON with the tax as exclusive, SST at 6%, and the total payable at MYR 20,998. The cover limits and premiums keep the MYR prefix as printed, while the currency field uses the bare MYR code.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm putting together the JSON for a renewal notice, with the policy number POL-MY-102581 and its previous number POL-MY-102581-PY. The renewal due date is 17 November 2027, and I'm working through the tax as SST at 6% on a base premium of 19,800, bringing the total payable to 20,998.\n\nI'm sorting out the remaining fields now: the insurer seems to be Proton Drive Assurance from the header, with Keystone Risk Partners as broker and Silver Moon Supplies Holdings as the insured. The two covers are priced at 11,600 and 8,200, and since the SST gets added on top of those premiums, I'm treating the tax as exclusive.\n\nI'm settling the output format now: a single-line JSON with the tax as exclusive, SST at 6%, and the total payable at MYR 20,998. The cover limits and premiums keep the MYR prefix as printed, while the currency field uses the bare MYR code.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1479,
+   "prompt_tokens": 5102,
+   "total_tokens": 6581,
+   "completion_tokens_details": {
+    "reasoning_tokens": 871,
+    "text_tokens": 608
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5102,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/kangaroo_hop/victory_partners_holdings_pty_ltd_quotation.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5715,
+ "output_tokens": 984,
+ "cost_usd": 0.0010635,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"AUD 17,100\",\"total_payable\":\"AUD 17,100\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Victory & Partners Holdings Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,100\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"27 Oct 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-bf7ff3d0-345f-4f8b-bfae-84565e0b9cc4",
+  "created": 1798034714,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"AUD 17,100\",\"total_payable\":\"AUD 17,100\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Victory & Partners Holdings Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,100\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"27 Oct 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm going through this single quote from Kangaroo Hop Assurance for Victory & Partners Holdings, a multi-outlet retail business in Australia. The annual premium is AUD 17,100 with a AUD 2,000,000 limit and a AUD 2,500 deductible, starting 27 October 2026. No policy number, prior policy, renewal date, or tax figure is stated.\n\nI'm filling the totals with the printed annual premium of AUD 17,100, since it's the only premium shown and no tax is stated, so that figure is what would be payable. The broker name isn't stated, so I'll leave it blank, and the industry is the multi-outlet retail trading business.\n\nI'm filling in the remaining fields: the currency is AUD, the premium is AUD 17,100 with no tax stated, and the limit of AUD 2,000,000 and deductible of AUD 2,500 go in as printed. The effective date is 27 October 2026, and there's no expiry date.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm going through this single quote from Kangaroo Hop Assurance for Victory & Partners Holdings, a multi-outlet retail business in Australia. The annual premium is AUD 17,100 with a AUD 2,000,000 limit and a AUD 2,500 deductible, starting 27 October 2026. No policy number, prior policy, renewal date, or tax figure is stated.\n\nI'm filling the totals with the printed annual premium of AUD 17,100, since it's the only premium shown and no tax is stated, so that figure is what would be payable. The broker name isn't stated, so I'll leave it blank, and the industry is the multi-outlet retail trading business.\n\nI'm filling in the remaining fields: the currency is AUD, the premium is AUD 17,100 with no tax stated, and the limit of AUD 2,000,000 and deductible of AUD 2,500 go in as printed. The effective date is 27 October 2026, and there's no expiry date.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm going through this single quote from Kangaroo Hop Assurance for Victory & Partners Holdings, a multi-outlet retail business in Australia. The annual premium is AUD 17,100 with a AUD 2,000,000 limit and a AUD 2,500 deductible, starting 27 October 2026. No policy number, prior policy, renewal date, or tax figure is stated.\n\nI'm filling the totals with the printed annual premium of AUD 17,100, since it's the only premium shown and no tax is stated, so that figure is what would be payable. The broker name isn't stated, so I'll leave it blank, and the industry is the multi-outlet retail trading business.\n\nI'm filling in the remaining fields: the currency is AUD, the premium is AUD 17,100 with no tax stated, and the limit of AUD 2,000,000 and deductible of AUD 2,500 go in as printed. The effective date is 27 October 2026, and there's no expiry date.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 984,
+   "prompt_tokens": 5715,
+   "total_tokens": 6699,
+   "completion_tokens_details": {
+    "reasoning_tokens": 692,
+    "text_tokens": 292
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5715,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

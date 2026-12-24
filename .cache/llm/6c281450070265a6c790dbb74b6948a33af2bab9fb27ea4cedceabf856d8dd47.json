@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/evergreen_textiles_group_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4414,
+ "output_tokens": 926,
+ "cost_usd": 0.0009044,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-435242\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 22,100\",\"total_payable\":\"AUD 24,325\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Evergreen Textiles Group Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 22,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-08-10\",\"expiry_date\":\"2027-08-10\"}]}",
+ "response": {
+  "id": "chatcmpl-158a9fa3-24dd-462e-b71e-76bf7705c44d",
+  "created": 1798034695,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-435242\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 22,100\",\"total_payable\":\"AUD 24,325\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Evergreen Textiles Group Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 22,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-08-10\",\"expiry_date\":\"2027-08-10\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reviewing the policy schedule for the Property/Fire cover, pulling out the insurer, the insured, the broker, the country, and the industry and product details. The insured is Evergreen Textiles Group Pty Ltd, placed through Keystone Risk Partners with Outback Trail Underwriters, and it's classed as Construction.\n\nI'm settling the values for the Property / Fire line: the product name is \"Property / Fire\", with premium printed as AUD 22,100 before tax and tax treated as exclusive. The limit is AUD 5,000,000 with a deductible of AUD 1,000, running from 2026-08-10 to 2027-08-10.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reviewing the policy schedule for the Property/Fire cover, pulling out the insurer, the insured, the broker, the country, and the industry and product details. The insured is Evergreen Textiles Group Pty Ltd, placed through Keystone Risk Partners with Outback Trail Underwriters, and it's classed as Construction.\n\nI'm settling the values for the Property / Fire line: the product name is \"Property / Fire\", with premium printed as AUD 22,100 before tax and tax treated as exclusive. The limit is AUD 5,000,000 with a deductible of AUD 1,000, running from 2026-08-10 to 2027-08-10.\n\n",
+       "signature": "CAQS2RAKEAgkGAI4AUIIdGhpbmtpbmcSDBbESN38jvcgajm6JxoML6iFtuPrdS8JhKRmIjDhkXljlGLbaTS/5r0pmXkBup8IzLhBbXIP29mXuFosSLp+7VZz3TIKJjFQejl5W5cq9g8Yh40xRAkA1kLkk9b8YpsrqgveAeAPr3RxsPSjXVvx9p8uIFxg1XuuFOXz0gkNCy5exi4cUH01Oi0ubyQii0O9hZKn4y2BzLTuT614CUbBnz99GN/11a7VpcYHKHcve1et0CO1E/sknc97u5279swqlwd6bWN3htrQKI/htA3uW+MlUPHFts9Q12/ItqNaxXgXPR1BmeRNlvolXMh1ZomxcPJwGMnmzA/klqNe2skQpeF2IqYLu6SNT9X8g/JHPxL5YaO39WSbR7F1mSUQCFMC8olryH+CLocSXE6++wqNEdrtwKzGEVoFjQABQGEZCp6rys+WVmrzLOYIN1M+AbZHSj4WAuhLylAGY5eA66OPRZb0Qwq0P6oF5XbH4kR61rdiqntnhbF4jx9AaCBPGwK4WlrKz0A+vVVblROuKrf8kr/6O2VfJ6gTDIfSf1EQBrfDlcttnX0jj2RUoBQ0QewiX0Z3qjNlYEzbKyt25UnN9/Ha+3F8YprrDz+PWgPN0FHZBs6dTAj1bW7WZtuMyLjBs+lqFNqB5o+HgLzeCTteqJ09DR18tS1pckFX3ZXotO95DJkTnLgEy+o93HVcGEPX41BTgMwq207/ANa/yK5J8OjcQRUdXVkJ7nhGLL2DR3vp4SCgL3pSSGy8/uqqlxa7q7SCfgssV5X5vqnRAT2tjGyhT1oE/MZAyPiXL2FEktr+stNZ5zVrypEIVAuky7d97sYifIsNJuyaHKR+PAUadoteAWnCIMGnD9hBCOFTpxMmGC+26jPQ/g1/BXTJIoe8BJb2Cvjz0Ey+lmxxYTEHwQ/wgMYVK9KH1LX6Jw2CJ5YRi0A5CkXCsdK0aBw1GSGQBJdOJyX67ILqZpc4azls6YwHEbV66YTVLrWfJ9ez5J17ajIn8VdEuzy8sDB5kOScCwn7JAzjoJPp2j1B7ugfDqqp+xgeXyR0zNeAdH9YsV514e+BI0UWxnquSmPTnhENfYu1RoSmB8NaFl6nfh3i2IlOPDqRWghdA3BOA/D9Lhu6y+RQLA8AdZbo4+eBogKTnmJDOeP0q5PGu0+dfWPy6tPZgYmhbtlVdwoA2QSR8WUCF17EqKyK5eve9vvowVzLzrJrKeA0OSbdlb43cg+a39LQ726QHM25rX7xdQBpLyqEAIOcRNKfckuJ6Pk25XuNQBQqR+pD4uukKiZd8JX1yYA+1PJAMpSXDt4JStoRac93bIVh2NmI4UDJIJ7Vxg3l90bFM45loIeLOWApdflYSxVeOKl7bBOdLruKIabICyrwS3blpEIni38A14RK8cRR2C8dcNpZn4iMtPZCx6jaoqdl36dP+Et5/HFRlPplOmpFuP2xUy3BUcJNEQfQ4kLXmtcgVfFtR0lmh6fAI1sd9YLCJpywDZt2+fcxuKKuNmAxbDNJSiG5GLhcPMaARXPmPUVQr2o+WGRzubqyGL0buWHMqEa5upjgfqWI3gEw7niIUHznBaz7cHylv66u/P6WAjXC3vjAxGFjpS67ZEEuzdyOaFJ6fBiQDyFjE7Pepdz4Wx5x/yEJLfTVtDxHApOz4xzFc0maD36qVNlw0n+aNfLo+hhVA9XmwXkkDyMqbvLdHPLRmedSOVCxdD7GwhyJJPns+r9eqElRYJ7BIOddQlgqSN+DyQEmXTFlJwQKyjp5sdNxNgYjWRPzChNObbb9jMb8S66znPs6Hz9olge+yKY+E5NHxX/sdoa4xtNJ5KbnoaYivDDVge7ZpVRf1mOZkHSG7lZVOaeKnfEdBZqN01TCwytj0rYy0gT3HsZHjAbvMh6+dWAOKYhvOYqdPc3QVlqi/RpR4GcW1golbwwqtEaac72Gyp90vxKQoYB3hCVmn0rqme+bxuhDVuSiHP7QLcwh7/CrM2ieuNDRdBLxEIv9AuB2br1D/l4s5HHt1m1HLMUiCQ7L26Rf0XNikrCgBeCUna8I9Fo8BdI5g11NdukiuCnDTbCT+InU0iSGRXJ5jeeWNGmSfhVfVPimMVGQoIHucsfU0mzsRkm7srUVcQX45cf+3qGYtenayqqlI89V2WMU+dQRce95HTPhuy9VAqUWipDDJbNSSfBHdWcph9n9/8nq49YJUJJAksEna0E+YUONB8w6ZmaHEnZpw0vhZkchU4/MHLBoQDKF/Jtd6TeMGAd9lOfJPysgcbiNewkPuyetY3l0Xx3dQjg8eoKF3WBg7pwIQ3Phg+z1ZIPA39o8RIzXV1/Rrbti7tCiehoYDCGhf+FrNwkGSfUrKLJASXTSCmSg3EuktoH5ZUDyGkhvphvYNIIi5UPWOyM0HTp2HoFODXXprI9BYloyIDmQXrWHaElsj/itphIRgY61fXXcU8BysUBn5FOz3hbiM6xO6Rlt7/aSxQmyySIvPRsc0Bn0PGIyWPR4lf+dbICBXafqyYcz09u1s7xciP36bkJCkB9Q83XiNwjfkpk+FBRq7jGJjAEmHPtd0L2pCPPtDv7/jii8Q1j/hglkBJuk6E8OIONVJpQKeUHzJ8hvWF7Q09fSzy2YKrM1FMl08RPsLEtvrxbrFzDKcT2G1NXRJ4RUzJdtbw3k2KYq4ep28aLc9NfMv4w7SqXDMPb1yWl9nPgOqGaXs7GW4QQvObTFBoRGmBLbQNn7j3dvkSjIqBgZnkkFQlTYwxzIsiGHEogc6HGIvKytDXwIqvIjLT0HvGQlbbVdb5IiR+MESyeNo9+a6eTR7jJuGAE="
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reviewing the policy schedule for the Property/Fire cover, pulling out the insurer, the insured, the broker, the country, and the industry and product details. The insured is Evergreen Textiles Group Pty Ltd, placed through Keystone Risk Partners with Outback Trail Underwriters, and it's classed as Construction.\n\nI'm settling the values for the Property / Fire line: the product name is \"Property / Fire\", with premium printed as AUD 22,100 before tax and tax treated as exclusive. The limit is AUD 5,000,000 with a deductible of AUD 1,000, running from 2026-08-10 to 2027-08-10.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 926,
+   "prompt_tokens": 4414,
+   "total_tokens": 5340,
+   "completion_tokens_details": {
+    "reasoning_tokens": 615,
+    "text_tokens": 311
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4414,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

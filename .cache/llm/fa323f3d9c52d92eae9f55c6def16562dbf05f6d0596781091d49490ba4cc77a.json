@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/all_others/anchor_marine_trading_sdn_bhd_quotation.txt",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2918,
+ "output_tokens": 749,
+ "cost_usd": 0.0006662999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Orangutan Guarantee Co.\",\"insured_name\":\"Anchor Marine Trading Sdn Bhd\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 13,800\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"17/07/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-1cf5678b-8a7e-4e40-8206-524720ae0ba3",
+  "created": 1798034801,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Orangutan Guarantee Co.\",\"insured_name\":\"Anchor Marine Trading Sdn Bhd\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 13,800\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"17/07/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm working out the fields for this single quote from one insurer. There's no policy number, previous policy, or renewal date stated, so those stay blank. The only premium is 13,800 annual, and no total before tax is printed, so I'll leave that field empty too.\n\nI'm filling in the remaining fields from the document: the insurer is Orangutan Guarantee Co., the insured is Anchor Marine Trading Sdn Bhd in Malaysia, and the product is Workmen's Compensation with a limit of MYR 1,000,000, a deductible of MYR 2,500, and an effective date of 17/07/2026. The premium stays as printed, \"MYR 13,800\", and I'll output everything as single-line JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm working out the fields for this single quote from one insurer. There's no policy number, previous policy, or renewal date stated, so those stay blank. The only premium is 13,800 annual, and no total before tax is printed, so I'll leave that field empty too.\n\nI'm filling in the remaining fields from the document: the insurer is Orangutan Guarantee Co., the insured is Anchor Marine Trading Sdn Bhd in Malaysia, and the product is Workmen's Compensation with a limit of MYR 1,000,000, a deductible of MYR 2,500, and an effective date of 17/07/2026. The premium stays as printed, \"MYR 13,800\", and I'll output everything as single-line JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm working out the fields for this single quote from one insurer. There's no policy number, previous policy, or renewal date stated, so those stay blank. The only premium is 13,800 annual, and no total before tax is printed, so I'll leave that field empty too.\n\nI'm filling in the remaining fields from the document: the insurer is Orangutan Guarantee Co., the insured is Anchor Marine Trading Sdn Bhd in Malaysia, and the product is Workmen's Compensation with a limit of MYR 1,000,000, a deductible of MYR 2,500, and an effective date of 17/07/2026. The premium stays as printed, \"MYR 13,800\", and I'll output everything as single-line JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 749,
+   "prompt_tokens": 2918,
+   "total_tokens": 3667,
+   "completion_tokens_details": {
+    "reasoning_tokens": 467,
+    "text_tokens": 282
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2918,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

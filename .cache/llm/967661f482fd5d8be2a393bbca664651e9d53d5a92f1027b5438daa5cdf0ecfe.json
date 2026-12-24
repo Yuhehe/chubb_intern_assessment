@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/twin_towers/evergreen_textiles_holdings_sdn_bhd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5453,
+ "output_tokens": 1481,
+ "cost_usd": 0.0012858,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-816855\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 43,000\",\"total_payable\":\"MYR 45,590\",\"lines\":[{\"insurer\":\"Twin Towers Assurance\",\"insured_name\":\"Evergreen Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan logistik dan pergudangan / Provides logistics and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 15,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-08-11\",\"expiry_date\":\"2027-08-11\"},{\"insurer\":\"Twin Towers Assurance\",\"insured_name\":\"Evergreen Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan logistik dan pergudangan / Provides logistics and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"MYR\",\"premium\":\"MYR 14,200\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-08-11\",\"expiry_date\":\"2027-08-11\"},{\"insurer\":\"Twin Towers Assurance\",\"insured_name\":\"Evergreen Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan logistik dan pergudangan / Provides logistics and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 13,000\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-08-11\",\"expiry_date\":\"2027-08-11\"}]}",
+ "response": {
+  "id": "chatcmpl-b42b5f16-2561-4f36-887d-0da62c7de239",
+  "created": 1798034828,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-816855\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 43,000\",\"total_payable\":\"MYR 45,590\",\"lines\":[{\"insurer\":\"Twin Towers Assurance\",\"insured_name\":\"Evergreen Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan logistik dan pergudangan / Provides logistics and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 15,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-08-11\",\"expiry_date\":\"2027-08-11\"},{\"insurer\":\"Twin Towers Assurance\",\"insured_name\":\"Evergreen Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan logistik dan pergudangan / Provides logistics and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"MYR\",\"premium\":\"MYR 14,200\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-08-11\",\"expiry_date\":\"2027-08-11\"},{\"insurer\":\"Twin Towers Assurance\",\"insured_name\":\"Evergreen Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan logistik dan pergudangan / Provides logistics and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 13,000\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-08-11\",\"expiry_date\":\"2027-08-11\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields from the policy schedule: policy number POL-MY-816855, no previous policy number, and no renewal date. The tax is SST at 6%, and the total before tax comes to MYR 43,000 with a total payable of MYR 45,590.\n\nI'm settling on the remaining fields: the insurer and broker names, country MY, and the industry as Logistics & Transport. For the product line I'll use the class of business names, and the premiums, limits and deductibles are set per section in MYR. The premium is exclusive of SST, and the dates and tax details are confirmed.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields from the policy schedule: policy number POL-MY-816855, no previous policy number, and no renewal date. The tax is SST at 6%, and the total before tax comes to MYR 43,000 with a total payable of MYR 45,590.\n\nI'm settling on the remaining fields: the insurer and broker names, country MY, and the industry as Logistics & Transport. For the product line I'll use the class of business names, and the premiums, limits and deductibles are set per section in MYR. The premium is exclusive of SST, and the dates and tax details are confirmed.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields from the policy schedule: policy number POL-MY-816855, no previous policy number, and no renewal date. The tax is SST at 6%, and the total before tax comes to MYR 43,000 with a total payable of MYR 45,590.\n\nI'm settling on the remaining fields: the insurer and broker names, country MY, and the industry as Logistics & Transport. For the product line I'll use the class of business names, and the premiums, limits and deductibles are set per section in MYR. The premium is exclusive of SST, and the dates and tax details are confirmed.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1481,
+   "prompt_tokens": 5453,
+   "total_tokens": 6934,
+   "completion_tokens_details": {
+    "reasoning_tokens": 644,
+    "text_tokens": 837
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5453,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

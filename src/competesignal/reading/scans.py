@@ -1,6 +1,7 @@
 """Scanned documents: pictures for the vision model, and OCR as a second reader."""
 
 import base64
+import hashlib
 import io
 import mimetypes
 from functools import cache
@@ -37,6 +38,11 @@ def image_content(path: Path) -> list[dict]:
         }
         for kind, data in page_images(path)
     ]
+
+
+def scan_id(path: Path) -> str:
+    """The same on every computer. The pictures are not: PNG files can be packed in many ways."""
+    return f"{hashlib.sha256(path.read_bytes()).hexdigest()}, {LONG_EDGE_PIXELS} pixels"
 
 
 def ocr_pieces(path: Path) -> list[str]:

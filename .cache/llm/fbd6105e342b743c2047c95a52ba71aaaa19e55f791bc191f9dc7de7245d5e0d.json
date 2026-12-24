@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/kangaroo_hop/jade_packaging_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5521,
+ "output_tokens": 1442,
+ "cost_usd": 0.0012731,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-554175\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 47,400\",\"total_payable\":\"AUD 52,155\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Jade Packaging Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 23,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-12-20\",\"expiry_date\":\"2027-12-20\"},{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Jade Packaging Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 8,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-20\",\"expiry_date\":\"2027-12-20\"},{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Jade Packaging Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 15,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-12-20\",\"expiry_date\":\"2027-12-20\"}]}",
+ "response": {
+  "id": "chatcmpl-d9a5c3d5-4cf5-4617-a683-a3131e5e6018",
+  "created": 1798034725,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-554175\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 47,400\",\"total_payable\":\"AUD 52,155\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Jade Packaging Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 23,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-12-20\",\"expiry_date\":\"2027-12-20\"},{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Jade Packaging Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 8,800\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-12-20\",\"expiry_date\":\"2027-12-20\"},{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Jade Packaging Pty. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 15,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-12-20\",\"expiry_date\":\"2027-12-20\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm checking the policy schedule's figures: the policy number is POL-AU-554175, with no previous policy number or renewal date stated. GST at 10% applies, and the printed premium total before tax is AUD 47,400, while the total payable is AUD 52,155, which appears to include a processing fee.\n\nI'm settling the remaining fields: the insurer and insured are named, the industry is food manufacturing, and the premium stays exclusive of GST, with the total sum insured at AUD 2,000,000.\n\nI'm noting the section limits at AUD 2,000,000 for sections two and three, the deductibles at AUD 2,500, AUD 10,000 and AUD 1,000, and the policy period running from 2026-12-20 to 2027-12-20. I'm also setting aside the clause sub-limits, since they don't count as cover limits, and I'll output a single-line JSON with no markdown.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm checking the policy schedule's figures: the policy number is POL-AU-554175, with no previous policy number or renewal date stated. GST at 10% applies, and the printed premium total before tax is AUD 47,400, while the total payable is AUD 52,155, which appears to include a processing fee.\n\nI'm settling the remaining fields: the insurer and insured are named, the industry is food manufacturing, and the premium stays exclusive of GST, with the total sum insured at AUD 2,000,000.\n\nI'm noting the section limits at AUD 2,000,000 for sections two and three, the deductibles at AUD 2,500, AUD 10,000 and AUD 1,000, and the policy period running from 2026-12-20 to 2027-12-20. I'm also setting aside the clause sub-limits, since they don't count as cover limits, and I'll output a single-line JSON with no markdown.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm checking the policy schedule's figures: the policy number is POL-AU-554175, with no previous policy number or renewal date stated. GST at 10% applies, and the printed premium total before tax is AUD 47,400, while the total payable is AUD 52,155, which appears to include a processing fee.\n\nI'm settling the remaining fields: the insurer and insured are named, the industry is food manufacturing, and the premium stays exclusive of GST, with the total sum insured at AUD 2,000,000.\n\nI'm noting the section limits at AUD 2,000,000 for sections two and three, the deductibles at AUD 2,500, AUD 10,000 and AUD 1,000, and the policy period running from 2026-12-20 to 2027-12-20. I'm also setting aside the clause sub-limits, since they don't count as cover limits, and I'll output a single-line JSON with no markdown.\n\n",
+        "signature": "CAQSqhIKEAgkGAI4AUIIdGhpbmtpbmcSDL8rJgLWwbF4cnyXwRoM//Q10ki2bQwdmCOAIjDbrXO6yjsxezBmvnARXCZwG6qgzGq1nc0eg3ssHSUnSflgkLembu0kLtWtBzsf2zcqxxHui3VzW4TsiHf+QbxSTrLCv/bVwi/CBDi7EuaxFaoqvDlx5mSHEA0yrLJAvS6iZKuXgz97h82UoGCidKW3Ta2WtuVwav/ncIUPdYioaK6t3/vMP0+gSTKPQKBp2JOv4xR2xEr3oK8IFymGG12mw7+OeZsNCUTeDl2kv8y0h3AxKIfpb5wNKzQuuI/EvUaJWuunmeE1+tqIDD4/iXkg8DNPt7DOMTWGji1QOPBtn7uoyA8aTcPuKiMRkIwcKLeo4uqWEhS3O7nYaoK+jFWdH9cHtSIJRMQ4iuBX29uzAhyo1vORhw88McWywt2M7QLrAmj6+HBgiSpLJfcIbV0vTZOAW+pfk1Enn6IWL7Fu1oeMIQhecu6YwJyvh3KiFGwQ9AW3EgzOOP76DazUKvwqAhtsBm1HIV8nPZKwdWYdF32HFiKLwPf6rtRdrriwicK43o+2EkDYT8GJWluqILyPOrRKla6OH0Zeiy987dSyvxhj0pws1zDFOMx5gNcvhfngV60tj3wk/lnD9veH4V0wSEncxBr+pLK30mp+GNRRP6AewiNQWEIp/v8f6p6FA66j1E/K3Hu1aTk8J5Gb7WkKtGeQUF/v7/UgGsY/dOwezqhIUceGYFIUwPdwdil6bJl4vRmeDwS27jv++QCaZL4npXJfhai5kbDTU8BBii7/iMoJj/yQyPaxebul1gfUKi8qanm3tS97lnZXy1B18vpsCkHdyvO/abHz1zvK37swf2iDzVq0IFENXN4ySA6GWW9cDMi89DmNDwJ5FgAWcUKtQhSl/ldTnq8eqISGen7LIox+XfMNna4mjPw9j0/qbfpm+DV0vgrqOQZIFEkbi4WvoISnLJ6OJ9ptt8OUz8cK1RnmNoCjxQXKaLHY4gA3e3IxqbY34oSlAMr0VE/vcChBc8YggncN0kp7APFQuoXqhPVBCh0XSwApdr2lXaV/3Ho6Y6JpPE0lOwzbWVabNePrNBnRh7m66PUHoM0PQn+SYWc3XhtxYRzjbyV0nyG5mo5yAWgryqV8PthVQrHU87lqA/P5W9tgq4MBySJtOblYn51zPiajKFROcNirvGmOKzL7rp3XtwkZ1GU9gHUTKM4EkbT9QbADAQAf8Jb/B5yS2Tk5xuKoK534Sfen6o3sVFoNNBo+bpZPnaoJ9HVuGojG2kntkVfed9BFtq/ciR5lnYobBtrrYoJRCrGQWKT1Z1SYgzJy3TrtUPqNGKPNxJgaAWU2Y/OIeqRuMc+obYkygp6cAQS4BNGti1jXotm9vKuFa4V/cCsY6NTnB6o9ge3CGQRFNeSS8mch8eiJtxFzkY4H+l2ZFSny0ii8jnzXQTaaavIKYvk4Mfihjtr7PMwMYLahowOeJvQvsLhaOtwuJ/RgtZyW+JatYMVocRz0FsUPoumSqq7sL/hFpHbAAdOokzOzgPsulD2RY3gjI71j3+3RKbSIkxS809Sm7iLjJMoIwfK7nFnRVGnf5V4LDeIFIxky4PeTtu5pHa2WL++FV7fKdBJCuxgcfqFktSyqE/KjQVtB1LZM32rBgblTllBQmGBrLbRbgPnaj7Re8Vw/p8VmaJC9KbrtoHhYWn8atPmFDv0LGq19bEIXdS4xM4rgei5MD/rux2fLv1s0qgzqu21BoUqeEx2v7tcnFTlCABpSQxqKOaQGRIoj88fC6IOvbmyTH70z0GPNnz8g3A4YEo49hpOj+SU1RBdbOHYTpPYwrvMiim65zc/DSGywx5xXxf4QfReZOLrM5VE6T23YylZY8mUsgkeiMuWRjwQzGKjCNnAa2BOHRO/JryNt7jhYAPkNn5fRlMBrNMAC8KnVkvwDsXf63ASpKglQJSsJXZfWorzyQTsHaB0aAqgTvB0mrnaomfcIdayF180+VKfNes4Ql7zvsS/pfAMe9OLM2522mwFbL57F2mOSqQ1xLWL4c9g2M1gUZ+qSMMfrVN8f8ODgrlwubLzDtJwMXM728gYpTPqFkWKyC8bvn6yRyJQri/VBJm/SvyjdVLVGa09FQnM0JDGcTxy9Z1/8FoGsE7pvDZ5LK7wM8W8LUTRkFfFMB3SdmP56UUQLNOvViVLIekvW2nozUJOE8WjQaHEA+Hb2RzKFKF0O0zoJxtHja6VJ6UVZhLYucySK07Za+as4REs6qx2ZrIyzxAs+j+eszoyiIhxszU5fTg3ZT3gVNZlH2L/kUoSxilacQOlJ2SqoRqpd5CqKWxBo6EBanFVtrDWQtD5j2ReKcGsXEAIyDDhcGQS4a2518dCH0PPsx0DAQIz+NAC65Egy2dazAkhp1IC6UVSHlAF+p7zpk5ou5R5Rw2PSAnB+IjPuaSUz/L078k97GYWSWTPCBF6lxA4fUbJMuUL4l+k5qqMNsZ0WBGiR3i+rAmlIMfuKVkTJVaLlz4KniK/6qpMFuZnpnr+fVw00qPcR7AJAfg1/exmpLq0wyeFtSnnYseUqg4ofoxpxkEqARj7yrKsBds+THNT95mrr9xKMl9MgwusiyCBhg+j4zMBIr6zAbrSd+5+dozgzN+JRZZpSA8kmAoV7eBX4+3D84vSKws2Vm0SyP494op+CClxaftvLPPV8qRhneeJfVRUi7iwSmuMzQfMGF84+eRnHXMtqKYbxg+PuxPJv5ZYw+1hb8Ce5JLwjqDQvgj4OocbV/CgbxvY0H7TDi5zvMBPWOOKnGjECGM2Y+hecuMZ8MHExSSeA/msGLbc7q7a6VPTSl2ZN46n8ZbQ/fOcL5TSrxqmdjPh1dMesaO4LizhljzyDiil3U6iFarF2pcvC5rHQStqqGRd/FWI+vla4kIfBrxOP9v3tLFV9+KjK8NZf5OMdETLg5XM8A+MwowkvM5BpBHUwdD/vt6KW/P8m+ReWhd8pZw8nGnKhS9Z4FLdzuFZTypMHaadhclAy2ilibUyZENi9tbLAXhh4kS03U9+jDw6slPbUn8bqgXGUBKySM5aUup3wp9mo+1VTikuSjuL+v/7P5FvkzUMYAQ=="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1442,
+   "prompt_tokens": 5521,
+   "total_tokens": 6963,
+   "completion_tokens_details": {
+    "reasoning_tokens": 710,
+    "text_tokens": 732
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5521,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

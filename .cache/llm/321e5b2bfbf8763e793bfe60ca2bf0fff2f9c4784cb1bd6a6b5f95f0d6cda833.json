@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/durian_shield/diamond_supplies_enterprise_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5214,
+ "output_tokens": 1365,
+ "cost_usd": 0.0012039,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-531178\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 39,600\",\"total_payable\":\"MYR 41,986\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Diamond Supplies Enterprise\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 16,600\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-06-08\",\"expiry_date\":\"2027-06-08\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Diamond Supplies Enterprise\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 10,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-06-08\",\"expiry_date\":\"2027-06-08\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Diamond Supplies Enterprise\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"MYR\",\"premium\":\"MYR 12,200\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-06-08\",\"expiry_date\":\"2027-06-08\"}]}",
+ "response": {
+  "id": "chatcmpl-c1ca4205-c43f-4032-9b43-32fb3a6deb03",
+  "created": 1798034808,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-531178\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 39,600\",\"total_payable\":\"MYR 41,986\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Diamond Supplies Enterprise\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 16,600\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-06-08\",\"expiry_date\":\"2027-06-08\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Diamond Supplies Enterprise\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 10,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-06-08\",\"expiry_date\":\"2027-06-08\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Diamond Supplies Enterprise\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Construction (1402)\",\"industry_label\":\"Construction\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"MYR\",\"premium\":\"MYR 12,200\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-06-08\",\"expiry_date\":\"2027-06-08\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting the policy number POL-MY-531178, with no previous policy number and no renewal date given. The tax is SST at 6%. The base premium total before tax is MYR 39,600, and the total payable is MYR 41,986, which matches the tax invoice, so I'll use MYR 41,986.\n\nNow I'm filling in the remaining fields: the three covers and their lines, the insurer, insured, broker, and country, and the industry as Construction. For each cover I'm setting the premium as exclusive of tax, with the limits and deductibles as printed, and the period running from 2026-06-08 to 2027-06-08.\n\nNext I'm setting the output format: a single line of JSON, with the country as MY and field order not mattering.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting the policy number POL-MY-531178, with no previous policy number and no renewal date given. The tax is SST at 6%. The base premium total before tax is MYR 39,600, and the total payable is MYR 41,986, which matches the tax invoice, so I'll use MYR 41,986.\n\nNow I'm filling in the remaining fields: the three covers and their lines, the insurer, insured, broker, and country, and the industry as Construction. For each cover I'm setting the premium as exclusive of tax, with the limits and deductibles as printed, and the period running from 2026-06-08 to 2027-06-08.\n\nNext I'm setting the output format: a single line of JSON, with the country as MY and field order not mattering.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting the policy number POL-MY-531178, with no previous policy number and no renewal date given. The tax is SST at 6%. The base premium total before tax is MYR 39,600, and the total payable is MYR 41,986, which matches the tax invoice, so I'll use MYR 41,986.\n\nNow I'm filling in the remaining fields: the three covers and their lines, the insurer, insured, broker, and country, and the industry as Construction. For each cover I'm setting the premium as exclusive of tax, with the limits and deductibles as printed, and the period running from 2026-06-08 to 2027-06-08.\n\nNext I'm setting the output format: a single line of JSON, with the country as MY and field order not mattering.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1365,
+   "prompt_tokens": 5214,
+   "total_tokens": 6579,
+   "completion_tokens_details": {
+    "reasoning_tokens": 681,
+    "text_tokens": 684
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5214,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/all_others/vantage_electronics_enterprise_quotation.png",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3339,
+ "output_tokens": 992,
+ "cost_usd": 0.0008299,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"\",\"insured_name\":\"Vantage Electronics Enterprise\",\"broker_name\":\"Teh Tarik Insurance Group\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 12,000\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"01/12/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-65642e92-3899-4ceb-bb3c-82828a5fb1c4",
+  "created": 1798034722,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"\",\"insured_name\":\"Vantage Electronics Enterprise\",\"broker_name\":\"Teh Tarik Insurance Group\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 12,000\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"01/12/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm working out who the quote is actually from. The document is a \"Commercial Quotation\" from Teh Tarik Insurance Group, but the name sounds more like a broker than an insurer, and the sender address is quotes@teh_tarik.example. I'm treating it as an intermediary rather than the insurer, though the insurer itself isn't named separately.\n\nI'm settling on the broker field: the sender is unclear and the name reads more like an intermediary than an insurer, so I'll leave the insurer blank and put Teh Tarik Insurance Group under broker name. Next I'm pulling the insured name, country and currency, the Public Liability product, the MYR 12,000 premium, limit and deductible, and the 01/12/2026 effective date, leaving expiry empty.\n\nI'm deciding whether the premium's annual amount should go into the total fields, since it's printed as the annual premium and not as a labeled total. I'm leaning toward leaving both total fields empty to avoid guessing, then I'll produce the output as a single line of JSON with no markdown.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm working out who the quote is actually from. The document is a \"Commercial Quotation\" from Teh Tarik Insurance Group, but the name sounds more like a broker than an insurer, and the sender address is quotes@teh_tarik.example. I'm treating it as an intermediary rather than the insurer, though the insurer itself isn't named separately.\n\nI'm settling on the broker field: the sender is unclear and the name reads more like an intermediary than an insurer, so I'll leave the insurer blank and put Teh Tarik Insurance Group under broker name. Next I'm pulling the insured name, country and currency, the Public Liability product, the MYR 12,000 premium, limit and deductible, and the 01/12/2026 effective date, leaving expiry empty.\n\nI'm deciding whether the premium's annual amount should go into the total fields, since it's printed as the annual premium and not as a labeled total. I'm leaning toward leaving both total fields empty to avoid guessing, then I'll produce the output as a single line of JSON with no markdown.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm working out who the quote is actually from. The document is a \"Commercial Quotation\" from Teh Tarik Insurance Group, but the name sounds more like a broker than an insurer, and the sender address is quotes@teh_tarik.example. I'm treating it as an intermediary rather than the insurer, though the insurer itself isn't named separately.\n\nI'm settling on the broker field: the sender is unclear and the name reads more like an intermediary than an insurer, so I'll leave the insurer blank and put Teh Tarik Insurance Group under broker name. Next I'm pulling the insured name, country and currency, the Public Liability product, the MYR 12,000 premium, limit and deductible, and the 01/12/2026 effective date, leaving expiry empty.\n\nI'm deciding whether the premium's annual amount should go into the total fields, since it's printed as the annual premium and not as a labeled total. I'm leaning toward leaving both total fields empty to avoid guessing, then I'll produce the output as a single line of JSON with no markdown.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 992,
+   "prompt_tokens": 3339,
+   "total_tokens": 4331,
+   "completion_tokens_details": {
+    "reasoning_tokens": 704,
+    "text_tokens": 288
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3339,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

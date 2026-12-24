@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/all_others/silver_foods_holdings_ltd_quotation.jpg",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3285,
+ "output_tokens": 877,
+ "cost_usd": 0.0007669999999999999,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"熊貓保險有限公司\",\"insured_name\":\"Silver Foods Holdings Limited\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"經營連鎖餐廳業務\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 6,500\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-05-16\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-56737527-1e04-4237-abc0-62ef5531f989",
+  "created": 1798034716,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"熊貓保險有限公司\",\"insured_name\":\"Silver Foods Holdings Limited\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"經營連鎖餐廳業務\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 6,500\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-05-16\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields off this scanned schedule: the insurer is 熊貓保險有限公司, the insured is Silver Foods Holdings Limited, the product is Burglary, and the business is a chain restaurant operation in Hong Kong. The annual premium is HKD 6,500.\n\nI'm settling on the remaining fields: the limit is HKD 1,000,000, the deductible HKD 5,000, and the effective date 2026-05-16, with expiry, broker and tax left unstated. Since the document shows only one premium and no printed total, I'll leave the totals empty and classify it as a policy schedule.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields off this scanned schedule: the insurer is 熊貓保險有限公司, the insured is Silver Foods Holdings Limited, the product is Burglary, and the business is a chain restaurant operation in Hong Kong. The annual premium is HKD 6,500.\n\nI'm settling on the remaining fields: the limit is HKD 1,000,000, the deductible HKD 5,000, and the effective date 2026-05-16, with expiry, broker and tax left unstated. Since the document shows only one premium and no printed total, I'll leave the totals empty and classify it as a policy schedule.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields off this scanned schedule: the insurer is 熊貓保險有限公司, the insured is Silver Foods Holdings Limited, the product is Burglary, and the business is a chain restaurant operation in Hong Kong. The annual premium is HKD 6,500.\n\nI'm settling on the remaining fields: the limit is HKD 1,000,000, the deductible HKD 5,000, and the effective date 2026-05-16, with expiry, broker and tax left unstated. Since the document shows only one premium and no printed total, I'll leave the totals empty and classify it as a policy schedule.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 877,
+   "prompt_tokens": 3285,
+   "total_tokens": 4162,
+   "completion_tokens_details": {
+    "reasoning_tokens": 610,
+    "text_tokens": 267
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3285,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

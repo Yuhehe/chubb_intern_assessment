@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/victory_plastics_pty_ltd_quotation.png",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3339,
+ "output_tokens": 787,
+ "cost_usd": 0.0007274,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Victory Plastics Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 12,400\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"27 Oct 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-7d038936-f6ca-4d9b-8205-ed67eb2d684d",
+  "created": 1798034713,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Victory Plastics Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 12,400\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"27 Oct 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm sorting out what this quote is: a single quote from Koala Comfort Insurance for Victory Plastics Pty. Ltd., with no broker named, since the sender address is the insurer's own. It's an Australian risk in AUD, and the product is Business Interruption cover for a group of casual dining restaurants and cafes, which the industry label puts under Food & Beverage Service.\n\nI'm checking the remaining fields: the limit is AUD 5,000,000 with a AUD 10,000 deductible, and the effective date comes from the \"Quotation Valid From\" line. Policy number, previous policy, and renewal date are all absent. For the totals, the document never prints a labeled total, so I'm leaving those empty, and I'm setting the industry label to Food & Beverage Service with the output as a single-line JSON object.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm sorting out what this quote is: a single quote from Koala Comfort Insurance for Victory Plastics Pty. Ltd., with no broker named, since the sender address is the insurer's own. It's an Australian risk in AUD, and the product is Business Interruption cover for a group of casual dining restaurants and cafes, which the industry label puts under Food & Beverage Service.\n\nI'm checking the remaining fields: the limit is AUD 5,000,000 with a AUD 10,000 deductible, and the effective date comes from the \"Quotation Valid From\" line. Policy number, previous policy, and renewal date are all absent. For the totals, the document never prints a labeled total, so I'm leaving those empty, and I'm setting the industry label to Food & Beverage Service with the output as a single-line JSON object.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm sorting out what this quote is: a single quote from Koala Comfort Insurance for Victory Plastics Pty. Ltd., with no broker named, since the sender address is the insurer's own. It's an Australian risk in AUD, and the product is Business Interruption cover for a group of casual dining restaurants and cafes, which the industry label puts under Food & Beverage Service.\n\nI'm checking the remaining fields: the limit is AUD 5,000,000 with a AUD 10,000 deductible, and the effective date comes from the \"Quotation Valid From\" line. Policy number, previous policy, and renewal date are all absent. For the totals, the document never prints a labeled total, so I'm leaving those empty, and I'm setting the industry label to Food & Beverage Service with the output as a single-line JSON object.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 787,
+   "prompt_tokens": 3339,
+   "total_tokens": 4126,
+   "completion_tokens_details": {
+    "reasoning_tokens": 507,
+    "text_tokens": 280
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3339,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/silver_pine_apparel_pty_ltd_quotation.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2852,
+ "output_tokens": 1076,
+ "cost_usd": 0.0008232,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"AUD11,200\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Silver Pine Apparel Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Workmen's Compensation cover\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD11,200\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD1,000,000\",\"deductible\":\"AUD10,000\",\"effective_date\":\"2026-07-08\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-20a28082-3d8a-4af2-9ddb-596903cf80d5",
+  "created": 1798034734,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"AUD11,200\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Silver Pine Apparel Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Workmen's Compensation cover\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD11,200\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD1,000,000\",\"deductible\":\"AUD10,000\",\"effective_date\":\"2026-07-08\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm treating this as a single quote from one insurer, Koala Comfort Insurance, for Silver Pine Apparel Pty Ltd, with no broker named and the country set to AU. The insured's industry is described as corporate financial and advisory services, which I'll map to the label Financial Services.\n\nI'm now filling in the rest of the fields: the product as Workmen's Compensation cover, a limit of AUD1,000,000, a deductible of AUD10,000, and an effective date of 2026-07-08, with the expiry left blank since it isn't stated. I'm also weighing whether the AUD11,200 premium should count as the printed total before tax, since no tax is stated.\n\nI'm settling on total_payable as the one field I can't confirm: the AUD11,200 figure is the stated premium, but nothing marks it as the payable total, so I'll leave that one blank and fill total_before_tax with it. Industry_label as Financial Services still fits the business description, and the output should be a single line of JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm treating this as a single quote from one insurer, Koala Comfort Insurance, for Silver Pine Apparel Pty Ltd, with no broker named and the country set to AU. The insured's industry is described as corporate financial and advisory services, which I'll map to the label Financial Services.\n\nI'm now filling in the rest of the fields: the product as Workmen's Compensation cover, a limit of AUD1,000,000, a deductible of AUD10,000, and an effective date of 2026-07-08, with the expiry left blank since it isn't stated. I'm also weighing whether the AUD11,200 premium should count as the printed total before tax, since no tax is stated.\n\nI'm settling on total_payable as the one field I can't confirm: the AUD11,200 figure is the stated premium, but nothing marks it as the payable total, so I'll leave that one blank and fill total_before_tax with it. Industry_label as Financial Services still fits the business description, and the output should be a single line of JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm treating this as a single quote from one insurer, Koala Comfort Insurance, for Silver Pine Apparel Pty Ltd, with no broker named and the country set to AU. The insured's industry is described as corporate financial and advisory services, which I'll map to the label Financial Services.\n\nI'm now filling in the rest of the fields: the product as Workmen's Compensation cover, a limit of AUD1,000,000, a deductible of AUD10,000, and an effective date of 2026-07-08, with the expiry left blank since it isn't stated. I'm also weighing whether the AUD11,200 premium should count as the printed total before tax, since no tax is stated.\n\nI'm settling on total_payable as the one field I can't confirm: the AUD11,200 figure is the stated premium, but nothing marks it as the payable total, so I'll leave that one blank and fill total_before_tax with it. Industry_label as Financial Services still fits the business description, and the output should be a single line of JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1076,
+   "prompt_tokens": 2852,
+   "total_tokens": 3928,
+   "completion_tokens_details": {
+    "reasoning_tokens": 797,
+    "text_tokens": 279
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2852,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

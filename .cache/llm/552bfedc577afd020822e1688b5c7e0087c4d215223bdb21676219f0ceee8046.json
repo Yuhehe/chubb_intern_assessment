@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/all_others/sunrise_sons_enterprise_quotation.jpg",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3267,
+ "output_tokens": 773,
+ "cost_usd": 0.0007132,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Kinabalu Peak Mutual\",\"insured_name\":\"Sunrise and Sons Enterprise\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 15,400\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"06/09/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-f06a1c77-9543-4877-9612-1ca6a446510c",
+  "created": 1798034720,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Kinabalu Peak Mutual\",\"insured_name\":\"Sunrise and Sons Enterprise\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 15,400\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"06/09/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm looking at a Workmen's Compensation quote from Kinabalu Peak Mutual for Sunrise and Sons Enterprise, a Malaysian residential and commercial building contractor in the Construction industry, with no broker named.\n\nI'm settling the remaining fields: the premium is MYR 15,400, the limit MYR 1,000,000, and the deductible MYR 2,500, with an effective date of 06/09/2026. Expiry, policy number, previous and renewal dates, tax details, and both totals aren't stated anywhere, so I'm leaving them empty rather than guessing. The scan looks legible, and the output should be a single line of JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm looking at a Workmen's Compensation quote from Kinabalu Peak Mutual for Sunrise and Sons Enterprise, a Malaysian residential and commercial building contractor in the Construction industry, with no broker named.\n\nI'm settling the remaining fields: the premium is MYR 15,400, the limit MYR 1,000,000, and the deductible MYR 2,500, with an effective date of 06/09/2026. Expiry, policy number, previous and renewal dates, tax details, and both totals aren't stated anywhere, so I'm leaving them empty rather than guessing. The scan looks legible, and the output should be a single line of JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm looking at a Workmen's Compensation quote from Kinabalu Peak Mutual for Sunrise and Sons Enterprise, a Malaysian residential and commercial building contractor in the Construction industry, with no broker named.\n\nI'm settling the remaining fields: the premium is MYR 15,400, the limit MYR 1,000,000, and the deductible MYR 2,500, with an effective date of 06/09/2026. Expiry, policy number, previous and renewal dates, tax details, and both totals aren't stated anywhere, so I'm leaving them empty rather than guessing. The scan looks legible, and the output should be a single line of JSON.\n\n",
+        "signature": "CAQSgg4KEAgkGAI4AUIIdGhpbmtpbmcSDLTx1mGJ4C0DKL/fThoMX51b3QPIeyqtprzpIjCxYcMqMBuE53SJOVCusykuYZlF6s9ej0F73t1WsZFo6t9RnhwFqgwXkf3ukmD/Vn4qnw2j9xxXRf8IWr5AlqeCf9MOxhTOFCPT9JkiGf1qHJ+ZwvkGMSI7u3ztY07VOjxNOX30yR1ne7B7oXp6Cky0Rv2QXK3fSa8TihKK61DvwPRQ4URbrIv+MKZI0YYtih6NEVda1Qz1GhvnR06Y013ZtnH4z3U98nmtb8YJa6Xee07jMIwUO9Fp2Q7PCcQOEAQykzrfWE30DPk+2lzIyzv5kgMyHVmWm9DF1MgvxMi0eqZQAyfESw2DrELqHgNyRjYTnr0GqovYReT7Rapmcdpw45MyJfG/Q7QYuGZ+ja1TaojnscbHtL0OGUENUr2UKYbBculndwge85QfyQ1x1eCl+lXM6yzVeOa4xfSqP24zCMngn3tPTeV9nfUaYB0SSDIWLjBX6poi5ojzQGXDvx8bFQlPBVKQEPvP5td1c04RSkljOhXYwZC+mDT/6CqtzPf3ig5RUNeCHzgiMEW19X4jYuzw0dZZ4rd/XCWfxDqgBqWQ7MHkQpnubtmBDVP4dmDvRr5Mzh3wDGQXgTH25CPnZJZhYo92YxYyozR5aydrSiFalL6eqhDOoLpKCTDmSMCiZX8sl+psE5etOZhZtzoJKYLoIPdFThYcKIUhu8auTvGf4TGFCmaZpW4KXfzsyX+CSvv9fnTVD/zIqc1cCMDMP4sESWA/uUkEn9WaNayzkVp54PwVvV9WeVZYlMtFTxK0rUE+0NjdRzar9d33x4uSLTAF0mj9d3GklwRh+z6g+koV+E766yXen79c6n1EydWbiShZdAdPX28PyoVW9e0X5l+3W9PlvPg7tbH9iC3EJwxPUUZBZs52sBrYp+tdc82rBTNKI0hCyp2iMte0R1d+YTM7NbR/Cm1EB7czXk25WO5xGk7ezy0fF0QO2grhkvWq4KGHVPEzdoPrF6KLydRB1bOHgs9Wngeqzz3+4tY3wJLdtkaJp1DQqM/Ytqp/DJ8yJnnosDc2yjFWUK7QcZ1Od3chs8cuK4Yhbs5ip9IUprMsOiSGGaTdF+oeoXIbAa8RGeUk7nSMOJI2to/Ar0XUPNKVe9oCt03K/YnxpOhsKsCd3hZDvJUJ7tnudvK7NLrpvxuq9bKAJuNz0AzHGaFBnGj7bcAE77Zy4EXzTY1i0uIdQsOhub0tjqLIMWgciEQwWMTonb/0HesAMloHhq0+Sk66GDeG/WHJu0RAkVXzMCBltXQTywctkCs0q+UQsel2MVfI9D7Gtf1oRGIuvKQK9U/e+UVqGLpWStNLBJ8niHCyF6XzMCW8DtaR+a4b8iAUiGys7E5z+kRHB+81HExHNIfUgDSLCzdRkU2PuTTyiH2j9wOY2K0xglKNQ/V3XOEbiCjyjWiX/mBK0tCuQiXhvhq9r5BYJ2pD9/axgeWc+1Ix4ZU0v+/xBsWxYBtAr6ZPg5fMw7fRFHRaXzfOrbECdVsh+rdPsi9dkgK/Jyg7EHGq3g6y3SOM1bs8YFadh3iFf8ulInjRZ7guTmyFfY7fM73Hcg94QJYHID5vGJL28tlxIg3aFLVcqwp/eH+yPc41VahkXZPLfl5MJGEFUxflfXekKri3cbucGERrT3atNyXS+rhYayxxQAbrE/vKD5aSaXRQbzmw5zeDKpGJsYpVj7MPuFNCzka/36YUKOVNCgHQkWgrxD5/IMQJGZ8DVQT61a3Iu+hUt+SLen2l3JGRjCZvceTQC8xh1TMkYqyBKjP/MLEnX9VP0+MlLqNlLLEPRblEak9Itsz0k6g4vohCGaZZKgF0OrOcg+/IWvEP96O9LNqrIDk5nEd8jTy0yW501ZjPK1woZHZq9pPUD/Mmgp7sJnSfR7WKnRMKXikk+xC/+Rl92AJyQIvI5iSsuVt90afnesPN3+5q+zj2dWmlZwHIG0pYFE1IEtSQI+8q7uBnRGVmSGeEqogFPpRBckDA+hlYrIAfhzcY0QeK06PcDrAOLt+1TkjShlnt9r+hg0zLc6L8DXb+XyjvkbCL0nw/jmFYI1i1bL65QqnpWXuisK7p48hSn3EYrop8GcqEdqiVnx3SEybuaLBAr/S4Pse3XluTixblac27DWwHV7mnr8MkOJ2r949a/bhXF1Gre7Vp4SX6ezMpSKkaB/Md4jqplVuwv5IP7WShC6M7N1uK+tzRTlphgbVrWT3vLjN6aK88FqrXeepr4svcsjAdON6/zw/LN+KkswPRXJNUQhQawBCMogkrrLd1VuboCPe3LDTGACzQMcQZIDFQXB+oL6y6J1CEUwaipQPTQEzSQSNMf2UYAQ=="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 773,
+   "prompt_tokens": 3267,
+   "total_tokens": 4040,
+   "completion_tokens_details": {
+    "reasoning_tokens": 476,
+    "text_tokens": 297
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3267,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/kangaroo_hop/red_lotus_contractors_holdings_pty_ltd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4764,
+ "output_tokens": 996,
+ "cost_usd": 0.0009743999999999999,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-506046\",\"previous_policy_number\":\"POL-AU-506046-PY\",\"renewal_due_date\":\"2027-09-14\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 27,600\",\"total_payable\":\"AUD 30,375\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Red Lotus Contractors Holdings Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 27,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-14\",\"expiry_date\":\"2027-10-14\"}]}",
+ "response": {
+  "id": "chatcmpl-c1aac993-d6b2-4120-b51b-531a5b1c21cf",
+  "created": 1798034725,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-506046\",\"previous_policy_number\":\"POL-AU-506046-PY\",\"renewal_due_date\":\"2027-09-14\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 27,600\",\"total_payable\":\"AUD 30,375\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Red Lotus Contractors Holdings Pty Ltd\",\"broker_name\":\"ABC Brokers\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 27,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-14\",\"expiry_date\":\"2027-10-14\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm going to write this out as a single-line JSON document for a renewal notice. The policy number is POL-AU-506046, with the previous one being POL-AU-506046-PY, and the renewal is due on 14 September 2027. The base premium comes to 27,600 and the total payable is 30,375, and I need to check whether that figure already includes the 15 processing fee.\n\nI'm checking the arithmetic: 27,600 plus the 2,760 tax plus the 15 processing fee gives 30,375, which matches the summary's total premium due. I'm now listing the remaining policy fields for the Property/Fire section, covering the insurer, insured, broker, dates, limit and deductible.\n\nI'm wrapping up the JSON for the renewal notice, so I'll put an AUD prefix on the money fields: total before tax at AUD 27,600, total payable at AUD 30,375, and GST at 10%. The document only needs to be a single line, and the sub-limits aren't in the schema, so I'll leave them out.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm going to write this out as a single-line JSON document for a renewal notice. The policy number is POL-AU-506046, with the previous one being POL-AU-506046-PY, and the renewal is due on 14 September 2027. The base premium comes to 27,600 and the total payable is 30,375, and I need to check whether that figure already includes the 15 processing fee.\n\nI'm checking the arithmetic: 27,600 plus the 2,760 tax plus the 15 processing fee gives 30,375, which matches the summary's total premium due. I'm now listing the remaining policy fields for the Property/Fire section, covering the insurer, insured, broker, dates, limit and deductible.\n\nI'm wrapping up the JSON for the renewal notice, so I'll put an AUD prefix on the money fields: total before tax at AUD 27,600, total payable at AUD 30,375, and GST at 10%. The document only needs to be a single line, and the sub-limits aren't in the schema, so I'll leave them out.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm going to write this out as a single-line JSON document for a renewal notice. The policy number is POL-AU-506046, with the previous one being POL-AU-506046-PY, and the renewal is due on 14 September 2027. The base premium comes to 27,600 and the total payable is 30,375, and I need to check whether that figure already includes the 15 processing fee.\n\nI'm checking the arithmetic: 27,600 plus the 2,760 tax plus the 15 processing fee gives 30,375, which matches the summary's total premium due. I'm now listing the remaining policy fields for the Property/Fire section, covering the insurer, insured, broker, dates, limit and deductible.\n\nI'm wrapping up the JSON for the renewal notice, so I'll put an AUD prefix on the money fields: total before tax at AUD 27,600, total payable at AUD 30,375, and GST at 10%. The document only needs to be a single line, and the sub-limits aren't in the schema, so I'll leave them out.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 996,
+   "prompt_tokens": 4764,
+   "total_tokens": 5760,
+   "completion_tokens_details": {
+    "reasoning_tokens": 647,
+    "text_tokens": 349
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4764,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/lion_rock/anchor_marine_holdings_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5816,
+ "output_tokens": 1534,
+ "cost_usd": 0.0013486,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-795024\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 37,900\",\"total_payable\":\"HKD 37,950\",\"lines\":[{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Anchor Marine Holdings Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 14,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-08-03\",\"expiry_date\":\"2027-08-03\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Anchor Marine Holdings Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"HKD\",\"premium\":\"HKD 7,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-08-03\",\"expiry_date\":\"2027-08-03\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Anchor Marine Holdings Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 11,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-08-03\",\"expiry_date\":\"2027-08-03\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Anchor Marine Holdings Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 4,900\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-08-03\",\"expiry_date\":\"2027-08-03\"}]}",
+ "response": {
+  "id": "chatcmpl-35170a0e-3ae9-45bb-8500-82e79c1b70cc",
+  "created": 1798034781,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-795024\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 37,900\",\"total_payable\":\"HKD 37,950\",\"lines\":[{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Anchor Marine Holdings Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 14,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-08-03\",\"expiry_date\":\"2027-08-03\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Anchor Marine Holdings Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"HKD\",\"premium\":\"HKD 7,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-08-03\",\"expiry_date\":\"2027-08-03\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Anchor Marine Holdings Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 11,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-08-03\",\"expiry_date\":\"2027-08-03\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Anchor Marine Holdings Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides custom software development and IT consulting services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 4,900\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-08-03\",\"expiry_date\":\"2027-08-03\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling out the key fields from this policy schedule: policy number POL-HK-795024, with no previous policy number, renewal date, or tax name or rate listed. The base premium is HKD 37,900 and the total payable is HKD 37,950. I'm also noting that the schedule lists four covers from the insurer Lion Rock Underwriters.\n\nI'm working through the remaining schedule details: the four coverage limits and their deductibles, the effective and expiry dates, and the premium for each section. I've also confirmed that the total base premium of HKD 37,900 is just the sum of the four section premiums, and that the HKD 50 document processing fee is not a tax, so premium tax stays not stated.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling out the key fields from this policy schedule: policy number POL-HK-795024, with no previous policy number, renewal date, or tax name or rate listed. The base premium is HKD 37,900 and the total payable is HKD 37,950. I'm also noting that the schedule lists four covers from the insurer Lion Rock Underwriters.\n\nI'm working through the remaining schedule details: the four coverage limits and their deductibles, the effective and expiry dates, and the premium for each section. I've also confirmed that the total base premium of HKD 37,900 is just the sum of the four section premiums, and that the HKD 50 document processing fee is not a tax, so premium tax stays not stated.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling out the key fields from this policy schedule: policy number POL-HK-795024, with no previous policy number, renewal date, or tax name or rate listed. The base premium is HKD 37,900 and the total payable is HKD 37,950. I'm also noting that the schedule lists four covers from the insurer Lion Rock Underwriters.\n\nI'm working through the remaining schedule details: the four coverage limits and their deductibles, the effective and expiry dates, and the premium for each section. I've also confirmed that the total base premium of HKD 37,900 is just the sum of the four section premiums, and that the HKD 50 document processing fee is not a tax, so premium tax stays not stated.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1534,
+   "prompt_tokens": 5816,
+   "total_tokens": 7350,
+   "completion_tokens_details": {
+    "reasoning_tokens": 597,
+    "text_tokens": 937
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5816,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

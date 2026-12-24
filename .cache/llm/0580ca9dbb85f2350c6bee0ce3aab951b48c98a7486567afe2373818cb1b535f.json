@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/evergreen_wholesale_pty_ltd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5089,
+ "output_tokens": 1236,
+ "cost_usd": 0.0011269000000000001,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-755978\",\"previous_policy_number\":\"POL-AU-755978-PY\",\"renewal_due_date\":\"2027-10-30\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"41,600\",\"total_payable\":\"45,775\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Evergreen Wholesale Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 25,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-11-29\",\"expiry_date\":\"2027-11-29\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Evergreen Wholesale Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 16,400\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-11-29\",\"expiry_date\":\"2027-11-29\"}]}",
+ "response": {
+  "id": "chatcmpl-7490e24d-f8bb-4e40-a246-4e6f75143b97",
+  "created": 1798034730,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-755978\",\"previous_policy_number\":\"POL-AU-755978-PY\",\"renewal_due_date\":\"2027-10-30\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"41,600\",\"total_payable\":\"45,775\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Evergreen Wholesale Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 25,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-11-29\",\"expiry_date\":\"2027-11-29\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Evergreen Wholesale Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 16,400\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-11-29\",\"expiry_date\":\"2027-11-29\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm checking the renewal notice's policy numbers, due date, and the GST-inclusive totals (41,600 before tax, 45,775 payable), and noting that the tax invoice matches the 45,775 figure. Next I'm going through the two cover lines, starting with the insurer on line 1.\n\nI'm going through line 1 next: the insurer, insured, broker, and country, then the product, currency, and the premium of AUD 25,200 with its tax treatment as exclusive. I'm also noting the 500,000 limit, the 10,000 deductible, and the policy dates running from 2026-11-29 to 2027-11-29, then moving on to line 2.\n\nI'm filling in the remaining line 2 fields: the deductible of AUD 2,500 and the same policy dates, with Construction as the industry label. Then I'm settling the tax fields, GST at 10%, and noting that the output should be compact single-line JSON with no markdown.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm checking the renewal notice's policy numbers, due date, and the GST-inclusive totals (41,600 before tax, 45,775 payable), and noting that the tax invoice matches the 45,775 figure. Next I'm going through the two cover lines, starting with the insurer on line 1.\n\nI'm going through line 1 next: the insurer, insured, broker, and country, then the product, currency, and the premium of AUD 25,200 with its tax treatment as exclusive. I'm also noting the 500,000 limit, the 10,000 deductible, and the policy dates running from 2026-11-29 to 2027-11-29, then moving on to line 2.\n\nI'm filling in the remaining line 2 fields: the deductible of AUD 2,500 and the same policy dates, with Construction as the industry label. Then I'm settling the tax fields, GST at 10%, and noting that the output should be compact single-line JSON with no markdown.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm checking the renewal notice's policy numbers, due date, and the GST-inclusive totals (41,600 before tax, 45,775 payable), and noting that the tax invoice matches the 45,775 figure. Next I'm going through the two cover lines, starting with the insurer on line 1.\n\nI'm going through line 1 next: the insurer, insured, broker, and country, then the product, currency, and the premium of AUD 25,200 with its tax treatment as exclusive. I'm also noting the 500,000 limit, the 10,000 deductible, and the policy dates running from 2026-11-29 to 2027-11-29, then moving on to line 2.\n\nI'm filling in the remaining line 2 fields: the deductible of AUD 2,500 and the same policy dates, with Construction as the industry label. Then I'm settling the tax fields, GST at 10%, and noting that the output should be compact single-line JSON with no markdown.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1236,
+   "prompt_tokens": 5089,
+   "total_tokens": 6325,
+   "completion_tokens_details": {
+    "reasoning_tokens": 718,
+    "text_tokens": 518
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5089,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

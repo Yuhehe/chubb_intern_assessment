@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/anchor_furniture_holdings_pty_ltd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4625,
+ "output_tokens": 1014,
+ "cost_usd": 0.0009694999999999999,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-543252\",\"previous_policy_number\":\"POL-AU-543252-PY\",\"renewal_due_date\":\"2027-08-20\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 21,200\",\"total_payable\":\"AUD 23,335\",\"lines\":[{\"insurer\":\"Opera House Mutual\",\"insured_name\":\"Anchor Furniture Holdings Pty. Ltd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 21,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-09-19\",\"expiry_date\":\"2027-09-19\"}]}",
+ "response": {
+  "id": "chatcmpl-b81e6a66-817a-4a84-b1b4-5f76079888bb",
+  "created": 1798034696,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-543252\",\"previous_policy_number\":\"POL-AU-543252-PY\",\"renewal_due_date\":\"2027-08-20\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 21,200\",\"total_payable\":\"AUD 23,335\",\"lines\":[{\"insurer\":\"Opera House Mutual\",\"insured_name\":\"Anchor Furniture Holdings Pty. Ltd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 21,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-09-19\",\"expiry_date\":\"2027-09-19\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling out the key fields from this renewal notice: the policy number POL-AU-543252 with its previous policy reference, the renewal due date of 20 August 2027, and GST at 10%. The pre-tax base premium is printed as AUD 21,200, and the total payable as AUD 23,335. I'm also checking how the currency should be recorded, since the totals field has no currency slot.\n\nI'm mapping the remaining schedule fields: one line for the Property/Fire cover, insured by Anchor Furniture Holdings with Opera House Mutual as insurer and Keystone Risk Partners as broker. The industry reads as Food Manufacturing, the cover carries AUD 21,200 premium with GST added on top, a AUD 5,000,000 limit, and a AUD 1,000 deductible, running from 2026-09-19 to 2027-09-19.\n\nI'm confirming the tax rate is GST at 10%, printed as \"GST (10%)\", and that the renewal due date is 2027-08-20. The premium of AUD 21,200 stays as it is for this one cover, and the output needs to be a single-line JSON with no markdown.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling out the key fields from this renewal notice: the policy number POL-AU-543252 with its previous policy reference, the renewal due date of 20 August 2027, and GST at 10%. The pre-tax base premium is printed as AUD 21,200, and the total payable as AUD 23,335. I'm also checking how the currency should be recorded, since the totals field has no currency slot.\n\nI'm mapping the remaining schedule fields: one line for the Property/Fire cover, insured by Anchor Furniture Holdings with Opera House Mutual as insurer and Keystone Risk Partners as broker. The industry reads as Food Manufacturing, the cover carries AUD 21,200 premium with GST added on top, a AUD 5,000,000 limit, and a AUD 1,000 deductible, running from 2026-09-19 to 2027-09-19.\n\nI'm confirming the tax rate is GST at 10%, printed as \"GST (10%)\", and that the renewal due date is 2027-08-20. The premium of AUD 21,200 stays as it is for this one cover, and the output needs to be a single-line JSON with no markdown.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling out the key fields from this renewal notice: the policy number POL-AU-543252 with its previous policy reference, the renewal due date of 20 August 2027, and GST at 10%. The pre-tax base premium is printed as AUD 21,200, and the total payable as AUD 23,335. I'm also checking how the currency should be recorded, since the totals field has no currency slot.\n\nI'm mapping the remaining schedule fields: one line for the Property/Fire cover, insured by Anchor Furniture Holdings with Opera House Mutual as insurer and Keystone Risk Partners as broker. The industry reads as Food Manufacturing, the cover carries AUD 21,200 premium with GST added on top, a AUD 5,000,000 limit, and a AUD 1,000 deductible, running from 2026-09-19 to 2027-09-19.\n\nI'm confirming the tax rate is GST at 10%, printed as \"GST (10%)\", and that the renewal due date is 2027-08-20. The premium of AUD 21,200 stays as it is for this one cover, and the output needs to be a single-line JSON with no markdown.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1014,
+   "prompt_tokens": 4625,
+   "total_tokens": 5639,
+   "completion_tokens_details": {
+    "reasoning_tokens": 659,
+    "text_tokens": 355
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4625,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

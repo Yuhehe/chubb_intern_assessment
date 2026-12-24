@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/bright_meal_pty_ltd_renewal_notice.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5190,
+ "output_tokens": 1321,
+ "cost_usd": 0.0011795,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-449063\",\"previous_policy_number\":\"POL-AU-449063-PY\",\"renewal_due_date\":\"2027-07-20\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 29,300\",\"total_payable\":\"AUD 32,245\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Bright Meal Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-08-19\",\"expiry_date\":\"2027-08-19\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Bright Meal Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 11,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-08-19\",\"expiry_date\":\"2027-08-19\"}]}",
+ "response": {
+  "id": "chatcmpl-c358feef-f9bd-4862-a086-19a7b11ec83d",
+  "created": 1798034696,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-449063\",\"previous_policy_number\":\"POL-AU-449063-PY\",\"renewal_due_date\":\"2027-07-20\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 29,300\",\"total_payable\":\"AUD 32,245\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Bright Meal Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-08-19\",\"expiry_date\":\"2027-08-19\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Bright Meal Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"runs a chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 11,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-08-19\",\"expiry_date\":\"2027-08-19\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm building the JSON output as a single line for a renewal notice, with the policy and previous policy numbers, the renewal due date of 2027-07-20, and GST at 10%. The base premium is printed as AUD 29,300 and the total due as AUD 32,245, so I'll use the printed total.\n\nI'm settling the remaining fields: the insurer is Outback Trail Underwriters, the broker is Trident Broking, and the insured is Bright Meal Pty Ltd, a retailer in AU. The two lines are Property / Fire at AUD 17,600 and Business Interruption at AUD 11,700, both premiums exclusive of GST.\n\nI'm filling in the rest of the fields: the sum insured is AUD 5,000,000 on the first line and AUD 5,000,000 on the second, with the deductible at AUD 2,500 on each, and the policy runs from 2026-08-19 to 2027-08-19 in AUD. Both lines fall under Retail Trade, and I'll put the renewal due date and the GST-exclusive base premium of AUD 29,300 at 10% into the output, which is a single line of JSON with no markdown.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm building the JSON output as a single line for a renewal notice, with the policy and previous policy numbers, the renewal due date of 2027-07-20, and GST at 10%. The base premium is printed as AUD 29,300 and the total due as AUD 32,245, so I'll use the printed total.\n\nI'm settling the remaining fields: the insurer is Outback Trail Underwriters, the broker is Trident Broking, and the insured is Bright Meal Pty Ltd, a retailer in AU. The two lines are Property / Fire at AUD 17,600 and Business Interruption at AUD 11,700, both premiums exclusive of GST.\n\nI'm filling in the rest of the fields: the sum insured is AUD 5,000,000 on the first line and AUD 5,000,000 on the second, with the deductible at AUD 2,500 on each, and the policy runs from 2026-08-19 to 2027-08-19 in AUD. Both lines fall under Retail Trade, and I'll put the renewal due date and the GST-exclusive base premium of AUD 29,300 at 10% into the output, which is a single line of JSON with no markdown.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm building the JSON output as a single line for a renewal notice, with the policy and previous policy numbers, the renewal due date of 2027-07-20, and GST at 10%. The base premium is printed as AUD 29,300 and the total due as AUD 32,245, so I'll use the printed total.\n\nI'm settling the remaining fields: the insurer is Outback Trail Underwriters, the broker is Trident Broking, and the insured is Bright Meal Pty Ltd, a retailer in AU. The two lines are Property / Fire at AUD 17,600 and Business Interruption at AUD 11,700, both premiums exclusive of GST.\n\nI'm filling in the rest of the fields: the sum insured is AUD 5,000,000 on the first line and AUD 5,000,000 on the second, with the deductible at AUD 2,500 on each, and the policy runs from 2026-08-19 to 2027-08-19 in AUD. Both lines fall under Retail Trade, and I'll put the renewal due date and the GST-exclusive base premium of AUD 29,300 at 10% into the output, which is a single line of JSON with no markdown.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1321,
+   "prompt_tokens": 5190,
+   "total_tokens": 6511,
+   "completion_tokens_details": {
+    "reasoning_tokens": 789,
+    "text_tokens": 532
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5190,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

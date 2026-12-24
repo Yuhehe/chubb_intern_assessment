@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/silver_moon_foods_holdings_pty_ltd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5191,
+ "output_tokens": 1459,
+ "cost_usd": 0.0012485999999999999,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-216760\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 32,300\",\"total_payable\":\"AUD 35,545\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Silver Moon Foods Holdings Pty. Ltd.\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 12,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Silver Moon Foods Holdings Pty. Ltd.\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 11,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Silver Moon Foods Holdings Pty. Ltd.\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 7,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"}]}",
+ "response": {
+  "id": "chatcmpl-7a7ea5e2-1a8a-4d60-9fdb-15e6e6f326d0",
+  "created": 1798034733,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-216760\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 32,300\",\"total_payable\":\"AUD 35,545\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Silver Moon Foods Holdings Pty. Ltd.\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 12,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Silver Moon Foods Holdings Pty. Ltd.\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 11,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Silver Moon Foods Holdings Pty. Ltd.\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 7,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields from this policy schedule: the policy number POL-AU-216760, GST at 10%, and a total before tax of AUD 32,300 with a total payable of AUD 35,545. There's no previous policy number or renewal due date stated, so those stay blank, and I'll keep the currency exactly as printed.\n\nI'm going through the remaining schedule details: the insurer, insured, broker, and country, plus the cover names as printed in the Class of Business, so I'll use \"Property / Fire,\" \"Workmen's Compensation,\" and \"Public Liability.\" Premiums are in AUD and GST is added after the premium total, so I'm treating the amounts as tax-exclusive, and the total sum insured is AUD 1,000,000.\n\nI'm filling in the limits and deductibles for each cover, the effective and expiry dates, and the tax rate and name, and I'm setting the industry text to the business the insured actually runs.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields from this policy schedule: the policy number POL-AU-216760, GST at 10%, and a total before tax of AUD 32,300 with a total payable of AUD 35,545. There's no previous policy number or renewal due date stated, so those stay blank, and I'll keep the currency exactly as printed.\n\nI'm going through the remaining schedule details: the insurer, insured, broker, and country, plus the cover names as printed in the Class of Business, so I'll use \"Property / Fire,\" \"Workmen's Compensation,\" and \"Public Liability.\" Premiums are in AUD and GST is added after the premium total, so I'm treating the amounts as tax-exclusive, and the total sum insured is AUD 1,000,000.\n\nI'm filling in the limits and deductibles for each cover, the effective and expiry dates, and the tax rate and name, and I'm setting the industry text to the business the insured actually runs.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields from this policy schedule: the policy number POL-AU-216760, GST at 10%, and a total before tax of AUD 32,300 with a total payable of AUD 35,545. There's no previous policy number or renewal due date stated, so those stay blank, and I'll keep the currency exactly as printed.\n\nI'm going through the remaining schedule details: the insurer, insured, broker, and country, plus the cover names as printed in the Class of Business, so I'll use \"Property / Fire,\" \"Workmen's Compensation,\" and \"Public Liability.\" Premiums are in AUD and GST is added after the premium total, so I'm treating the amounts as tax-exclusive, and the total sum insured is AUD 1,000,000.\n\nI'm filling in the limits and deductibles for each cover, the effective and expiry dates, and the tax rate and name, and I'm setting the industry text to the business the insured actually runs.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1459,
+   "prompt_tokens": 5191,
+   "total_tokens": 6650,
+   "completion_tokens_details": {
+    "reasoning_tokens": 716,
+    "text_tokens": 743
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5191,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

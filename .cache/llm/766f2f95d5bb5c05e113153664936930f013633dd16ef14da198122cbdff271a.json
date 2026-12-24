@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/barrier_reef/cascade_sons_pty_ltd_quotation.png",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3231,
+ "output_tokens": 869,
+ "cost_usd": 0.0007576,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"BARRIER REEF MUTUAL ASSURANCE\",\"insured_name\":\"Cascade & Sons Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"~ AUD 12,600\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD500,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"21/08/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-f33eb840-a3ef-43eb-bc12-c491cbb41fd2",
+  "created": 1798034709,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"BARRIER REEF MUTUAL ASSURANCE\",\"insured_name\":\"Cascade & Sons Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"~ AUD 12,600\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD500,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"21/08/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm checking the quote details: the insured is Cascade & Sons Pty Ltd under Business Interruption, a food producer and packager for retail chains in Australia. I'm settling on the industry label, and Food Manufacturing fits better than Food & Beverage Service since the business produces and packages rather than serves.\n\nI'm settling the premium as printed, keeping the tilde since it's shown and I shouldn't guess past it. The limit is AUD500,000, the deductible AUD 5,000, and the start date 21/08/2026, with no expiry or tax figures given, so those stay empty. The insurer is also the sender, so there's no broker to record.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm checking the quote details: the insured is Cascade & Sons Pty Ltd under Business Interruption, a food producer and packager for retail chains in Australia. I'm settling on the industry label, and Food Manufacturing fits better than Food & Beverage Service since the business produces and packages rather than serves.\n\nI'm settling the premium as printed, keeping the tilde since it's shown and I shouldn't guess past it. The limit is AUD500,000, the deductible AUD 5,000, and the start date 21/08/2026, with no expiry or tax figures given, so those stay empty. The insurer is also the sender, so there's no broker to record.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm checking the quote details: the insured is Cascade & Sons Pty Ltd under Business Interruption, a food producer and packager for retail chains in Australia. I'm settling on the industry label, and Food Manufacturing fits better than Food & Beverage Service since the business produces and packages rather than serves.\n\nI'm settling the premium as printed, keeping the tilde since it's shown and I shouldn't guess past it. The limit is AUD500,000, the deductible AUD 5,000, and the start date 21/08/2026, with no expiry or tax figures given, so those stay empty. The insurer is also the sender, so there's no broker to record.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 869,
+   "prompt_tokens": 3231,
+   "total_tokens": 4100,
+   "completion_tokens_details": {
+    "reasoning_tokens": 589,
+    "text_tokens": 280
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3231,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

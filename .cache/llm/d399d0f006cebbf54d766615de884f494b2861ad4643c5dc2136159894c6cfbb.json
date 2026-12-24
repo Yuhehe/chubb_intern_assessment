@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/silver_partners_pty_ltd_quotation.jpg",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3159,
+ "output_tokens": 856,
+ "cost_usd": 0.0007439,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"AUD 5,200\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver & Partners Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 5,200\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"09 Jul 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-766f5edf-37ab-4bfc-9402-4a0bbf45a7f5",
+  "created": 1798034709,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"AUD 5,200\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver & Partners Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 5,200\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"09 Jul 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm filling in the fields for this single-line quote: the insurer is Outback Trail Underwriters, the insured is Silver & Partners Pty Ltd with no broker stated, and it's an Australian retail trading business under the Retail Trade label. The product is burglary cover in AUD, with an annual premium of AUD 5,200 and no premium tax mentioned.\n\nI'm settling on the premium fields: AUD 5,200 goes in as the total before tax since it's the only premium figure printed, while total payable stays blank because the document doesn't label a total to pay. Tax name and rate are left empty, and the limit, deductible and effective date are filled in, with expiry and renewal left open.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm filling in the fields for this single-line quote: the insurer is Outback Trail Underwriters, the insured is Silver & Partners Pty Ltd with no broker stated, and it's an Australian retail trading business under the Retail Trade label. The product is burglary cover in AUD, with an annual premium of AUD 5,200 and no premium tax mentioned.\n\nI'm settling on the premium fields: AUD 5,200 goes in as the total before tax since it's the only premium figure printed, while total payable stays blank because the document doesn't label a total to pay. Tax name and rate are left empty, and the limit, deductible and effective date are filled in, with expiry and renewal left open.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm filling in the fields for this single-line quote: the insurer is Outback Trail Underwriters, the insured is Silver & Partners Pty Ltd with no broker stated, and it's an Australian retail trading business under the Retail Trade label. The product is burglary cover in AUD, with an annual premium of AUD 5,200 and no premium tax mentioned.\n\nI'm settling on the premium fields: AUD 5,200 goes in as the total before tax since it's the only premium figure printed, while total payable stays blank because the document doesn't label a total to pay. Tax name and rate are left empty, and the limit, deductible and effective date are filled in, with expiry and renewal left open.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 856,
+   "prompt_tokens": 3159,
+   "total_tokens": 4015,
+   "completion_tokens_details": {
+    "reasoning_tokens": 583,
+    "text_tokens": 273
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3159,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

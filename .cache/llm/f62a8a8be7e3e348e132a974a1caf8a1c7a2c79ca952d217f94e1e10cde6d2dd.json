@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/lion_rock/lucky_packaging_company_limited_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5235,
+ "output_tokens": 1353,
+ "cost_usd": 0.0012000000000000001,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-514351\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 37,300\",\"total_payable\":\"HKD 37,350\",\"lines\":[{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Lucky Packaging Co. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 18,000\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-11-09\",\"expiry_date\":\"2027-11-09\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Lucky Packaging Co. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 12,300\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-09\",\"expiry_date\":\"2027-11-09\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Lucky Packaging Co. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 7,000\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-09\",\"expiry_date\":\"2027-11-09\"}]}",
+ "response": {
+  "id": "chatcmpl-568f3bb8-7b49-45ae-9122-34e9def09206",
+  "created": 1798034783,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-514351\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 37,300\",\"total_payable\":\"HKD 37,350\",\"lines\":[{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Lucky Packaging Co. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 18,000\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-11-09\",\"expiry_date\":\"2027-11-09\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Lucky Packaging Co. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 12,300\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-09\",\"expiry_date\":\"2027-11-09\"},{\"insurer\":\"Lion Rock Underwriters\",\"insured_name\":\"Lucky Packaging Co. Ltd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"HK\",\"industry_text\":\"runs a network of private medical clinics\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 7,000\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 2,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-09\",\"expiry_date\":\"2027-11-09\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields from the policy schedule: policy number POL-HK-514351, with no previous policy number or renewal date listed and no tax stated. The base premium is HKD 37,300 and the total due is HKD 37,350, which I'm checking against the processing fee on the debit note.\n\nI'm settling the total as printed, \"HKD 37,350\", and the pre-tax total as \"HKD 37,300\". Next I'm filling in the three cover lines: premiums of HKD 18,000, 12,300 and 7,000, limits of HKD 1,000,000, 5,000,000 and 2,000,000, and deductibles of HKD 10,000, 5,000 and 5,000. Tax is marked as not stated, and the policy runs from 2026-11-09 to 2027-11-09. Then I'll write the result as a single line of JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields from the policy schedule: policy number POL-HK-514351, with no previous policy number or renewal date listed and no tax stated. The base premium is HKD 37,300 and the total due is HKD 37,350, which I'm checking against the processing fee on the debit note.\n\nI'm settling the total as printed, \"HKD 37,350\", and the pre-tax total as \"HKD 37,300\". Next I'm filling in the three cover lines: premiums of HKD 18,000, 12,300 and 7,000, limits of HKD 1,000,000, 5,000,000 and 2,000,000, and deductibles of HKD 10,000, 5,000 and 5,000. Tax is marked as not stated, and the policy runs from 2026-11-09 to 2027-11-09. Then I'll write the result as a single line of JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields from the policy schedule: policy number POL-HK-514351, with no previous policy number or renewal date listed and no tax stated. The base premium is HKD 37,300 and the total due is HKD 37,350, which I'm checking against the processing fee on the debit note.\n\nI'm settling the total as printed, \"HKD 37,350\", and the pre-tax total as \"HKD 37,300\". Next I'm filling in the three cover lines: premiums of HKD 18,000, 12,300 and 7,000, limits of HKD 1,000,000, 5,000,000 and 2,000,000, and deductibles of HKD 10,000, 5,000 and 5,000. Tax is marked as not stated, and the policy runs from 2026-11-09 to 2027-11-09. Then I'll write the result as a single line of JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1353,
+   "prompt_tokens": 5235,
+   "total_tokens": 6588,
+   "completion_tokens_details": {
+    "reasoning_tokens": 639,
+    "text_tokens": 714
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5235,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/victoria_harbour/landmark_logistics_holdings_ltd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5083,
+ "output_tokens": 1424,
+ "cost_usd": 0.0012203,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-634859\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 34,900\",\"total_payable\":\"HKD 34,950\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Landmark Logistics Holdings Limited\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 19,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-11-20\",\"expiry_date\":\"2027-11-20\"},{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Landmark Logistics Holdings Limited\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 15,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-11-20\",\"expiry_date\":\"2027-11-20\"}]}",
+ "response": {
+  "id": "chatcmpl-b9245517-6962-4284-9b18-79256228178e",
+  "created": 1798034803,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-634859\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 34,900\",\"total_payable\":\"HKD 34,950\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Landmark Logistics Holdings Limited\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 19,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-11-20\",\"expiry_date\":\"2027-11-20\"},{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Landmark Logistics Holdings Limited\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"HKD\",\"premium\":\"HKD 15,100\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 10,000\",\"effective_date\":\"2026-11-20\",\"expiry_date\":\"2027-11-20\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the policy number POL-HK-634859 and leaving the previous policy number, renewal date, and tax fields blank since none are stated. The base premium reads HKD 34,900, and the total payable is 34,950, which matches the Total Premium Due even though the debit note leaves off the currency.\n\nI'm settling on the total as HKD 34,950 and moving on to the two covers. For line one I'm noting the insurer, insured, broker, and the Mong Kok address, plus the restaurant business and the Property / Fire cover at HKD 19,800 with its limit of HKD 500,000, with no premium tax stated.\n\nI'm filling in the second cover as Workmen's Compensation at HKD 15,100 with a HKD 5,000,000 limit and HKD 10,000 deductible, and the dates from the first cover apply to both. The debit note's extra HKD 50 is a document processing fee rather than a tax, so the premium tax stays not stated, and the country is HK with the restaurant label.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the policy number POL-HK-634859 and leaving the previous policy number, renewal date, and tax fields blank since none are stated. The base premium reads HKD 34,900, and the total payable is 34,950, which matches the Total Premium Due even though the debit note leaves off the currency.\n\nI'm settling on the total as HKD 34,950 and moving on to the two covers. For line one I'm noting the insurer, insured, broker, and the Mong Kok address, plus the restaurant business and the Property / Fire cover at HKD 19,800 with its limit of HKD 500,000, with no premium tax stated.\n\nI'm filling in the second cover as Workmen's Compensation at HKD 15,100 with a HKD 5,000,000 limit and HKD 10,000 deductible, and the dates from the first cover apply to both. The debit note's extra HKD 50 is a document processing fee rather than a tax, so the premium tax stays not stated, and the country is HK with the restaurant label.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the policy number POL-HK-634859 and leaving the previous policy number, renewal date, and tax fields blank since none are stated. The base premium reads HKD 34,900, and the total payable is 34,950, which matches the Total Premium Due even though the debit note leaves off the currency.\n\nI'm settling on the total as HKD 34,950 and moving on to the two covers. For line one I'm noting the insurer, insured, broker, and the Mong Kok address, plus the restaurant business and the Property / Fire cover at HKD 19,800 with its limit of HKD 500,000, with no premium tax stated.\n\nI'm filling in the second cover as Workmen's Compensation at HKD 15,100 with a HKD 5,000,000 limit and HKD 10,000 deductible, and the dates from the first cover apply to both. The debit note's extra HKD 50 is a document processing fee rather than a tax, so the premium tax stays not stated, and the country is HK with the restaurant label.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1424,
+   "prompt_tokens": 5083,
+   "total_tokens": 6507,
+   "completion_tokens_details": {
+    "reasoning_tokens": 889,
+    "text_tokens": 535
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5083,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

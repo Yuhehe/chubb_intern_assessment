@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/egg_tart/silver_moon_produce_company_limited_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5085,
+ "output_tokens": 1249,
+ "cost_usd": 0.001133,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-137645\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 32,200\",\"total_payable\":\"HKD 32,250\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Silver Moon Produce Co. Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 23,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"},{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Silver Moon Produce Co. Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"HKD\",\"premium\":\"HKD 8,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"}]}",
+ "response": {
+  "id": "chatcmpl-d5124b95-5ff9-470c-8ecc-bae980ad7d44",
+  "created": 1798034777,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-137645\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 32,200\",\"total_payable\":\"HKD 32,250\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Silver Moon Produce Co. Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 23,400\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"},{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Silver Moon Produce Co. Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"HKD\",\"premium\":\"HKD 8,800\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-11-05\",\"expiry_date\":\"2027-11-05\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm checking the policy schedule: policy number POL-HK-137645, with no previous policy, renewal date or tax details stated. The total base premium before tax is HKD 32,200, and the total payable comes to HKD 32,250.\n\nNow I'm filling in the remaining fields: the insurer, insured, broker and country, and settling on the industry as food manufacturing. The line is property and fire at HKD 23,400 with a HKD 500,000 limit and a HKD 5,000 deductible, running from 5 November 2026 to 5 November 2027.\n\nI'm moving on to the second line, Public Liability, with a premium of HKD 8,800, a limit of HKD 1,000,000 and a deductible of HKD 1,000, on the same dates. I'm treating the processing fee as not a tax, so the premium tax stays unstated.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm checking the policy schedule: policy number POL-HK-137645, with no previous policy, renewal date or tax details stated. The total base premium before tax is HKD 32,200, and the total payable comes to HKD 32,250.\n\nNow I'm filling in the remaining fields: the insurer, insured, broker and country, and settling on the industry as food manufacturing. The line is property and fire at HKD 23,400 with a HKD 500,000 limit and a HKD 5,000 deductible, running from 5 November 2026 to 5 November 2027.\n\nI'm moving on to the second line, Public Liability, with a premium of HKD 8,800, a limit of HKD 1,000,000 and a deductible of HKD 1,000, on the same dates. I'm treating the processing fee as not a tax, so the premium tax stays unstated.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm checking the policy schedule: policy number POL-HK-137645, with no previous policy, renewal date or tax details stated. The total base premium before tax is HKD 32,200, and the total payable comes to HKD 32,250.\n\nNow I'm filling in the remaining fields: the insurer, insured, broker and country, and settling on the industry as food manufacturing. The line is property and fire at HKD 23,400 with a HKD 500,000 limit and a HKD 5,000 deductible, running from 5 November 2026 to 5 November 2027.\n\nI'm moving on to the second line, Public Liability, with a premium of HKD 8,800, a limit of HKD 1,000,000 and a deductible of HKD 1,000, on the same dates. I'm treating the processing fee as not a tax, so the premium tax stays unstated.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1249,
+   "prompt_tokens": 5085,
+   "total_tokens": 6334,
+   "completion_tokens_details": {
+    "reasoning_tokens": 728,
+    "text_tokens": 521
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5085,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

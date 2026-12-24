@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/boomerang_insurance/eastern_partners_holdings_pty_ltd_quotation.xlsx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2860,
+ "output_tokens": 963,
+ "cost_usd": 0.0007675,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Eastern & Partners Holdings Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 11,800\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-29\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-e9836533-55c2-4ffb-9f2a-17ec306f7659",
+  "created": 1798034715,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Eastern & Partners Holdings Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 11,800\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-05-29\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm working through the form fields for this single quote: no policy number, previous policy number, renewal date, or tax details are stated. For total before tax, I'm checking whether the AUD 11,800 annual premium counts as the printed total, since it's the only premium and it's labeled as such.\n\nI'm still weighing whether the AUD 11,800 annual premium should go in the total-before-tax field, since it's labeled as a premium rather than a printed total and no tax is stated. The schema suggests filling that field only when a total is labeled, so I'm leaning toward leaving it empty and recording the insurer, insured, country, industry, product line, and currency for this line.\n\nI'm settling the premium and limit fields now: the premium goes in as printed, \"AUD 11,800\", with its currency, and the premium tax is marked not stated. The limit is AUD 1,000,000, the deductible AUD 10,000, the effective date 2026-05-29, and the expiry date stays empty since none is given.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm working through the form fields for this single quote: no policy number, previous policy number, renewal date, or tax details are stated. For total before tax, I'm checking whether the AUD 11,800 annual premium counts as the printed total, since it's the only premium and it's labeled as such.\n\nI'm still weighing whether the AUD 11,800 annual premium should go in the total-before-tax field, since it's labeled as a premium rather than a printed total and no tax is stated. The schema suggests filling that field only when a total is labeled, so I'm leaning toward leaving it empty and recording the insurer, insured, country, industry, product line, and currency for this line.\n\nI'm settling the premium and limit fields now: the premium goes in as printed, \"AUD 11,800\", with its currency, and the premium tax is marked not stated. The limit is AUD 1,000,000, the deductible AUD 10,000, the effective date 2026-05-29, and the expiry date stays empty since none is given.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm working through the form fields for this single quote: no policy number, previous policy number, renewal date, or tax details are stated. For total before tax, I'm checking whether the AUD 11,800 annual premium counts as the printed total, since it's the only premium and it's labeled as such.\n\nI'm still weighing whether the AUD 11,800 annual premium should go in the total-before-tax field, since it's labeled as a premium rather than a printed total and no tax is stated. The schema suggests filling that field only when a total is labeled, so I'm leaning toward leaving it empty and recording the insurer, insured, country, industry, product line, and currency for this line.\n\nI'm settling the premium and limit fields now: the premium goes in as printed, \"AUD 11,800\", with its currency, and the premium tax is marked not stated. The limit is AUD 1,000,000, the deductible AUD 10,000, the effective date 2026-05-29, and the expiry date stays empty since none is given.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 963,
+   "prompt_tokens": 2860,
+   "total_tokens": 3823,
+   "completion_tokens_details": {
+    "reasoning_tokens": 674,
+    "text_tokens": 289
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2860,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

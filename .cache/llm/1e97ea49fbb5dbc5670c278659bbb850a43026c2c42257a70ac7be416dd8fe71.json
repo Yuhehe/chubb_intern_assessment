@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/durian_shield/ironbark_textiles_holdings_sdn_bhd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5366,
+ "output_tokens": 1517,
+ "cost_usd": 0.0012951,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-231976\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 40,700\",\"total_payable\":\"MYR 43,152\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 16,900\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-05-30\",\"expiry_date\":\"2027-05-30\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 16,200\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-05-30\",\"expiry_date\":\"2027-05-30\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"MYR 7,600\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-05-30\",\"expiry_date\":\"2027-05-30\"}]}",
+ "response": {
+  "id": "chatcmpl-83056caa-0318-4446-9584-89745e67435f",
+  "created": 1798034809,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-231976\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 40,700\",\"total_payable\":\"MYR 43,152\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 16,900\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-05-30\",\"expiry_date\":\"2027-05-30\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"MYR\",\"premium\":\"MYR 16,200\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-05-30\",\"expiry_date\":\"2027-05-30\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Ironbark Textiles Holdings Sdn. Bhd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"MYR 7,600\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-05-30\",\"expiry_date\":\"2027-05-30\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm putting together a single-line JSON record for a policy schedule. The policy number is POL-MY-231976, the tax is SST at 6%, and the totals are MYR 40,700 before tax and MYR 43,152 payable. The previous policy number and renewal date are left blank, and I'm listing the three covers with the insurer, Durian Shield Insur.\n\nI'm filling in the rest of the record: the insured, broker and industry details, the cover as \"Property / Fire\" with a premium of MYR 16,900, the SST treated as added on top of the base premium, and the MYR 1,000,000 limit with a MYR 10,000 deductible running from 2026-05-30 to 2027-05-30. Next I'm starting on the workmen's compensation cover's limit, deductible and premium.\n\nI'm noting the Workmen's Compensation cover's limit, deductible and premium, along with the Burglary cover's limit, premium and deductible. Next I'm checking the product line for those two covers, and confirming the country and currency fields as MY and MYR before settling the key order for the single-line output.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm putting together a single-line JSON record for a policy schedule. The policy number is POL-MY-231976, the tax is SST at 6%, and the totals are MYR 40,700 before tax and MYR 43,152 payable. The previous policy number and renewal date are left blank, and I'm listing the three covers with the insurer, Durian Shield Insur.\n\nI'm filling in the rest of the record: the insured, broker and industry details, the cover as \"Property / Fire\" with a premium of MYR 16,900, the SST treated as added on top of the base premium, and the MYR 1,000,000 limit with a MYR 10,000 deductible running from 2026-05-30 to 2027-05-30. Next I'm starting on the workmen's compensation cover's limit, deductible and premium.\n\nI'm noting the Workmen's Compensation cover's limit, deductible and premium, along with the Burglary cover's limit, premium and deductible. Next I'm checking the product line for those two covers, and confirming the country and currency fields as MY and MYR before settling the key order for the single-line output.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm putting together a single-line JSON record for a policy schedule. The policy number is POL-MY-231976, the tax is SST at 6%, and the totals are MYR 40,700 before tax and MYR 43,152 payable. The previous policy number and renewal date are left blank, and I'm listing the three covers with the insurer, Durian Shield Insur.\n\nI'm filling in the rest of the record: the insured, broker and industry details, the cover as \"Property / Fire\" with a premium of MYR 16,900, the SST treated as added on top of the base premium, and the MYR 1,000,000 limit with a MYR 10,000 deductible running from 2026-05-30 to 2027-05-30. Next I'm starting on the workmen's compensation cover's limit, deductible and premium.\n\nI'm noting the Workmen's Compensation cover's limit, deductible and premium, along with the Burglary cover's limit, premium and deductible. Next I'm checking the product line for those two covers, and confirming the country and currency fields as MY and MYR before settling the key order for the single-line output.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1517,
+   "prompt_tokens": 5366,
+   "total_tokens": 6883,
+   "completion_tokens_details": {
+    "reasoning_tokens": 703,
+    "text_tokens": 814
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5366,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

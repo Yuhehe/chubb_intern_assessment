@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/victory_contractors_holdings_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5144,
+ "output_tokens": 1180,
+ "cost_usd": 0.0011044,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-579400\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"25,100\",\"total_payable\":\"27,625\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Victory Contractors Holdings Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-08-23\",\"expiry_date\":\"2027-08-23\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Victory Contractors Holdings Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 7,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-08-23\",\"expiry_date\":\"2027-08-23\"}]}",
+ "response": {
+  "id": "chatcmpl-9b857d1a-eadc-4b6a-844b-586e388181a8",
+  "created": 1798034737,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-579400\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"25,100\",\"total_payable\":\"27,625\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Victory Contractors Holdings Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,900\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-08-23\",\"expiry_date\":\"2027-08-23\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Victory Contractors Holdings Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 7,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-08-23\",\"expiry_date\":\"2027-08-23\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm checking the policy schedule fields: policy number POL-AU-579400, no previous policy or renewal date listed, GST at 10%, a base premium of 25,100, and a total payable of 27,625. The arithmetic adds up: 25,100 plus 2,510 GST is 27,610, plus a 15 document processing fee gives 27,625, which matches the printed total.\n\nI'm filling in the rest of the schedule: two lines for Koala Comfort Insurance, insured Victory Contractors Holdings, broker Meridian Risk Solutions, with the industry as Food Manufacturing and the cover named \"Property / Fire\" plus \"Burglary\". The premiums of 17,900 and 7,200 sit before GST, which is applied on top, and the limits, deductibles, dates and AUD currency are all set, so I'm writing the single-line JSON now.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm checking the policy schedule fields: policy number POL-AU-579400, no previous policy or renewal date listed, GST at 10%, a base premium of 25,100, and a total payable of 27,625. The arithmetic adds up: 25,100 plus 2,510 GST is 27,610, plus a 15 document processing fee gives 27,625, which matches the printed total.\n\nI'm filling in the rest of the schedule: two lines for Koala Comfort Insurance, insured Victory Contractors Holdings, broker Meridian Risk Solutions, with the industry as Food Manufacturing and the cover named \"Property / Fire\" plus \"Burglary\". The premiums of 17,900 and 7,200 sit before GST, which is applied on top, and the limits, deductibles, dates and AUD currency are all set, so I'm writing the single-line JSON now.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm checking the policy schedule fields: policy number POL-AU-579400, no previous policy or renewal date listed, GST at 10%, a base premium of 25,100, and a total payable of 27,625. The arithmetic adds up: 25,100 plus 2,510 GST is 27,610, plus a 15 document processing fee gives 27,625, which matches the printed total.\n\nI'm filling in the rest of the schedule: two lines for Koala Comfort Insurance, insured Victory Contractors Holdings, broker Meridian Risk Solutions, with the industry as Food Manufacturing and the cover named \"Property / Fire\" plus \"Burglary\". The premiums of 17,900 and 7,200 sit before GST, which is applied on top, and the limits, deductibles, dates and AUD currency are all set, so I'm writing the single-line JSON now.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1180,
+   "prompt_tokens": 5144,
+   "total_tokens": 6324,
+   "completion_tokens_details": {
+    "reasoning_tokens": 657,
+    "text_tokens": 523
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5144,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

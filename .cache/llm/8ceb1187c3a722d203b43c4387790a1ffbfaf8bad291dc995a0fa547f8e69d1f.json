@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/pacific_hardware_holdings_pty_ltd_quotation.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5283,
+ "output_tokens": 647,
+ "cost_usd": 0.0008518,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"KOALA COMFORT INSURANCE\",\"insured_name\":\"Pacific Hardware Holdings Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 11,400\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"17/06/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-01ca854b-4b57-446d-a018-6c2ea1920054",
+  "created": 1798034712,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"KOALA COMFORT INSURANCE\",\"insured_name\":\"Pacific Hardware Holdings Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 11,400\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"17/06/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reading the quote from Koala Comfort Insurance for Pacific Hardware Holdings Pty Ltd, a healthcare services business, covering Public Liability in Australia. The annual premium is AUD 11,400 with the limit set at AUD1,000,000, and the deductible is still coming into view.\n\nI'm filling in the remaining fields: the effective date is 17/06/2026, the expiry, broker, policy and tax fields are empty, and the total payable stays blank since only one premium is printed. I'll copy the insured name exactly as printed and set the industry label to Healthcare Services, with currency AUD, and output a single line of JSON with no markdown.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reading the quote from Koala Comfort Insurance for Pacific Hardware Holdings Pty Ltd, a healthcare services business, covering Public Liability in Australia. The annual premium is AUD 11,400 with the limit set at AUD1,000,000, and the deductible is still coming into view.\n\nI'm filling in the remaining fields: the effective date is 17/06/2026, the expiry, broker, policy and tax fields are empty, and the total payable stays blank since only one premium is printed. I'll copy the insured name exactly as printed and set the industry label to Healthcare Services, with currency AUD, and output a single line of JSON with no markdown.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reading the quote from Koala Comfort Insurance for Pacific Hardware Holdings Pty Ltd, a healthcare services business, covering Public Liability in Australia. The annual premium is AUD 11,400 with the limit set at AUD1,000,000, and the deductible is still coming into view.\n\nI'm filling in the remaining fields: the effective date is 17/06/2026, the expiry, broker, policy and tax fields are empty, and the total payable stays blank since only one premium is printed. I'll copy the insured name exactly as printed and set the industry label to Healthcare Services, with currency AUD, and output a single line of JSON with no markdown.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 647,
+   "prompt_tokens": 5283,
+   "total_tokens": 5930,
+   "completion_tokens_details": {
+    "reasoning_tokens": 370,
+    "text_tokens": 277
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5283,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

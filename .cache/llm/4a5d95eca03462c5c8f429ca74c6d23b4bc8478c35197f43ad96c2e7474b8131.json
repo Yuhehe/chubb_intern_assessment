@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/victoria_harbour/eastern_industries_ltd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4468,
+ "output_tokens": 905,
+ "cost_usd": 0.0008993,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-333697\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 17,000\",\"total_payable\":\"HKD 17,050\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Eastern Industries Limited\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 17,000\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-12-18\",\"expiry_date\":\"2027-12-18\"}]}",
+ "response": {
+  "id": "chatcmpl-33078cca-f4d0-4b70-a9dc-2b18d3a7920e",
+  "created": 1798034798,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-333697\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 17,000\",\"total_payable\":\"HKD 17,050\",\"lines\":[{\"insurer\":\"Victoria Harbour Mutual\",\"insured_name\":\"Eastern Industries Limited\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 17,000\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-12-18\",\"expiry_date\":\"2027-12-18\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the policy number POL-HK-333697 and noting that the previous policy, renewal date, and tax name and rate aren't stated. The base premium total is HKD 17,000, and the amount payable is HKD 17,050, which I see includes a processing fee rather than tax.\n\nI'm settling the cover's product wording, and I'm going with \"Buildings, contents and stock against fire and allied perils\" as the name. The premium is HKD 17,000, the deductible is HKD 5,000, and the sum insured is HKD 5,000,000. Since no tax is stated and only a processing fee appears, premium tax is \"not_stated\". The period runs from 2026-12-18 to 2027-12-18, and I'll write the single-line JSON in schema order.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the policy number POL-HK-333697 and noting that the previous policy, renewal date, and tax name and rate aren't stated. The base premium total is HKD 17,000, and the amount payable is HKD 17,050, which I see includes a processing fee rather than tax.\n\nI'm settling the cover's product wording, and I'm going with \"Buildings, contents and stock against fire and allied perils\" as the name. The premium is HKD 17,000, the deductible is HKD 5,000, and the sum insured is HKD 5,000,000. Since no tax is stated and only a processing fee appears, premium tax is \"not_stated\". The period runs from 2026-12-18 to 2027-12-18, and I'll write the single-line JSON in schema order.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the policy number POL-HK-333697 and noting that the previous policy, renewal date, and tax name and rate aren't stated. The base premium total is HKD 17,000, and the amount payable is HKD 17,050, which I see includes a processing fee rather than tax.\n\nI'm settling the cover's product wording, and I'm going with \"Buildings, contents and stock against fire and allied perils\" as the name. The premium is HKD 17,000, the deductible is HKD 5,000, and the sum insured is HKD 5,000,000. Since no tax is stated and only a processing fee appears, premium tax is \"not_stated\". The period runs from 2026-12-18 to 2027-12-18, and I'll write the single-line JSON in schema order.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 905,
+   "prompt_tokens": 4468,
+   "total_tokens": 5373,
+   "completion_tokens_details": {
+    "reasoning_tokens": 585,
+    "text_tokens": 320
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4468,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/boomerang_insurance/prime_partners_holdings_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4753,
+ "output_tokens": 1216,
+ "cost_usd": 0.0010833,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-981105\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 20,600\",\"total_payable\":\"AUD 22,675\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Prime & Partners Holdings Pty Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 13,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-07-31\",\"expiry_date\":\"2027-07-31\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Prime & Partners Holdings Pty Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 7,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-07-31\",\"expiry_date\":\"2027-07-31\"}]}",
+ "response": {
+  "id": "chatcmpl-ce94b7b8-0cb9-47af-82de-71183fe38d93",
+  "created": 1798034719,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-981105\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 20,600\",\"total_payable\":\"AUD 22,675\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Prime & Partners Holdings Pty Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 13,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-07-31\",\"expiry_date\":\"2027-07-31\"},{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Prime & Partners Holdings Pty Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"builds and maintains enterprise software systems\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 7,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-07-31\",\"expiry_date\":\"2027-07-31\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting the policy number as POL-AU-981105, with no previous policy number or renewal date stated. The tax is GST at 10%, with a base premium of AUD 20,600 and a total payable of AUD 22,675. I'm now checking whether that total includes the 15 fee.\n\nI've confirmed the total of 22,675 adds up with the 15 fee included. Next I'm going through the header fields: the insurer, insured, and broker names, the country, and the industry, which reads as IT & Software Services. The product line is Property / Fire, billed in AUD, with the premium printed as AUD 13,000 before GST, and a total sum insured of AUD 1,000,000 with a AUD 1,000 deductible.\n\nI'm moving on to the public liability cover: a AUD 500,000 any-one-accident limit, a AUD 7,600 premium, and a AUD 1,000 deductible, with the same industry label. I'll keep the tax as GST at 10% and note the country as AU and the insurer as Boomerang Insurance Group, then produce the single-line JSON output.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting the policy number as POL-AU-981105, with no previous policy number or renewal date stated. The tax is GST at 10%, with a base premium of AUD 20,600 and a total payable of AUD 22,675. I'm now checking whether that total includes the 15 fee.\n\nI've confirmed the total of 22,675 adds up with the 15 fee included. Next I'm going through the header fields: the insurer, insured, and broker names, the country, and the industry, which reads as IT & Software Services. The product line is Property / Fire, billed in AUD, with the premium printed as AUD 13,000 before GST, and a total sum insured of AUD 1,000,000 with a AUD 1,000 deductible.\n\nI'm moving on to the public liability cover: a AUD 500,000 any-one-accident limit, a AUD 7,600 premium, and a AUD 1,000 deductible, with the same industry label. I'll keep the tax as GST at 10% and note the country as AU and the insurer as Boomerang Insurance Group, then produce the single-line JSON output.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting the policy number as POL-AU-981105, with no previous policy number or renewal date stated. The tax is GST at 10%, with a base premium of AUD 20,600 and a total payable of AUD 22,675. I'm now checking whether that total includes the 15 fee.\n\nI've confirmed the total of 22,675 adds up with the 15 fee included. Next I'm going through the header fields: the insurer, insured, and broker names, the country, and the industry, which reads as IT & Software Services. The product line is Property / Fire, billed in AUD, with the premium printed as AUD 13,000 before GST, and a total sum insured of AUD 1,000,000 with a AUD 1,000 deductible.\n\nI'm moving on to the public liability cover: a AUD 500,000 any-one-accident limit, a AUD 7,600 premium, and a AUD 1,000 deductible, with the same industry label. I'll keep the tax as GST at 10% and note the country as AU and the insurer as Boomerang Insurance Group, then produce the single-line JSON output.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1216,
+   "prompt_tokens": 4753,
+   "total_tokens": 5969,
+   "completion_tokens_details": {
+    "reasoning_tokens": 685,
+    "text_tokens": 531
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4753,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

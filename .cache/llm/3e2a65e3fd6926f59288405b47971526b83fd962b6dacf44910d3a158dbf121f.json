@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/boomerang_insurance/horizon_contractors_pty_ltd_renewal_notice.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4775,
+ "output_tokens": 915,
+ "cost_usd": 0.000935,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-720905\",\"previous_policy_number\":\"POL-AU-720905-PY\",\"renewal_due_date\":\"2027-05-02\",\"tax_name\":\"GST (10%)\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 25,100\",\"total_payable\":\"AUD 27,625\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Horizon Contractors Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 25,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-06-01\",\"expiry_date\":\"2027-06-01\"}]}",
+ "response": {
+  "id": "chatcmpl-3af0299c-8045-49d0-a10c-415f9cd451d1",
+  "created": 1798034715,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-720905\",\"previous_policy_number\":\"POL-AU-720905-PY\",\"renewal_due_date\":\"2027-05-02\",\"tax_name\":\"GST (10%)\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 25,100\",\"total_payable\":\"AUD 27,625\",\"lines\":[{\"insurer\":\"Boomerang Insurance Group\",\"insured_name\":\"Horizon Contractors Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 25,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-06-01\",\"expiry_date\":\"2027-06-01\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields from this renewal notice: the policy number and its previous version, the renewal due date of 2 May 2027, and the 10% GST rate. For the totals, I'm matching the pre-tax figure to the base premium of AUD 25,100 and the amount payable to the total premium due of AUD 27,625.\n\nI'm settling on the printed amounts, AUD 25,100 before tax and AUD 27,625 payable, and I'll keep the currency with each figure. For the line itself I'm taking Property / Fire as the cover, with the insurer, insured, broker, and dates all set, plus the AUD 500,000 limit and AUD 10,000 deductible. Document-level values like the policy numbers and tax rate will repeat on that one line, and the output will be a single JSON object.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields from this renewal notice: the policy number and its previous version, the renewal due date of 2 May 2027, and the 10% GST rate. For the totals, I'm matching the pre-tax figure to the base premium of AUD 25,100 and the amount payable to the total premium due of AUD 27,625.\n\nI'm settling on the printed amounts, AUD 25,100 before tax and AUD 27,625 payable, and I'll keep the currency with each figure. For the line itself I'm taking Property / Fire as the cover, with the insurer, insured, broker, and dates all set, plus the AUD 500,000 limit and AUD 10,000 deductible. Document-level values like the policy numbers and tax rate will repeat on that one line, and the output will be a single JSON object.\n\n",
+       "signature": "CAQSshAKEAgkGAI4AUIIdGhpbmtpbmcSDIX0jFW6BJDyqqY1OxoMbLSC5hrF3KyHgcorIjAAPOeYTVkUbAgqycy1762WxEBuJD/hP4n4uuzNvaEsV6hPmfgtqLcz3ppH7UPPNLwqzw/n+ffc2MnaF/SAb2pNlJn3GhI2lVEXwviKPcJUilhFu+KbCBwOH5jpVXW/ENocZlFfcG1eo2vp1tp5zquqMEXBPYVqqkFqxSYztl96WUw45E/b8jGcmVJ5M+llUesi0+k8echfihwoWW/txtFmSs+B8FHcyO+cyucWdvQVE3AsfSWNQlNU42UbTv55d7NSYSXdxvHSS8MiUJvBTD3Ecl8l9MnMBBZS0SoSRwPgSrpd+/DAx4NzvEhNoTjFOY/3b85k9CPKrD7WtjJ0Lo3q4AAl73IpZ55Sh9hPbooiemN88uBzctN0/xVWE4NDvpnXbyj4M6Sb5XxD9q3IhCzE/JSxXPvFYThU6CS9qw+4Jt3c2Av4O9LcU+/epyilygAEeS4TtrBOTK/gKlTxJeTKm3aoJS48DdyWe2own0xKtLigrDnwK6qgCAjBXffupp5bVZcaBoLB7KSBP17+ynLsHRBl6Gk1xzE6RxGGuwiRnJG2Vlv6qSaJKDq99ig3JKwYpRXaY17ZfZ9h/zdxZEea6cmFFQLEyxiNYP64ynCdiEyvnw30z+eSx9zmVmwp4+7oiG/dvNcnpN6sjJdUBYV20RuBAH+be8U6yoELD3uiV5/RpK4OFHA8bFdo9n55jU5RvTcXVmwRRUjg3NvCPrR8Zbi0zDv6AHdMG8Bj+Psgj9krLPmQ3Vv9iWtX0rgGSWiOCBXCWVVBfnLv4mkzXNZbXBScYrt+PX/VRoRLAn9ajEc0icDGQ7bg6V1JNbWZ9u/9vwOyq0oCt6WLLYHZSdNEC4+/0KuEmSUQPDLXd5BzhgY0KLkbkNYJeDLyhU4154ikEXaqugci+fpKaJQQ+8fIevlNaxehUB0/obW8kNHW91dBGE3+h4uB2YOQz646dohSsv/3QYOObzjVlvSgdo5eSp+0IHj8SgIRCayCIJIV6HbF5I+EDc60Gif5P3/xGTvisnebJ6dj+1VyZ0e/HeDWiY2Djleu0MOpS/6SdSX9FYgTdH38pfn1DcnEEcQGu64I85CR2JVDoUSlhzbwd5jnDPXH6v6GMxSpOMa8gm7CB2dSJFjIO+DIKwV81y6v+Flp9bVO4t2qzy0q9TKhTCciRhblFT77Oq7z9yYw6t6hatRAGHgzGEVHO9uLVUHvUjF4XlhfFrOEsNT8uLIAnVDXYpA6TMwBOvBEKKtz+Acg0PULdabB3e8QVH5VGcDg3nzU8boH9L4lYTFhU0THa+9FkAwI8Sy7dx5C7DCII2H67KjyiYYG9Fbnl48I5vrkpHIcX5HZ2rDW7YHPh1YTSsh2VpP597GHjLH4TmZ4A872VNaep44h8ejdjzRiSTE1DbQC10+EwEPg5wofq/AMGDsXe138TNueQPF53GzRkRrVCEGyLVz8yl6HZTUqzK2kJop6sdi3pdQqZF3H5pj0ONv5V22CG8NgXgEoFgOwj+Op8QhHPcMVpds21SS2T8TTZuO+u7HYS5snmce5FS+qd33r3CE6pltlIozmeTvWJqE4GUJZD4rkgGS0hR/0Dai3mDHtHoN2Ec+PSyEuzMMvKs/LJcuHk8sf3CgtCijaFDk1UV6TC/AaUcRACOYmSV8zDGmTNvTv6Tr3gGncNcodxRUsvUbh+lj7e7oHzu6f5iVUrKuVoeEHYUe1JS8bvalRjLfTyj9r77+VI6SjJYVMN0/GE32NIwUdiN8olvWoVPH/FOqd1E1gvfh4hw8ksg6BZvgAQYnNv1pJCAa4fmAt9Ja8AJTC9L8SsyZzouF2dnE5FicMvDHw8z7oH08+Fy6G86ijQJrC9E1nLmwc8YATzjyvF+TIaeVXuExAWixHGrtZ97JxTp/sAxPkDpeOKgWDIjTs2O67EX3jd4jyibavTUY8lHZ9+vbB4B5KvZrAyoXwpZHid+ZsZX56Yk2bq9fiwF0bSPqfmRxfajbboFIaYlsn6gNK3KgO4zXWvMX2UZsnWnjz33dBG5O3dNcaCQOHhvEdzEeEKeHpARg97/UqgkZUNWfuq2T2i7FY4LFAm+WZC6aXvp+MMJ0IDMf+JVk3lWSqdz+E4pTXObAlSVYtEyONWK1Exv727aSnRy0zgw4H3i71f+ZjykoohVTsGocV4aH1tKVfvt7gvRM7wY9wgtJJffJwt+/SVBGb8pEpro5o9hx/5EumwJXfz1mD5zWUUzhHi8TjFCV/XLNrUfDrNML9Ry+cwfow+szLXyndHjQux9TWXC0y7oMKHA3IzRjb+vt0tQZWmHj+IH3uU0OkTKSUUjqW70DWeR89ZwQuiCosUxoENpyuqoYAb3kMEAFnFlWrPFU3ncAO7apTD1EsgMbIAZj38Nf09J4D3oEsPXf+vjO08sHBsfE77qI6b7n5v3JCAfUYeNwjrXcjJtn00F8tbiMkP7oqPrAhdv6KoyEAetxxs+zkwkMaaiJ+bQLENhhRP6rbT1Co+k7M00OCMJx5Rbe8YfRgI1HCRJe+UBg4hnDj80LYAeh9nIglrivGcjyrDDw17rNDi3r+EXLpGGUW6wLtrocT8QCCx+MByf6qLK0T/lMeCu+9vv9oWO6HH93tRNe7wr1f60fvnIB99micscJNa9q0NG48ub0qXeHVnFZozkK/zJD+7nheZ8Jus0qCT6uPUZzgGvms6K2LtNeyO0XYPp1Xh3Yd/Rl5KA98LbVyGAE="
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields from this renewal notice: the policy number and its previous version, the renewal due date of 2 May 2027, and the 10% GST rate. For the totals, I'm matching the pre-tax figure to the base premium of AUD 25,100 and the amount payable to the total premium due of AUD 27,625.\n\nI'm settling on the printed amounts, AUD 25,100 before tax and AUD 27,625 payable, and I'll keep the currency with each figure. For the line itself I'm taking Property / Fire as the cover, with the insurer, insured, broker, and dates all set, plus the AUD 500,000 limit and AUD 10,000 deductible. Document-level values like the policy numbers and tax rate will repeat on that one line, and the output will be a single JSON object.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 915,
+   "prompt_tokens": 4775,
+   "total_tokens": 5690,
+   "completion_tokens_details": {
+    "reasoning_tokens": 588,
+    "text_tokens": 327
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4775,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

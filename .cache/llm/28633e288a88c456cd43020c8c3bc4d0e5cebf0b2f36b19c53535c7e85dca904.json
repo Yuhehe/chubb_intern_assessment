@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/vegemite_shield/vantage_textiles_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5224,
+ "output_tokens": 1354,
+ "cost_usd": 0.0011994,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-537987\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 25,100\",\"total_payable\":\"AUD 27,625\",\"lines\":[{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Vantage Textiles Pty. Ltd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 19,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-09-29\",\"expiry_date\":\"2027-09-29\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Vantage Textiles Pty. Ltd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 6,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-09-29\",\"expiry_date\":\"2027-09-29\"}]}",
+ "response": {
+  "id": "chatcmpl-3b1d00f7-3e37-4f08-8fdc-9fd51de3fefd",
+  "created": 1798034747,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-537987\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 25,100\",\"total_payable\":\"AUD 27,625\",\"lines\":[{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Vantage Textiles Pty. Ltd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 19,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-09-29\",\"expiry_date\":\"2027-09-29\"},{\"insurer\":\"Vegemite Shield Insurance\",\"insured_name\":\"Vantage Textiles Pty. Ltd.\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 6,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-09-29\",\"expiry_date\":\"2027-09-29\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reading the policy schedule: policy number POL-AU-537987, no previous policy number or renewal date listed, GST at 10%, with a base premium of AUD 25,100 and a printed total payable of AUD 27,625. The invoice's total already includes the fee, so I'll use the printed total as the amount to pay.\n\nI'm settling on the printed amount of AUD 27,625 as the figure to pay. For the other fields, I'm sorting out the insurer, insured, broker, and the product as \"Property / Fire,\" with the premium listed as AUD 19,100.\n\nI'm working out the premium tax basis: GST is added on top of the premiums, so the figures are exclusive of tax. I'm also noting the sum insured, deductible, and policy period for the first line, then moving on to the burglary line with its own limit, premium, and deductible.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reading the policy schedule: policy number POL-AU-537987, no previous policy number or renewal date listed, GST at 10%, with a base premium of AUD 25,100 and a printed total payable of AUD 27,625. The invoice's total already includes the fee, so I'll use the printed total as the amount to pay.\n\nI'm settling on the printed amount of AUD 27,625 as the figure to pay. For the other fields, I'm sorting out the insurer, insured, broker, and the product as \"Property / Fire,\" with the premium listed as AUD 19,100.\n\nI'm working out the premium tax basis: GST is added on top of the premiums, so the figures are exclusive of tax. I'm also noting the sum insured, deductible, and policy period for the first line, then moving on to the burglary line with its own limit, premium, and deductible.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reading the policy schedule: policy number POL-AU-537987, no previous policy number or renewal date listed, GST at 10%, with a base premium of AUD 25,100 and a printed total payable of AUD 27,625. The invoice's total already includes the fee, so I'll use the printed total as the amount to pay.\n\nI'm settling on the printed amount of AUD 27,625 as the figure to pay. For the other fields, I'm sorting out the insurer, insured, broker, and the product as \"Property / Fire,\" with the premium listed as AUD 19,100.\n\nI'm working out the premium tax basis: GST is added on top of the premiums, so the figures are exclusive of tax. I'm also noting the sum insured, deductible, and policy period for the first line, then moving on to the burglary line with its own limit, premium, and deductible.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1354,
+   "prompt_tokens": 5224,
+   "total_tokens": 6578,
+   "completion_tokens_details": {
+    "reasoning_tokens": 827,
+    "text_tokens": 527
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5224,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

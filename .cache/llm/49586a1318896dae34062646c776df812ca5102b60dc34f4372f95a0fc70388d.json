@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/broker_roundups/wattle_packaging_trading_sdn_bhd_broker_comparison.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3339,
+ "output_tokens": 1599,
+ "cost_usd": 0.0011334,
+ "text": "{\"doc_type\":\"broker_roundup\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Wattle Packaging Trading Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"6,200\",\"premium_tax\":\"not_stated\",\"limit\":\"2,000,000\",\"deductible\":\"5,000\",\"effective_date\":\"2026-12-06\",\"expiry_date\":\"\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Wattle Packaging Trading Sdn. Bhd.\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan logistik dan pergudangan / Provides logistics and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"5,700\",\"premium_tax\":\"not_stated\",\"limit\":\"2,000,000\",\"deductible\":\"1,000\",\"effective_date\":\"2026-11-13\",\"expiry_date\":\"\"},{\"insurer\":\"Batik Pattern Underwriters\",\"insured_name\":\"Wattle Packaging Trading Sdn Bhd\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan logistik dan pergudangan / Provides logistics and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"5,500\",\"premium_tax\":\"not_stated\",\"limit\":\"1,000,000\",\"deductible\":\"1,000\",\"effective_date\":\"2026-07-02\",\"expiry_date\":\"\"},{\"insurer\":\"Kinabalu Peak Mutual\",\"insured_name\":\"Wattle Packaging Trading Sdn. Bhd.\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"5,400\",\"premium_tax\":\"not_stated\",\"limit\":\"1,000,000\",\"deductible\":\"5,000\",\"effective_date\":\"2026-10-19\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-d6e3f03e-1b93-4907-9b3d-0de2f3bf8d49",
+  "created": 1798034723,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"broker_roundup\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Proton Drive Assurance\",\"insured_name\":\"Wattle Packaging Trading Sdn. Bhd.\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"6,200\",\"premium_tax\":\"not_stated\",\"limit\":\"2,000,000\",\"deductible\":\"5,000\",\"effective_date\":\"2026-12-06\",\"expiry_date\":\"\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Wattle Packaging Trading Sdn. Bhd.\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan logistik dan pergudangan / Provides logistics and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"5,700\",\"premium_tax\":\"not_stated\",\"limit\":\"2,000,000\",\"deductible\":\"1,000\",\"effective_date\":\"2026-11-13\",\"expiry_date\":\"\"},{\"insurer\":\"Batik Pattern Underwriters\",\"insured_name\":\"Wattle Packaging Trading Sdn Bhd\",\"broker_name\":\"ABC Brokers\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan logistik dan pergudangan / Provides logistics and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"5,500\",\"premium_tax\":\"not_stated\",\"limit\":\"1,000,000\",\"deductible\":\"1,000\",\"effective_date\":\"2026-07-02\",\"expiry_date\":\"\"},{\"insurer\":\"Kinabalu Peak Mutual\",\"insured_name\":\"Wattle Packaging Trading Sdn. Bhd.\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Logistics & Transport (3106)\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"MYR\",\"premium\":\"5,400\",\"premium_tax\":\"not_stated\",\"limit\":\"1,000,000\",\"deductible\":\"5,000\",\"effective_date\":\"2026-10-19\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm working through a broker roundup table with four quotes and need to fill in the schema. Most document-level fields look like they're empty: no policy number, no previous or renewal date, no tax details, and no totals. The first line's insurer is Proton Drive.\n\nI'm filling in the quote lines now, with the insurer, insured, broker, industry, premium, limit, deductible, and effective date for each one. The first line's premium tax isn't stated.\n\nI'm checking the insured name spelling on each line, since line 3 drops the period. The output should be single-line JSON with no markdown, and the premium values are fine as they are.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm working through a broker roundup table with four quotes and need to fill in the schema. Most document-level fields look like they're empty: no policy number, no previous or renewal date, no tax details, and no totals. The first line's insurer is Proton Drive.\n\nI'm filling in the quote lines now, with the insurer, insured, broker, industry, premium, limit, deductible, and effective date for each one. The first line's premium tax isn't stated.\n\nI'm checking the insured name spelling on each line, since line 3 drops the period. The output should be single-line JSON with no markdown, and the premium values are fine as they are.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm working through a broker roundup table with four quotes and need to fill in the schema. Most document-level fields look like they're empty: no policy number, no previous or renewal date, no tax details, and no totals. The first line's insurer is Proton Drive.\n\nI'm filling in the quote lines now, with the insurer, insured, broker, industry, premium, limit, deductible, and effective date for each one. The first line's premium tax isn't stated.\n\nI'm checking the insured name spelling on each line, since line 3 drops the period. The output should be single-line JSON with no markdown, and the premium values are fine as they are.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1599,
+   "prompt_tokens": 3339,
+   "total_tokens": 4938,
+   "completion_tokens_details": {
+    "reasoning_tokens": 717,
+    "text_tokens": 882
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3339,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

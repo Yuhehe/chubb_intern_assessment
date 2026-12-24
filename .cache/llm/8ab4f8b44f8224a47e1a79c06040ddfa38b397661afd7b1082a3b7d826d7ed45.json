@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/nasi_lemak/jade_sons_trading_sdn_bhd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5003,
+ "output_tokens": 1502,
+ "cost_usd": 0.0012513,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-837107\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 22,200\",\"total_payable\":\"MYR 23,542\",\"lines\":[{\"insurer\":\"Nasi Lemak Mutual\",\"insured_name\":\"Jade and Sons Trading Sdn. Bhd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"MY\",\"industry_text\":\"Food & Beverage Service (2902)\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 15,300\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-10-23\",\"expiry_date\":\"2027-10-23\"},{\"insurer\":\"Nasi Lemak Mutual\",\"insured_name\":\"Jade and Sons Trading Sdn. Bhd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"MY\",\"industry_text\":\"Food & Beverage Service (2902)\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 6,900\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-10-23\",\"expiry_date\":\"2027-10-23\"}]}",
+ "response": {
+  "id": "chatcmpl-74a1ebbc-8974-4eac-9119-d6767258788a",
+  "created": 1798034822,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-837107\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 22,200\",\"total_payable\":\"MYR 23,542\",\"lines\":[{\"insurer\":\"Nasi Lemak Mutual\",\"insured_name\":\"Jade and Sons Trading Sdn. Bhd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"MY\",\"industry_text\":\"Food & Beverage Service (2902)\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 15,300\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-10-23\",\"expiry_date\":\"2027-10-23\"},{\"insurer\":\"Nasi Lemak Mutual\",\"insured_name\":\"Jade and Sons Trading Sdn. Bhd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"MY\",\"industry_text\":\"Food & Beverage Service (2902)\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 6,900\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-10-23\",\"expiry_date\":\"2027-10-23\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reviewing the policy schedule now, which covers two lines, Property/Fire and Public Liability. The insurer is Nasi Lemak Mutual, the insured is Jade and Sons Trading Sdn. Bhd., and Meridian Risk Solutions is the broker, listed as producer.\n\nNow I'm checking the premiums, limits, and deductibles against the summary, and confirming the total payable against the before-tax amount plus SST.\n\nI'm settling on how to phrase the product and industry fields, going with \"Property / Fire\" and \"Public Liability\" as the cover names and \"Food & Beverage Service (2902)\" for the industry, while keeping the premium figures tagged with MYR as printed.\n\nI'm now formatting the output as a single line of JSON with no markdown wrapping, and the insurer, insured, and broker names are already set.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reviewing the policy schedule now, which covers two lines, Property/Fire and Public Liability. The insurer is Nasi Lemak Mutual, the insured is Jade and Sons Trading Sdn. Bhd., and Meridian Risk Solutions is the broker, listed as producer.\n\nNow I'm checking the premiums, limits, and deductibles against the summary, and confirming the total payable against the before-tax amount plus SST.\n\nI'm settling on how to phrase the product and industry fields, going with \"Property / Fire\" and \"Public Liability\" as the cover names and \"Food & Beverage Service (2902)\" for the industry, while keeping the premium figures tagged with MYR as printed.\n\nI'm now formatting the output as a single line of JSON with no markdown wrapping, and the insurer, insured, and broker names are already set.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reviewing the policy schedule now, which covers two lines, Property/Fire and Public Liability. The insurer is Nasi Lemak Mutual, the insured is Jade and Sons Trading Sdn. Bhd., and Meridian Risk Solutions is the broker, listed as producer.\n\nNow I'm checking the premiums, limits, and deductibles against the summary, and confirming the total payable against the before-tax amount plus SST.\n\nI'm settling on how to phrase the product and industry fields, going with \"Property / Fire\" and \"Public Liability\" as the cover names and \"Food & Beverage Service (2902)\" for the industry, while keeping the premium figures tagged with MYR as printed.\n\nI'm now formatting the output as a single line of JSON with no markdown wrapping, and the insurer, insured, and broker names are already set.\n\n",
+        "signature": "CAQSghYKEAgkGAI4AUIIdGhpbmtpbmcSDI0V76sWmoeokmfflBoMrQL4rWKf5StVFrI1IjCY8GNG15qRmmIPKt9TkeVAnsXY3+9QXJDFT5pvi6Kh4/xs4IosR7C0Q9LoPipL4dUqnxWO9+UD2Pho9qH3NJZ9B0+9bMdvwznYfO/KC222ZzN1L3LNZGlJ7EZFgpK7r7vcMdmIyND7e4tzP0O4XPg/3yu9VK9jbJhBYqXF+yamWLMO63bjDiyhzkbVwSAPj4xBnoir0WY1O2g0ssKpmRaD+trJ/j5cFezUOVHuWLX3GC++iJ0LZok9crjPTXtF3zf6DIQLSzUniTDChk5jPTJYI7yxjuhfFfsD1ElqhFepTTEPWTue3E9Cj5aqpkJdIoDoa/Rt4G3MeGhpnO7nwd5/IsOaIhLeu4MW9hPhnFtIYjo8FRMNlzRKVfB94hEcdKGaZPCSrgj58LZDfEjegGOTzA5JEtzUIdT6QZ2TtbZpmskKbTD/5sdEDiCSXodzPpFIvu1muo0v20MhKU0ZIbB707E5LOcBMg8QKQB21QRR14h0Arj4KudtCjoJhj0GBWeTxAzmdHJ+BZjg7MHPI39oQw+rwJolnEbM47x9duteshDOE1fF51sUh0EwOmgzkvmrcczHbtWWvraLtomkYHmHVN32d36KN2QkD1JYU7cLLdW/rWdolIT1a/Wo3ACKkp76zrYy3mbW+nzVGCeCqAVI+5AEhwY+EYZPTsjP1R744rguY0HL3DMdQ6MciEPd31gzulVYQ6I9XNREXLo6TDXfkFGoCVijVWnXNJ2Ue4aHnmWdSjBbDWRMg10490r1l7/jrTXjlWP6UJxgX8Y3hZ3yRtiugiou/sVWhMaWZ+gLIYDlEmwj5Bh6t2gen1wZ5wk6bqv1g7x0f70lDD27eijb0bESJdyXUiQzB3mT0NVILmdkxA3wtgfi5PWwQHOsKgHnhIuqzX2uzFnuzPA1HhSGa2RmkfzFMGb83+qysJI6VrjFermhVQdiuLbThlX4Fs8oF8TapsHRmy/TryMXKOaUkKl3ijJXc5hgJeYuwkp3NbRD3CiyWnjhdZWYai4xAfbGITD0Q9k9B3M9ljQBZlPgaPCfAXnFPpW0obwnryD2yaiCReuXhfR7YmfL6KPbsYJWktXy4aOI+M4RZ1pKPEodkHS53D7ypsgv4ovz8ToJSlTuIO8O8ff7ZihM2P357BYwwHQ/odgpj3ElTTaHY9FCGJhZusjvN6MD2rhXzzL2BsJPLHoqpgkRJBOxzEoa9dt2krsrGvuLFn411wf6Jjw3uGMuLwUDlZjAy9KwbhKCaWVOL++maWNGhFtqU9HPjHYu6b26erj8onXKpFmImAQ5VBi3Uyhlwag1gcYS73mJwoogAYMxTRyJxI+Zn4MaC2qM5vYnzXB6GJ6xO8tzgnNWFZXVNzFTLqI/b7mfF7LvL7M4qAmdX3p2W42Xpr+bJa68HCDwJWNnTjq4emIw+6d+cwvW3q9r9xKNBlvPuxib9ZOJTPauv8eBUlPqmGUPHWIgDieG2fA9jH0hHo4hCg3RqtwWgTEhBemQ+HpUFNDDh3wOvBaIMSWpuM/njXxhvIDYABGzuVJb3LbejMSMlyaJvGEti/v97DhsqGmjQxilo40fnriyCcaDQSbUj9PL10Uwgp2y77idyoBABEhj6M6Wg7uzua6FbYwrHEZNgXiYpkv5ecUOoybUeMUTEKmQOhzFHWSZr/g1xKAoO2Cmg9WlmSoyl7qf6kCDKpYTN1/KPang266g++q4IBT2IPG3hCx0vCTMWnQwbv1XV2wf5OcR3hWnsok6x/jKIZvY+bubqpbvO9iluNjhaT61uzN5VzvCQAuZTQKA61rlCSjZCQC/HNl2UWaeTq6go0AhyxfFB2AdnSFhRtKSwt4pvHhH1HFL+B6owWGrl1vhslOcJKXTw+23vR18CGrrXBr5VFaOFfQjp5x4ufqrQrHBq67p0OOh8azk+f/3kgoPhBPMxS3soj5gbzrduEoFDuRZ59qOeErLgtljBrQmqZCxqK36nb2dkINTqB8X0AQoDWWxdRTIaQINemHwBdLVaXeL8x0J8L6Rt4CIZ744crt6KzSKaueHdpGc2R18G5X9E4IVec42Or7jjoXvqO9QsW8WUCSqidP2nMXLDB4N5+9DOA2vB3S+g2z/17FpGrI94j1H5R+2K0/Al5SIBf5N9pvzFMWppoB5JxRoVROEZ91LMd00F0t0HayfUYqIdlxEXiXjLrfUJTa6F2PrgcVtbQ2wlatJ83gOq75VqK1uBV2kfIcQHFG0dl4+wkzAIEoTpVjMRbPoGZ/T5H0Pq2uJIkRq6MYx8fGOhgOZKARrm7kwPzRFdIaufN/cVkpdLyBaRZjv8NWsepB4Oz62tqDGFyA+mo4J57uVkyFZlGW89OcPtGRs3AoCQYe049wf/P1POt8nw9qxv1qH14Go86A8Gn3JTLhYUxFtZNAnpP6aki30X5by9KusmKOGXbZDd+sdCZYWK005sABSq+uF3llLNQxQTGldl/CFTlTsduTObov7MbdQ1o+hYWt9BJdfk+MxqAojchggZ9gUyYorjMIwgez89IW6k2Mk3GJ0ZTyOHthE802DMSyIOnuYw/kbCp/kack/IbZkYcXuB3ujT+WqlGgoKQwV53lSPul6k8E4/kU0Bw0L+nZymiQtr9bRgP7HyWAyFBhPRtVHHY+WLQYbvKn9+9qvVJoWZJoLAoKybCuwOIqzqgMshEeftszPxPTVYSLR0ZIdPy2guLlgMsU1tk6aQLPGen/9RlH53th6paK8z8kIVKrXsW+Te88syUlMgj+eG/45uflWEmsBTd4c1mef5F6adS8dRxjatg4EFh0L9I3nuAt9kbwWpvddbTxS/wTd6hvzLl/gJsMjsUYXW/16qmz/4lazMzB2CHBtdSqWSRlgvUMjaBwLAxtY0exm0CWnYwBvz9HaHvW7IJAfgTLyXnMTwzyMWGcY5bKa8Glfxo/FD5MuGaWzVy8MCCp7zFyy2bDfBMzfgv7j5sm0675IkPjU6U9dU7gR0rnBXkoNtmz9S+RKW0xLocHAQta+02KTSGGCJvmRalqW7FXcJ/WSnil29prbmBkRJ6YOtDrBqQp27BN0a2VAnHSOGwO2aRVdhBc6pWZr7SzxHfVuOZ7gD0WzlxB4j3I3XBAdmvfWO2jq59IIPFfwQNmaVhO6JYZd9T8CkXLqoGSUkyw8hv+v8Tsulw88q4zQ9hxvRYsW+0t9V/LZa3w9bZpvRcR4A7Rhx6py5kGn/bxAlEmDl+PbLX+I3SYPm3gJ5uOnrQEXJizksBUcSvtaGonLlojspOfTbpuMs3Ym1cillvuZNsNkk2YY9IFo/+8kK95vcw22gOnmsAYln0pT+hJkil7vTrHqENyddPY0WkY52NwKVFkFFSfMaHuIycIDZBdbx42zTq+zsaaDARnb0m9vjx14kJOPy7AtB1mXjc+TQUpc4fSEHJNZ+nffhGNbaaS/v4AFriUr8zmlaFTqtrJ0eJKEHqp25SfpwqNfjVlrFDHY4vPSmJo2CAgwpXpDY9Xmu3Uk2YnnCeioa67eFKNwfGvsGwqCyR+EM0YqIlPsjnPFTkbkenANsgAccrsAcLoLjLATCImdKapCILXmhc4/Pgt7JaeMmHHbnvuViPFhJgP90qyzGg9n59h0Ek98x52rnCue+bFovxTvHquMvap76EI19FsG4vodWHBnrDT77F88gb4zrCTtDh/AGAE="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1502,
+   "prompt_tokens": 5003,
+   "total_tokens": 6505,
+   "completion_tokens_details": {
+    "reasoning_tokens": 963,
+    "text_tokens": 539
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5003,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/kangaroo_hop/sunrise_foods_pty_ltd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4620,
+ "output_tokens": 1192,
+ "cost_usd": 0.001058,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-919734\",\"previous_policy_number\":\"POL-AU-919734-PY\",\"renewal_due_date\":\"2027-11-25\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 24,200\",\"total_payable\":\"AUD 26,635\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Sunrise Foods Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"undertakes residential and commercial building construction projects\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 24,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-12-25\",\"expiry_date\":\"2027-12-25\"}]}",
+ "response": {
+  "id": "chatcmpl-eb688c11-f2cb-4815-bc7a-810ec0be0279",
+  "created": 1798034728,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-919734\",\"previous_policy_number\":\"POL-AU-919734-PY\",\"renewal_due_date\":\"2027-11-25\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 24,200\",\"total_payable\":\"AUD 26,635\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Sunrise Foods Pty Ltd\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"undertakes residential and commercial building construction projects\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 24,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-12-25\",\"expiry_date\":\"2027-12-25\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the key fields from this renewal notice: the policy and previous policy numbers, a renewal due date of 2027-11-25, GST at 10%, and a total base premium of 24,200 before tax.\n\nI'm settling the total payable as AUD 26,635 from the Premium Summary, since the figures reconcile with the fee and tax. The line of business is Property/Fire for Sunrise Foods, and I'm going with Construction as the industry, taken from the Business field instead of the occupation.\n\nI'm filling in the product details: the Property / Fire line with a premium of AUD 24,200 before GST, a sum insured of AUD 1,000,000 and a deductible of AUD 1,000. The policy period runs from 2026-12-25 to 2027-12-25, and I'm noting the total before tax as AUD 24,200 and the total payable as AUD 26,635.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the key fields from this renewal notice: the policy and previous policy numbers, a renewal due date of 2027-11-25, GST at 10%, and a total base premium of 24,200 before tax.\n\nI'm settling the total payable as AUD 26,635 from the Premium Summary, since the figures reconcile with the fee and tax. The line of business is Property/Fire for Sunrise Foods, and I'm going with Construction as the industry, taken from the Business field instead of the occupation.\n\nI'm filling in the product details: the Property / Fire line with a premium of AUD 24,200 before GST, a sum insured of AUD 1,000,000 and a deductible of AUD 1,000. The policy period runs from 2026-12-25 to 2027-12-25, and I'm noting the total before tax as AUD 24,200 and the total payable as AUD 26,635.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the key fields from this renewal notice: the policy and previous policy numbers, a renewal due date of 2027-11-25, GST at 10%, and a total base premium of 24,200 before tax.\n\nI'm settling the total payable as AUD 26,635 from the Premium Summary, since the figures reconcile with the fee and tax. The line of business is Property/Fire for Sunrise Foods, and I'm going with Construction as the industry, taken from the Business field instead of the occupation.\n\nI'm filling in the product details: the Property / Fire line with a premium of AUD 24,200 before GST, a sum insured of AUD 1,000,000 and a deductible of AUD 1,000. The policy period runs from 2026-12-25 to 2027-12-25, and I'm noting the total before tax as AUD 24,200 and the total payable as AUD 26,635.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1192,
+   "prompt_tokens": 4620,
+   "total_tokens": 5812,
+   "completion_tokens_details": {
+    "reasoning_tokens": 863,
+    "text_tokens": 329
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4620,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/dim_sum_assurance/union_timber_limited_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4585,
+ "output_tokens": 837,
+ "cost_usd": 0.000877,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-546661\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 21,700\",\"total_payable\":\"HKD 21,750\",\"lines\":[{\"insurer\":\"Dim Sum Assurance Co.\",\"insured_name\":\"Union Timber Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 21,700\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-08-16\",\"expiry_date\":\"2027-08-16\"}]}",
+ "response": {
+  "id": "chatcmpl-382f82e0-13c0-49ae-8fba-1d76030c4103",
+  "created": 1798034766,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-546661\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 21,700\",\"total_payable\":\"HKD 21,750\",\"lines\":[{\"insurer\":\"Dim Sum Assurance Co.\",\"insured_name\":\"Union Timber Limited\",\"broker_name\":\"Trident Broking\",\"country\":\"HK\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 21,700\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-08-16\",\"expiry_date\":\"2027-08-16\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm going through the policy schedule for POL-HK-546661, noting the insurer, insured and broker, and that the risk is in Hong Kong. The business is classed as Construction under a general contractor description, and the cover is the Property / Fire section for buildings, contents and stock. The premium is HKD 21,700.\n\nI'm working out the remaining schedule values: the premium is HKD 21,700 for this cover alone, with a HKD 50 processing fee bringing the total due to HKD 21,750, and no tax is stated. I'm also recording the HKD 1,000,000 limit, the HKD 5,000 deductible, and the policy period from 2026-08-16 to 2027-08-16.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm going through the policy schedule for POL-HK-546661, noting the insurer, insured and broker, and that the risk is in Hong Kong. The business is classed as Construction under a general contractor description, and the cover is the Property / Fire section for buildings, contents and stock. The premium is HKD 21,700.\n\nI'm working out the remaining schedule values: the premium is HKD 21,700 for this cover alone, with a HKD 50 processing fee bringing the total due to HKD 21,750, and no tax is stated. I'm also recording the HKD 1,000,000 limit, the HKD 5,000 deductible, and the policy period from 2026-08-16 to 2027-08-16.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm going through the policy schedule for POL-HK-546661, noting the insurer, insured and broker, and that the risk is in Hong Kong. The business is classed as Construction under a general contractor description, and the cover is the Property / Fire section for buildings, contents and stock. The premium is HKD 21,700.\n\nI'm working out the remaining schedule values: the premium is HKD 21,700 for this cover alone, with a HKD 50 processing fee bringing the total due to HKD 21,750, and no tax is stated. I'm also recording the HKD 1,000,000 limit, the HKD 5,000 deductible, and the policy period from 2026-08-16 to 2027-08-16.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 837,
+   "prompt_tokens": 4585,
+   "total_tokens": 5422,
+   "completion_tokens_details": {
+    "reasoning_tokens": 542,
+    "text_tokens": 295
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4585,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/dim_sum_assurance/prime_timber_limited_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4478,
+ "output_tokens": 892,
+ "cost_usd": 0.0008937999999999999,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-624762\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 15,600\",\"total_payable\":\"HKD 15,650\",\"lines\":[{\"insurer\":\"Dim Sum Assurance Co.\",\"insured_name\":\"Prime Timber Limited\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 15,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-12-24\",\"expiry_date\":\"2027-12-24\"}]}",
+ "response": {
+  "id": "chatcmpl-9fb97d92-3ac0-4c1f-9422-3d9a77262611",
+  "created": 1798034766,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-624762\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 15,600\",\"total_payable\":\"HKD 15,650\",\"lines\":[{\"insurer\":\"Dim Sum Assurance Co.\",\"insured_name\":\"Prime Timber Limited\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"HK\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 15,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 2,500\",\"effective_date\":\"2026-12-24\",\"expiry_date\":\"2027-12-24\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reviewing the policy schedule: a Property/Fire cover with a HKD 1,000,000 limit, HKD 2,500 excess, and a HKD 15,600 premium. The insurer is Dim Sum Assurance Co., the insured is Prime Timber Limited, and Keystone Risk Partners produced it. The insured's business is described as providing corporate financial and advisory services, which falls under Financial Services.\n\nI'm working through the tax and premium fields now. The HKD 15,650 total includes a HKD 50 processing fee rather than tax, so there's no tax to record and the tax fields stay empty. I'm keeping the premium as HKD 15,600 with the limit at HKD 1,000,000 and the deductible at HKD 2,500, and setting the policy term from 2026-12-24 to 2027-12-24.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reviewing the policy schedule: a Property/Fire cover with a HKD 1,000,000 limit, HKD 2,500 excess, and a HKD 15,600 premium. The insurer is Dim Sum Assurance Co., the insured is Prime Timber Limited, and Keystone Risk Partners produced it. The insured's business is described as providing corporate financial and advisory services, which falls under Financial Services.\n\nI'm working through the tax and premium fields now. The HKD 15,650 total includes a HKD 50 processing fee rather than tax, so there's no tax to record and the tax fields stay empty. I'm keeping the premium as HKD 15,600 with the limit at HKD 1,000,000 and the deductible at HKD 2,500, and setting the policy term from 2026-12-24 to 2027-12-24.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reviewing the policy schedule: a Property/Fire cover with a HKD 1,000,000 limit, HKD 2,500 excess, and a HKD 15,600 premium. The insurer is Dim Sum Assurance Co., the insured is Prime Timber Limited, and Keystone Risk Partners produced it. The insured's business is described as providing corporate financial and advisory services, which falls under Financial Services.\n\nI'm working through the tax and premium fields now. The HKD 15,650 total includes a HKD 50 processing fee rather than tax, so there's no tax to record and the tax fields stay empty. I'm keeping the premium as HKD 15,600 with the limit at HKD 1,000,000 and the deductible at HKD 2,500, and setting the policy term from 2026-12-24 to 2027-12-24.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 892,
+   "prompt_tokens": 4478,
+   "total_tokens": 5370,
+   "completion_tokens_details": {
+    "reasoning_tokens": 587,
+    "text_tokens": 305
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4478,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

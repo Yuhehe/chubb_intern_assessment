@@ -76,10 +76,13 @@ class LLMClient:
         content: str | list[dict[str, Any]],
         schema: type[T],
         check: Callable[[T], None] | None = None,
+        cache_as: str | None = None,
     ) -> LLMResult[T]:
         """Ask one question. `task` and `item` only label the usage log, for example a file name.
 
         `check` raises ValueError for an answer that fits the schema but is still wrong.
+        `cache_as` stands for `content` in the cache, if the same content can come out as other
+        bytes on another computer.
         """
         request = {
             "model": self.model,
@@ -92,7 +95,7 @@ class LLMClient:
         if self.settings.reasoning_effort:
             request["reasoning_effort"] = self.settings.reasoning_effort
 
-        cache_file = self.cache_dir / f"{_cache_key(request, schema)}.json"
+        cache_file = self.cache_dir / f"{_cache_key(request, schema, cache_as)}.json"
         cached = _read_cache(cache_file, schema, check)
         if cached:
             self._log(task, item, "cached", cached)
@@ -208,8 +211,13 @@ class LLMClient:
                 log.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
-def _cache_key(request: dict[str, Any], schema: type[BaseModel]) -> str:
+def _cache_key(
+    request: dict[str, Any], schema: type[BaseModel], cache_as: str | None = None
+) -> str:
     """Changes whenever the model, settings, prompt, document or schema changes."""
+    if cache_as is not None:
+        system, user = request["messages"]
+        request = {**request, "messages": [system, {**user, "content": cache_as}]}
     payload = {"request": request, "schema": schema.model_json_schema()}
     return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/durian_shield/jade_motors_enterprise_quotation.xlsx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2836,
+ "output_tokens": 663,
+ "cost_usd": 0.0006150999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Jade Motors Enterprise\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"IT & Software Services (1204)\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 6,500\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-10-14\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-747e5ca1-0c26-4f8c-abcc-6dd64e3cc2f1",
+  "created": 1798034809,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Jade Motors Enterprise\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"IT & Software Services (1204)\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 6,500\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-10-14\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm filling in the fields for this single-quote document: the policy number, previous policy, renewal date, and tax fields aren't stated, so they stay blank. The only premium shown is an annual premium of MYR 6,500, but no total is printed, so I'm leaving the pre-tax total blank too, and I'm checking whether that 6,500 should count as the total.\n\nI'm working through the rest of the fields: the broker stays blank, the insurer and insured are Durian Shield Insurance and Jade Motors Enterprise, and the country is MY. The industry and product lines come from the cover, with Public Liability as the product despite the IT label, and the MYR 6,500 premium gets copied exactly. The limit, deductible, and effective date are filled from the document, with the expiry date left blank.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm filling in the fields for this single-quote document: the policy number, previous policy, renewal date, and tax fields aren't stated, so they stay blank. The only premium shown is an annual premium of MYR 6,500, but no total is printed, so I'm leaving the pre-tax total blank too, and I'm checking whether that 6,500 should count as the total.\n\nI'm working through the rest of the fields: the broker stays blank, the insurer and insured are Durian Shield Insurance and Jade Motors Enterprise, and the country is MY. The industry and product lines come from the cover, with Public Liability as the product despite the IT label, and the MYR 6,500 premium gets copied exactly. The limit, deductible, and effective date are filled from the document, with the expiry date left blank.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm filling in the fields for this single-quote document: the policy number, previous policy, renewal date, and tax fields aren't stated, so they stay blank. The only premium shown is an annual premium of MYR 6,500, but no total is printed, so I'm leaving the pre-tax total blank too, and I'm checking whether that 6,500 should count as the total.\n\nI'm working through the rest of the fields: the broker stays blank, the insurer and insured are Durian Shield Insurance and Jade Motors Enterprise, and the country is MY. The industry and product lines come from the cover, with Public Liability as the product despite the IT label, and the MYR 6,500 premium gets copied exactly. The limit, deductible, and effective date are filled from the document, with the expiry date left blank.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 663,
+   "prompt_tokens": 2836,
+   "total_tokens": 3499,
+   "completion_tokens_details": {
+    "reasoning_tokens": 401,
+    "text_tokens": 262
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2836,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -8,44 +8,50 @@ Given a new batch of documents, the same command produces new conclusions withou
 
 The original task is in [docs/assignment.md](docs/assignment.md).
 
-## Set up
+## Set up and run
 
-You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key. uv installs Python 3.12 itself.
-All the data is in the repository: our workbook, `business_package_quote_master_data.xlsx`, and the
-200 competitor documents in `competitor_docs/`.
+You need [uv](https://docs.astral.sh/uv/). It installs Python 3.12 and the packages itself.
 
-1. Install the packages:
-
-   ```bash
-   uv sync
-   ```
-
-2. Create the settings file for your key, then open `.env` and fill in `ANTHROPIC_API_KEY`:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-3. Check the connection. This reads two documents and costs well under one cent:
-
-   ```bash
-   uv run competesignal check-llm
-   ```
-
-## Run
+```bash
+uv sync
+```
 
 ```bash
 uv run competesignal run
 ```
 
-The first full run reads 200 documents. It costs $0.80 to $1.05, depending on how often the
-conclusions are written again, and takes several minutes, mostly because of the API's rate limit.
-Answers are cached, so a repeat costs nothing unless something changed.
-
-To try it on a few documents first, add `--sample 40`. With too few documents, most groups have no
-benchmark; the page says so.
-
 Then open `output/report.html`. It works without a network connection.
+
+All the data is in the repository: our workbook, `business_package_quote_master_data.xlsx`, and the
+200 competitor documents in `competitor_docs/`. **The models' answers from our last run are there too,
+in `.cache/llm`.** So this run needs no API key, costs nothing and takes a minute or two. It works out
+every figure again from the data, but it does not call the models: it uses the answers they gave
+before, for the values read from the documents and for the findings.
+
+### Let the models answer again
+
+1. Create the settings file for your Anthropic API key, then open `.env` and fill in
+   `ANTHROPIC_API_KEY`:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Check the connection. This reads two documents and costs well under one cent:
+
+   ```bash
+   uv run competesignal check-llm
+   ```
+
+3. Delete the folder `.cache/llm` and run again. `git restore .cache` brings the saved answers back.
+
+This reads all 200 documents and writes new findings. It costs $0.80 to $1.05, depending on how often
+the findings are written again, and takes about five minutes, mostly because of the API's rate limit.
+Expect the same figures and the same message in other words. A new document, or a change to the
+workbook, the prompts or the models, also asks the models again, but only for what changed.
+
+To try it on a few documents, add `--sample 40`. This needs a key, as other figures need new findings.
+With too few documents, most groups have no benchmark; the page says so.
 
 Each step can also run alone, in this order:
 
@@ -317,7 +323,7 @@ Does another run give the same? We copied the code and the data to an empty fold
 answers, and ran everything again. All 395 figures and both lists of quotes came out the same. About
 1.4% of the values read from the documents were copied in another form, such as `AUD 21,900` for
 `21,900`, with no effect on any figure. The findings had other words and the same message. With the
-`.cache` folder copied as well, the words are the same too.
+saved answers in `.cache/llm`, the words are the same too.
 
 New quotes and documents in the same form need no change. Another country, product or column name does.
 

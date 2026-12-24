@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/kangaroo_hop/wattle_engineering_group_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4981,
+ "output_tokens": 1328,
+ "cost_usd": 0.0011621000000000001,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-873718\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 39,700\",\"total_payable\":\"AUD 43,685\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Wattle Engineering Group Pty Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 20,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-11-26\",\"expiry_date\":\"2027-11-26\"},{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Wattle Engineering Group Pty Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 19,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-11-26\",\"expiry_date\":\"2027-11-26\"}]}",
+ "response": {
+  "id": "chatcmpl-9073cc07-7501-42c8-8e70-2dabf4e5670f",
+  "created": 1798034729,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-873718\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 39,700\",\"total_payable\":\"AUD 43,685\",\"lines\":[{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Wattle Engineering Group Pty Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 20,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-11-26\",\"expiry_date\":\"2027-11-26\"},{\"insurer\":\"Kangaroo Hop Assurance\",\"insured_name\":\"Wattle Engineering Group Pty Ltd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"provides freight forwarding and warehousing services\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 19,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-11-26\",\"expiry_date\":\"2027-11-26\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm going through the policy schedule now, noting the insurer, insured, and broker, along with the country and industry details. The first line is a property and fire product, and I'm looking at how its name is worded.\n\nI'm settling the wording of the product names and premium figures, keeping them as printed in the schedule. The premiums are before GST, so I'll mark them exclusive, and I'm filling in the limits, deductibles, and effective dates for both lines.\n\nI'm working out the output format now: a single line of JSON with no markdown, fields in schema order. The industry text is \"provides freight forwarding and warehousing services,\" and the product names are \"Property / Fire\" and \"Workmen's Compensation,\" taken from the section headers.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm going through the policy schedule now, noting the insurer, insured, and broker, along with the country and industry details. The first line is a property and fire product, and I'm looking at how its name is worded.\n\nI'm settling the wording of the product names and premium figures, keeping them as printed in the schedule. The premiums are before GST, so I'll mark them exclusive, and I'm filling in the limits, deductibles, and effective dates for both lines.\n\nI'm working out the output format now: a single line of JSON with no markdown, fields in schema order. The industry text is \"provides freight forwarding and warehousing services,\" and the product names are \"Property / Fire\" and \"Workmen's Compensation,\" taken from the section headers.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm going through the policy schedule now, noting the insurer, insured, and broker, along with the country and industry details. The first line is a property and fire product, and I'm looking at how its name is worded.\n\nI'm settling the wording of the product names and premium figures, keeping them as printed in the schedule. The premiums are before GST, so I'll mark them exclusive, and I'm filling in the limits, deductibles, and effective dates for both lines.\n\nI'm working out the output format now: a single line of JSON with no markdown, fields in schema order. The industry text is \"provides freight forwarding and warehousing services,\" and the product names are \"Property / Fire\" and \"Workmen's Compensation,\" taken from the section headers.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1328,
+   "prompt_tokens": 4981,
+   "total_tokens": 6309,
+   "completion_tokens_details": {
+    "reasoning_tokens": 783,
+    "text_tokens": 545
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4981,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

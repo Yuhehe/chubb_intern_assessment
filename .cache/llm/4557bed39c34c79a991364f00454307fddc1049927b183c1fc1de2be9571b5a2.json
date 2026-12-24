@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/silver_fabrication_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5115,
+ "output_tokens": 1351,
+ "cost_usd": 0.0011870000000000001,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-257646\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 34,000\",\"total_payable\":\"AUD 37,415\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Fabrication Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 20,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Fabrication Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 5,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Fabrication Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 8,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"}]}",
+ "response": {
+  "id": "chatcmpl-73c0c9c5-7f0b-44f2-bc2a-4db80267a7eb",
+  "created": 1798034701,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-257646\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 34,000\",\"total_payable\":\"AUD 37,415\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Fabrication Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 20,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Fabrication Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 5,200\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Silver Fabrication Pty Ltd\",\"broker_name\":\"Keystone Risk Partners\",\"country\":\"AU\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 8,700\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-10-31\",\"expiry_date\":\"2027-10-31\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm assembling the policy schedule as a single-line JSON object. The policy number is POL-AU-257646, with no previous policy number and no renewal due date. The GST rate is 10%, the base premium is AUD 34,000, and the total payable is AUD 37,415 with three line items to include.\n\nI'm settling on the remaining fields: the insured is Silver Fabrication Pty Ltd, broker Keystone Risk Partners, country AU, and the product is Property / Fire, with Burglary and Public Liability also listed. The premiums are AUD 20,100, 5,200, and 8,700, quoted before GST, and the limits and deductibles for each section are set, so I'll write the JSON on one line.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm assembling the policy schedule as a single-line JSON object. The policy number is POL-AU-257646, with no previous policy number and no renewal due date. The GST rate is 10%, the base premium is AUD 34,000, and the total payable is AUD 37,415 with three line items to include.\n\nI'm settling on the remaining fields: the insured is Silver Fabrication Pty Ltd, broker Keystone Risk Partners, country AU, and the product is Property / Fire, with Burglary and Public Liability also listed. The premiums are AUD 20,100, 5,200, and 8,700, quoted before GST, and the limits and deductibles for each section are set, so I'll write the JSON on one line.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm assembling the policy schedule as a single-line JSON object. The policy number is POL-AU-257646, with no previous policy number and no renewal due date. The GST rate is 10%, the base premium is AUD 34,000, and the total payable is AUD 37,415 with three line items to include.\n\nI'm settling on the remaining fields: the insured is Silver Fabrication Pty Ltd, broker Keystone Risk Partners, country AU, and the product is Property / Fire, with Burglary and Public Liability also listed. The premiums are AUD 20,100, 5,200, and 8,700, quoted before GST, and the limits and deductibles for each section are set, so I'll write the JSON on one line.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1351,
+   "prompt_tokens": 5115,
+   "total_tokens": 6466,
+   "completion_tokens_details": {
+    "reasoning_tokens": 625,
+    "text_tokens": 726
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5115,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

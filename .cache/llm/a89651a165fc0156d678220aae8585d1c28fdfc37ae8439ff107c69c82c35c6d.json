@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/vegemite_shield/royal_packaging_holdings_pty_ltd_quotation.jpg",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3087,
+ "output_tokens": 756,
+ "cost_usd": 0.0006866999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"VEGEMITE SHIELD INSURANCE\",\"insured_name\":\"Royal Packaging Holdings Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"~ AUD 11,100\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"30/10/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-c15725a5-d990-4e84-a32a-4455f4e93a68",
+  "created": 1798034713,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"VEGEMITE SHIELD INSURANCE\",\"insured_name\":\"Royal Packaging Holdings Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"~ AUD 11,100\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"30/10/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm noting the quote is from Vegemite Shield Insurance for Royal Packaging Holdings, a business interruption cover, with the business in financial services in Australia. The premium is shown as about AUD 11,100 for this cover alone, and I'll keep the tilde as printed.\n\nI'm settling on the premium as printed, \"~ AUD 11,100\", tilde included, and noting the limit at AUD 2,000,000 and the deductible at AUD 2,500. The effective date is 30/10/2026, and I'm leaving the expiry, broker, policy number, tax and total fields empty since none are stated.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm noting the quote is from Vegemite Shield Insurance for Royal Packaging Holdings, a business interruption cover, with the business in financial services in Australia. The premium is shown as about AUD 11,100 for this cover alone, and I'll keep the tilde as printed.\n\nI'm settling on the premium as printed, \"~ AUD 11,100\", tilde included, and noting the limit at AUD 2,000,000 and the deductible at AUD 2,500. The effective date is 30/10/2026, and I'm leaving the expiry, broker, policy number, tax and total fields empty since none are stated.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm noting the quote is from Vegemite Shield Insurance for Royal Packaging Holdings, a business interruption cover, with the business in financial services in Australia. The premium is shown as about AUD 11,100 for this cover alone, and I'll keep the tilde as printed.\n\nI'm settling on the premium as printed, \"~ AUD 11,100\", tilde included, and noting the limit at AUD 2,000,000 and the deductible at AUD 2,500. The effective date is 30/10/2026, and I'm leaving the expiry, broker, policy number, tax and total fields empty since none are stated.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 756,
+   "prompt_tokens": 3087,
+   "total_tokens": 3843,
+   "completion_tokens_details": {
+    "reasoning_tokens": 474,
+    "text_tokens": 282
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3087,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

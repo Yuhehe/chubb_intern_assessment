@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/eastern_printing_group_pty_ltd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5586,
+ "output_tokens": 1437,
+ "cost_usd": 0.0012771,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-413579\",\"previous_policy_number\":\"POL-AU-413579-PY\",\"renewal_due_date\":\"2027-09-11\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 36,400\",\"total_payable\":\"AUD 40,055\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Eastern Printing Group Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 19,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-11\",\"expiry_date\":\"2027-10-11\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Eastern Printing Group Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 7,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-10-11\",\"expiry_date\":\"2027-10-11\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Eastern Printing Group Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 10,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-10-11\",\"expiry_date\":\"2027-10-11\"}]}",
+ "response": {
+  "id": "chatcmpl-ca629fdd-486e-4f88-8949-e13a68be5b8e",
+  "created": 1798034696,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-413579\",\"previous_policy_number\":\"POL-AU-413579-PY\",\"renewal_due_date\":\"2027-09-11\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 36,400\",\"total_payable\":\"AUD 40,055\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Eastern Printing Group Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 19,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-11\",\"expiry_date\":\"2027-10-11\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Eastern Printing Group Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 7,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-10-11\",\"expiry_date\":\"2027-10-11\"},{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Eastern Printing Group Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"provides corporate financial and advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"AUD\",\"premium\":\"AUD 10,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-10-11\",\"expiry_date\":\"2027-10-11\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling the renewal details into a JSON structure: the policy numbers, the renewal due date, and the GST at 10%. I'm also noting the total before tax and the payable amount of 40,055, which appears on the invoice.\n\nI'm listing the three covers on the policy, including the Property / Fire line with its AUD 19,100 premium, AUD 1,000,000 sum insured, and AUD 1,000 deductible, and checking the insurer, insured, and broker names.\n\nNow I'm finishing the date, then moving on to the other two lines: Public Liability at AUD 7,000 with a AUD 1,000,000 limit and AUD 5,000 deductible, and Business Interruption at AUD 10,300 with a AUD 2,000,000 limit and AUD 2,500 deductible. I'll note that premium tax is exclusive on every line and everything stays in AUD, then write it out as a single line of JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling the renewal details into a JSON structure: the policy numbers, the renewal due date, and the GST at 10%. I'm also noting the total before tax and the payable amount of 40,055, which appears on the invoice.\n\nI'm listing the three covers on the policy, including the Property / Fire line with its AUD 19,100 premium, AUD 1,000,000 sum insured, and AUD 1,000 deductible, and checking the insurer, insured, and broker names.\n\nNow I'm finishing the date, then moving on to the other two lines: Public Liability at AUD 7,000 with a AUD 1,000,000 limit and AUD 5,000 deductible, and Business Interruption at AUD 10,300 with a AUD 2,000,000 limit and AUD 2,500 deductible. I'll note that premium tax is exclusive on every line and everything stays in AUD, then write it out as a single line of JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling the renewal details into a JSON structure: the policy numbers, the renewal due date, and the GST at 10%. I'm also noting the total before tax and the payable amount of 40,055, which appears on the invoice.\n\nI'm listing the three covers on the policy, including the Property / Fire line with its AUD 19,100 premium, AUD 1,000,000 sum insured, and AUD 1,000 deductible, and checking the insurer, insured, and broker names.\n\nNow I'm finishing the date, then moving on to the other two lines: Public Liability at AUD 7,000 with a AUD 1,000,000 limit and AUD 5,000 deductible, and Business Interruption at AUD 10,300 with a AUD 2,000,000 limit and AUD 2,500 deductible. I'll note that premium tax is exclusive on every line and everything stays in AUD, then write it out as a single line of JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1437,
+   "prompt_tokens": 5586,
+   "total_tokens": 7023,
+   "completion_tokens_details": {
+    "reasoning_tokens": 682,
+    "text_tokens": 755
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5586,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

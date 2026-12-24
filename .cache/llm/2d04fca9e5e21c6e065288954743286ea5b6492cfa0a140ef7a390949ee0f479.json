@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/royal_wholesale_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4926,
+ "output_tokens": 1180,
+ "cost_usd": 0.0010826,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-521141\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 26,400\",\"total_payable\":\"AUD 29,055\",\"lines\":[{\"insurer\":\"Opera House Mutual\",\"insured_name\":\"Royal Wholesale Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 21,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-08-28\",\"expiry_date\":\"2027-08-28\"},{\"insurer\":\"Opera House Mutual\",\"insured_name\":\"Royal Wholesale Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 5,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-08-28\",\"expiry_date\":\"2027-08-28\"}]}",
+ "response": {
+  "id": "chatcmpl-8801615e-6085-4e3e-89a7-74ba222f0716",
+  "created": 1798034701,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-521141\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 26,400\",\"total_payable\":\"AUD 29,055\",\"lines\":[{\"insurer\":\"Opera House Mutual\",\"insured_name\":\"Royal Wholesale Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 21,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-08-28\",\"expiry_date\":\"2027-08-28\"},{\"insurer\":\"Opera House Mutual\",\"insured_name\":\"Royal Wholesale Pty. Ltd.\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 5,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-08-28\",\"expiry_date\":\"2027-08-28\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling out the policy schedule details: the policy number is POL-AU-521141, there's no previous policy number or renewal date, and tax is GST at 10%. The base premium is AUD 26,400 and the total premium due is AUD 29,055. I'm also noting that the tax invoice shows a total payable of 29 as well.\n\nI'm filling in the two cover lines now: the first is Property / Fire for Royal Wholesale with a AUD 21,100 premium, a AUD 1,000,000 limit and a AUD 1,000 deductible, and the second is Burglary at AUD 5,300 with a AUD 5,000,000 limit and a AUD 10,000 deductible. Both run from 2026-08-28 to 2027-08-28, and I'm treating the premiums as exclusive of GST since that tax is added afterwards.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling out the policy schedule details: the policy number is POL-AU-521141, there's no previous policy number or renewal date, and tax is GST at 10%. The base premium is AUD 26,400 and the total premium due is AUD 29,055. I'm also noting that the tax invoice shows a total payable of 29 as well.\n\nI'm filling in the two cover lines now: the first is Property / Fire for Royal Wholesale with a AUD 21,100 premium, a AUD 1,000,000 limit and a AUD 1,000 deductible, and the second is Burglary at AUD 5,300 with a AUD 5,000,000 limit and a AUD 10,000 deductible. Both run from 2026-08-28 to 2027-08-28, and I'm treating the premiums as exclusive of GST since that tax is added afterwards.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling out the policy schedule details: the policy number is POL-AU-521141, there's no previous policy number or renewal date, and tax is GST at 10%. The base premium is AUD 26,400 and the total premium due is AUD 29,055. I'm also noting that the tax invoice shows a total payable of 29 as well.\n\nI'm filling in the two cover lines now: the first is Property / Fire for Royal Wholesale with a AUD 21,100 premium, a AUD 1,000,000 limit and a AUD 1,000 deductible, and the second is Burglary at AUD 5,300 with a AUD 5,000,000 limit and a AUD 10,000 deductible. Both run from 2026-08-28 to 2027-08-28, and I'm treating the premiums as exclusive of GST since that tax is added afterwards.\n\n",
+        "signature": "CAQSshEKEAgkGAI4AUIIdGhpbmtpbmcSDEOFr2jIu1fznxSEwhoMxG/OEfUWbvcIizvYIjDqzLGhMkK69Yb2LGzcAsqQ+E0aN14fuyY3OK7kDMv0U/vPFAURpzLK9bK0klrn0j0qzxACKWZN08G4dBwYDW/g5cZg/zmEXESzfgRyCIH34KNGunCaUecGRQ+Mimr6sVnu0zYj03S3YpXqgzTfRxmOUC6hhN5nlPQsVsn3mIX5Xu6q19rYO8Xig0rzAt5/7odLdcpn3Uh/F0e0qq3qMCL21x8xcHq4tCn11HgIra/eP4Rl9HMmZ5mXhsYDp00wYk1Z2wB+txTv6ysM1IygyfyHgQBnS2a3ipVBIwJaTLrbou7Zxdjn2W+ceHH2nhjQ15EBZfVXYxRyUTxMIFfiJdvFwVG9ce1aw8QpimdKdQHcTCIrzayl45OSE+3dS83RjrfawyBAbC1n0S+Ig1aPx+lYaCjd3xB8fYCqCimSi7sj5QzuY1vbbmlSYbo2uMBfNE9femqiW0Du0N5MTs5xEX0ssrDK85b/V317viNCQ7oenE3Cf9z8A4wmoSKyNWHN3NOXaaq+KvTlM8xgRekSKg7PEJdS/aKiu92sZtC8pNNTon6XF7GsSBX+ZahZFbOGmQPwo/1OqXtGteeUV/bEdx2WbZoc9CcEeOWnACoc6QS7NnXa+IVEk1a1ZdYyFNZuHWSyKt2vAHSrWvCybzmGCOqy0gq4LEFT5CTH9vCOMMYUZQtbZBbXgT6HUgFx/nlENj9G5xn3bsEKC2seJLVcI62sclpiA1lnySPJ/RrDco8uKD6yvqpgr9o4wZ48YlSaGzAx93CMD3WFKYVLnCUimxgzHdcNA5yC3WSUBOv30fiwqS64BFZsHNTvuf8eAYrjQXqSjo7hLxdOOHBPrUpuyDoaW58c1RF+RyvyVlM0fFcWB+cRiSYLPeql8E69L6YNg0i/Bsk+ueb2GNyTpazXs3TRUbu3TYwH07UWy/TO5UOW1OPKL/WqB74wDqZ9BEYv9KR9yO5Z2chvk/V9jQ1PbebfgP5pj5h60iQV8sq+GBo3Sb84WQX1W+LXCkBH3lMeZZYU8dsxVVev1ap/ePTLdf7+C8b07E8JuDD1qxNtp8Wr5wNcW2ZR0L8vVBNez/+kYfyGKnVKPvENVAAIGgTAwGgV0TjlY0GbH2pAIuSG6oCoyVHQxgUNtbGS6vfls/SUXE8msqm73Bib5DdP1L5KORLk2Pc9hMmjxC/PSECLkah98Xm6Vfa8+lRlJTBg9bB+FDqjjC+g6JP53Ugkrd7rs1xXvwf6cN5DY+jVFudOxkAhzkekNnp5CZ3Y3YQKZ1FHfID0VBM7WfWwVdJKRD5L6mb/TWMjmN5H2TFSTYmohn4yKVNDw5a7oX2B1Gd8Zs09VhXTwRvYPXnsZ7XzQ49pkPDa7KW79gZpyJmHPV8QobJcaSZma3W85ehE/b7AdA/OPqBQGOlDH941Hsqr2MxscU3J9yyXLEwmVXtl7tR2Z9n8OJd+mAdWnxM34Zv8jjD9fn3iDx5RX3vXj4axu5IqZZ1uMw5Ktz8oorHmU3Ro4hvubFDCzIo5Jmv7wosralYjFh6t7ph8fJUzY45wl9qAEEWKKtMbgkrSRDheATl5fQZWSUU5UMf+CUntpDhUkAEya+iw4eriCXWR09qbk2u55mo7R3YrE8EcV8KEPgufhkmwIJ58zVfSNmTPD3iu+CHoXUaa+yyo4ZRGF0bw8g9bqAhl2JBOvUShJ3WLx59X3BLYOr6aAyYb6Zs06X43E3cRUsEyh36Z3ohXZGLvqjJrNWV+VMwZT1UlQzTjJovdsMyiRBxh12gtt8udO2734b51xdmOoem4Z+WJ1kbK7BTjN71YDRnR4Rgk6sURfcCqZd2fVdCfiDbyU84FJGUDAFJ5r4HiG/RXLA56L7i5RkUVKdUPKP2dbucxag8GYJXlQEADY5jVJhDnAHgiLEVxSZxSN9u2FsxoI13l9aRhFTwg/3raB3WIuvbgJaOnKtl3g/jWPW5ZQ6drsowqHL+06BE4T9k5r6R7XBzAn367D7vOhwHqw+QdMQWsA6jh+iSRGLYIFazFEF1bD/DFDkuJc+C+KP8RbsrWHtDWFBWoVURXn9Sz4w4IwBCiWm3T+iiKddVpzIGGKaTJSjezuqPMWerpae/8u4iMI+rHBdKy5+z3UXTKn4FqFQrvR756byI4rlMDAVMZXwb7XTWB3726HQsPnbv79bKVUypPX3ndNUs60XGyz5u7L02jmKPZbT4eMvqv27Zuogd58hEfBn26gvVF3cbdWCX8fgq6dzPBsr3yYACMDKPfAO/x2ho0nf6Q1wIGHgS2M4WqEd1cMcq2uFw4QdxnGtNurgfV+Ds5fXdwJH0BhSWjeDLBF6uArr+sj4M6YOgTKDqtqycYTcRUOSeXFL16Hc2kaB6bF+eGCTEBMCf70q5WrmA5WOz0MS+aPPFTukhVITbJdzpBoPp9sQ0SxnB3nz8HjA0LoqA70+DhD0bEnj+2zrmWNIOtLITzzK3MxT7C4/UIdiYf6qNV//Zwb7pEIoslJY9EYxwWBUM9H6OLkEthXMXrbeVv1R+c5gfY0kvjBFDteXQA5LBXN2IqkZ/QzGwDd/Mgxn3rvpgabbqd0VJdJ6TT4PFd9LfWDkcRT44C39uS6ONIA5yLmHsJ3pAtI3AN9+acNrn1rC/v5RzM4Z1hqYJIWXgTf6EaW11rYFCpMe6kp3Q6xNJx9I89yu2pkupsLY6YP3ypvY5i8Gbh1+yiPiGd9Jbe4tfkng/lqRoT2VwU9mue2plqavYt9yHko1zOzMFBY+tYqsUWs8VsRKZVHnuDHZRZsEFPB9vWzL0wrDkQ2rQ0Zjg1Qx5HxfYzgd9XxPH/cnShpcFUNipviJew0/D3StnhisAT6dGGjYoeWz11B0O3FnodHcorFzE92WkhhcASBLwhQ2X/zdY8rI0YAQ=="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1180,
+   "prompt_tokens": 4926,
+   "total_tokens": 6106,
+   "completion_tokens_details": {
+    "reasoning_tokens": 649,
+    "text_tokens": 531
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4926,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

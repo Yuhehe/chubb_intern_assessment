@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/durian_shield/silver_supplies_holdings_sdn_bhd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4888,
+ "output_tokens": 1338,
+ "cost_usd": 0.0011578,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-760023\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 20,500\",\"total_payable\":\"MYR 21,740\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Silver Supplies Holdings Sdn Bhd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"MY\",\"industry_text\":\"Menjalankan perniagaan runcit pelbagai cawangan / Operates a multi-outlet retail business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 13,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-11-11\",\"expiry_date\":\"2027-11-11\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Silver Supplies Holdings Sdn Bhd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"MY\",\"industry_text\":\"Menjalankan perniagaan runcit pelbagai cawangan / Operates a multi-outlet retail business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 6,700\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-11-11\",\"expiry_date\":\"2027-11-11\"}]}",
+ "response": {
+  "id": "chatcmpl-f5a435d9-c633-4b83-a32d-5be3f877a415",
+  "created": 1798034820,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-760023\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 20,500\",\"total_payable\":\"MYR 21,740\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Silver Supplies Holdings Sdn Bhd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"MY\",\"industry_text\":\"Menjalankan perniagaan runcit pelbagai cawangan / Operates a multi-outlet retail business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 13,800\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 1,000\",\"effective_date\":\"2026-11-11\",\"expiry_date\":\"2027-11-11\"},{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Silver Supplies Holdings Sdn Bhd\",\"broker_name\":\"Horizon Insurance Brokers\",\"country\":\"MY\",\"industry_text\":\"Menjalankan perniagaan runcit pelbagai cawangan / Operates a multi-outlet retail business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"MYR\",\"premium\":\"MYR 6,700\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 5,000,000\",\"deductible\":\"MYR 10,000\",\"effective_date\":\"2026-11-11\",\"expiry_date\":\"2027-11-11\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reading through the policy schedule now: the policy number is POL-MY-760023, with no previous policy or renewal due date listed. The tax is SST at 6%, the base premium before tax is MYR 20,500, and the total premium due is MYR 21,740, which I'm noting already includes processing charges.\n\nI'm working out the line items now: the insurer, insured, and broker names, plus the Malaysian industry description and the retail trade label. For the cover, I'm settling on \"Property / Fire\" as the name, with premiums of MYR 13,800 for the first line and MYR 6,700 for the second, all before SST.\n\nI'm pinning down the coverage figures now: Section 1 total sum insured is MYR 2,000,000, Section 2 is MYR 5,000,000, and the deductibles are MYR 1,000 and MYR 10,000. The policy runs from 2026-11-11 to 2027-11-11, and I'm treating the clauses as sub-limits to ignore. The second line is Public Liability.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reading through the policy schedule now: the policy number is POL-MY-760023, with no previous policy or renewal due date listed. The tax is SST at 6%, the base premium before tax is MYR 20,500, and the total premium due is MYR 21,740, which I'm noting already includes processing charges.\n\nI'm working out the line items now: the insurer, insured, and broker names, plus the Malaysian industry description and the retail trade label. For the cover, I'm settling on \"Property / Fire\" as the name, with premiums of MYR 13,800 for the first line and MYR 6,700 for the second, all before SST.\n\nI'm pinning down the coverage figures now: Section 1 total sum insured is MYR 2,000,000, Section 2 is MYR 5,000,000, and the deductibles are MYR 1,000 and MYR 10,000. The policy runs from 2026-11-11 to 2027-11-11, and I'm treating the clauses as sub-limits to ignore. The second line is Public Liability.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reading through the policy schedule now: the policy number is POL-MY-760023, with no previous policy or renewal due date listed. The tax is SST at 6%, the base premium before tax is MYR 20,500, and the total premium due is MYR 21,740, which I'm noting already includes processing charges.\n\nI'm working out the line items now: the insurer, insured, and broker names, plus the Malaysian industry description and the retail trade label. For the cover, I'm settling on \"Property / Fire\" as the name, with premiums of MYR 13,800 for the first line and MYR 6,700 for the second, all before SST.\n\nI'm pinning down the coverage figures now: Section 1 total sum insured is MYR 2,000,000, Section 2 is MYR 5,000,000, and the deductibles are MYR 1,000 and MYR 10,000. The policy runs from 2026-11-11 to 2027-11-11, and I'm treating the clauses as sub-limits to ignore. The second line is Public Liability.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1338,
+   "prompt_tokens": 4888,
+   "total_tokens": 6226,
+   "completion_tokens_details": {
+    "reasoning_tokens": 759,
+    "text_tokens": 579
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4888,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

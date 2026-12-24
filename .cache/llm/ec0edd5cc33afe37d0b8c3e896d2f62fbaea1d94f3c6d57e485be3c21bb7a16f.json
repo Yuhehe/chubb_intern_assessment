@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/victoria_harbour/lucky_printing_holdings_ltd_quotation.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4203,
+ "output_tokens": 778,
+ "cost_usd": 0.0008093,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"VICTORIA HARBOUR MUTUAL\",\"insured_name\":\"Lucky Printing Holdings Limited\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 20,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"22/11/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-f2d6e263-88b3-44fb-8fc1-61bba9439636",
+  "created": 1798034719,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"VICTORIA HARBOUR MUTUAL\",\"insured_name\":\"Lucky Printing Holdings Limited\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 20,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD2,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"22/11/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm sorting out the basics of this document: it looks like a single insurance quote from Victoria Harbour Mutual for Lucky Printing Holdings Limited, a Hong Kong food manufacturer, under a property/fire product. I'm noting the premium as printed, HKD 20,600, and the HKD 2,000,000 limit.\n\nI'm settling the remaining fields now: the effective date is 22/11/2026, the expiry, premium tax, broker and policy number aren't printed, and the only premium shown is the annual HKD 20,600, so I won't treat it as a total. I'll leave the totals empty and record the document as a single quote, dropping the tilde and keeping the amount as \"HKD 20,600\".\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm sorting out the basics of this document: it looks like a single insurance quote from Victoria Harbour Mutual for Lucky Printing Holdings Limited, a Hong Kong food manufacturer, under a property/fire product. I'm noting the premium as printed, HKD 20,600, and the HKD 2,000,000 limit.\n\nI'm settling the remaining fields now: the effective date is 22/11/2026, the expiry, premium tax, broker and policy number aren't printed, and the only premium shown is the annual HKD 20,600, so I won't treat it as a total. I'll leave the totals empty and record the document as a single quote, dropping the tilde and keeping the amount as \"HKD 20,600\".\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm sorting out the basics of this document: it looks like a single insurance quote from Victoria Harbour Mutual for Lucky Printing Holdings Limited, a Hong Kong food manufacturer, under a property/fire product. I'm noting the premium as printed, HKD 20,600, and the HKD 2,000,000 limit.\n\nI'm settling the remaining fields now: the effective date is 22/11/2026, the expiry, premium tax, broker and policy number aren't printed, and the only premium shown is the annual HKD 20,600, so I won't treat it as a total. I'll leave the totals empty and record the document as a single quote, dropping the tilde and keeping the amount as \"HKD 20,600\".\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 778,
+   "prompt_tokens": 4203,
+   "total_tokens": 4981,
+   "completion_tokens_details": {
+    "reasoning_tokens": 497,
+    "text_tokens": 281
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4203,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

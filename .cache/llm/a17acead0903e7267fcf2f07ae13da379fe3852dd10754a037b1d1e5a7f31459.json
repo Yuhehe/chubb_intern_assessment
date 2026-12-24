@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/sunrise_industries_pty_ltd_renewal_notice.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4540,
+ "output_tokens": 1023,
+ "cost_usd": 0.0009655,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-842902\",\"previous_policy_number\":\"POL-AU-842902-PY\",\"renewal_due_date\":\"2027-05-10\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 18,600\",\"total_payable\":\"AUD 20,475\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Sunrise Industries Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 18,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-06-09\",\"expiry_date\":\"2027-06-09\"}]}",
+ "response": {
+  "id": "chatcmpl-35aa3adf-4a13-4f1b-b435-9aea05463e05",
+  "created": 1798034736,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-842902\",\"previous_policy_number\":\"POL-AU-842902-PY\",\"renewal_due_date\":\"2027-05-10\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 18,600\",\"total_payable\":\"AUD 20,475\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Sunrise Industries Pty Ltd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"manufactures packaged food products for wholesale distribution\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 18,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-06-09\",\"expiry_date\":\"2027-06-09\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm checking the document as a renewal notice: policy POL-AU-842902 with the previous policy POL-AU-842902-PY, renewal due 10 May 2027, and GST at 10%. The pre-tax total of AUD 18,600 is printed as \"Total Base Premium,\" and I'm weighing whether the currency belongs in the value, given the instruction to copy values exactly as printed.\n\nI'm settling on \"AUD 18,600\" for the pre-tax total and \"AUD 20,475\" for the payable amount, copying both as printed even though they don't match the arithmetic, since the extra 15 appears to be a fee. For the product, I'm going with \"Property / Fire\" as the cover name.\n\nI'm setting the deductible at AUD 5,000, the effective date at 9 June 2026 and expiry at 9 June 2027, with the sum insured at AUD 2,000,000. The occupation field says \"Retail premises,\" which conflicts with the business description, but I'll go with the industry taken from the business. Next, I'm settling the output as a single-line JSON object with every field and the Lines fields filled in.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm checking the document as a renewal notice: policy POL-AU-842902 with the previous policy POL-AU-842902-PY, renewal due 10 May 2027, and GST at 10%. The pre-tax total of AUD 18,600 is printed as \"Total Base Premium,\" and I'm weighing whether the currency belongs in the value, given the instruction to copy values exactly as printed.\n\nI'm settling on \"AUD 18,600\" for the pre-tax total and \"AUD 20,475\" for the payable amount, copying both as printed even though they don't match the arithmetic, since the extra 15 appears to be a fee. For the product, I'm going with \"Property / Fire\" as the cover name.\n\nI'm setting the deductible at AUD 5,000, the effective date at 9 June 2026 and expiry at 9 June 2027, with the sum insured at AUD 2,000,000. The occupation field says \"Retail premises,\" which conflicts with the business description, but I'll go with the industry taken from the business. Next, I'm settling the output as a single-line JSON object with every field and the Lines fields filled in.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm checking the document as a renewal notice: policy POL-AU-842902 with the previous policy POL-AU-842902-PY, renewal due 10 May 2027, and GST at 10%. The pre-tax total of AUD 18,600 is printed as \"Total Base Premium,\" and I'm weighing whether the currency belongs in the value, given the instruction to copy values exactly as printed.\n\nI'm settling on \"AUD 18,600\" for the pre-tax total and \"AUD 20,475\" for the payable amount, copying both as printed even though they don't match the arithmetic, since the extra 15 appears to be a fee. For the product, I'm going with \"Property / Fire\" as the cover name.\n\nI'm setting the deductible at AUD 5,000, the effective date at 9 June 2026 and expiry at 9 June 2027, with the sum insured at AUD 2,000,000. The occupation field says \"Retail premises,\" which conflicts with the business description, but I'll go with the industry taken from the business. Next, I'm settling the output as a single-line JSON object with every field and the Lines fields filled in.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1023,
+   "prompt_tokens": 4540,
+   "total_tokens": 5563,
+   "completion_tokens_details": {
+    "reasoning_tokens": 684,
+    "text_tokens": 339
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4540,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/all_others/golden_ventures_enterprise_quotation.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 6795,
+ "output_tokens": 965,
+ "cost_usd": 0.0011619999999999998,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Kinabalu Peak Mutual\",\"insured_name\":\"Golden Ventures Enterprise\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan pembangunan perisian dan IT / Provides software development and IT services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 12,200\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"23/06/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-e32d7605-dfe9-4083-9bfe-d16ad257eac8",
+  "created": 1798034722,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Kinabalu Peak Mutual\",\"insured_name\":\"Golden Ventures Enterprise\",\"broker_name\":\"\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan pembangunan perisian dan IT / Provides software development and IT services\",\"industry_label\":\"IT & Software Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 12,200\",\"premium_tax\":\"not_stated\",\"limit\":\"MYR 1,000,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"23/06/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling together the single quote's key details: Kinabalu Peak Mutual as insurer, Golden Ventures Enterprise as the insured, a Property / Fire product, and an IT and software services business in Malaysia. The premium is MYR 12,200, with no tax stated, so the tax field gets not_stated. I'm now wondering whether the printed total before tax should also be 12,200, since there's only one premium line.\n\nI'm leaning toward leaving the total fields empty, since no total is printed and the annual premium is the only figure, so I'd rather not guess. The rest of the values, including the legible 12,200 premium and the effective date, I'll keep as they are.\n\nI'm now filling in the remaining fields: no expiry, renewal, policy number, or tax name or rate. The product is Property / Fire, the insured is Golden Ventures Enterprise with no broker, and the limit and deductible are MYR 1,000,000 and MYR 2,500. The industry text stays in its Malay and English form, and the output will be one line of JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling together the single quote's key details: Kinabalu Peak Mutual as insurer, Golden Ventures Enterprise as the insured, a Property / Fire product, and an IT and software services business in Malaysia. The premium is MYR 12,200, with no tax stated, so the tax field gets not_stated. I'm now wondering whether the printed total before tax should also be 12,200, since there's only one premium line.\n\nI'm leaning toward leaving the total fields empty, since no total is printed and the annual premium is the only figure, so I'd rather not guess. The rest of the values, including the legible 12,200 premium and the effective date, I'll keep as they are.\n\nI'm now filling in the remaining fields: no expiry, renewal, policy number, or tax name or rate. The product is Property / Fire, the insured is Golden Ventures Enterprise with no broker, and the limit and deductible are MYR 1,000,000 and MYR 2,500. The industry text stays in its Malay and English form, and the output will be one line of JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling together the single quote's key details: Kinabalu Peak Mutual as insurer, Golden Ventures Enterprise as the insured, a Property / Fire product, and an IT and software services business in Malaysia. The premium is MYR 12,200, with no tax stated, so the tax field gets not_stated. I'm now wondering whether the printed total before tax should also be 12,200, since there's only one premium line.\n\nI'm leaning toward leaving the total fields empty, since no total is printed and the annual premium is the only figure, so I'd rather not guess. The rest of the values, including the legible 12,200 premium and the effective date, I'll keep as they are.\n\nI'm now filling in the remaining fields: no expiry, renewal, policy number, or tax name or rate. The product is Property / Fire, the insured is Golden Ventures Enterprise with no broker, and the limit and deductible are MYR 1,000,000 and MYR 2,500. The industry text stays in its Malay and English form, and the output will be one line of JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 965,
+   "prompt_tokens": 6795,
+   "total_tokens": 7760,
+   "completion_tokens_details": {
+    "reasoning_tokens": 673,
+    "text_tokens": 292
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 6795,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

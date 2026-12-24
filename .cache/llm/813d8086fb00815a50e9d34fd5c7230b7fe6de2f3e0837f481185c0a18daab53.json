@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/egg_tart/golden_brothers_company_limited_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4975,
+ "output_tokens": 1233,
+ "cost_usd": 0.001114,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-813853\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 30,200\",\"total_payable\":\"HKD 30,250\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Golden & Brothers Company Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 16,900\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-06-27\",\"expiry_date\":\"2027-06-27\"},{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Golden & Brothers Company Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Business Interruption - Loss of gross profit following an insured property damage event\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 13,300\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-06-27\",\"expiry_date\":\"2027-06-27\"}]}",
+ "response": {
+  "id": "chatcmpl-8ff965d1-fe96-4a24-b350-7277be932e07",
+  "created": 1798034779,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-HK-813853\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"HKD 30,200\",\"total_payable\":\"HKD 30,250\",\"lines\":[{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Golden & Brothers Company Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"HKD\",\"premium\":\"HKD 16,900\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-06-27\",\"expiry_date\":\"2027-06-27\"},{\"insurer\":\"Egg Tart Insurance Group\",\"insured_name\":\"Golden & Brothers Company Limited\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"HK\",\"industry_text\":\"operates a multi-outlet retail trading business\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Business Interruption - Loss of gross profit following an insured property damage event\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 13,300\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 5,000,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-06-27\",\"expiry_date\":\"2027-06-27\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm pulling out the policy number POL-HK-813853 and the document type, and noting that there's no previous policy number, renewal date, or tax information stated. The base premium is HKD 30,200 and the total payable is HKD 30,250, with the 50 HKD processing fee treated as a fee rather than tax.\n\nNow I'm going through the two covers on the schedule, starting with the insurer, insured, and broker details for the first line, which is a property and fire cover for a retail business in Central, Hong Kong.\n\nI'm filling in the second line as Business Interruption, with a HKD 5,000,000 limit, a HKD 1,000 deductible and a HKD 13,300 premium. I'm also noting that the sub-limits are clause details rather than separate lines, and that the output should be single-line JSON in schema key order.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm pulling out the policy number POL-HK-813853 and the document type, and noting that there's no previous policy number, renewal date, or tax information stated. The base premium is HKD 30,200 and the total payable is HKD 30,250, with the 50 HKD processing fee treated as a fee rather than tax.\n\nNow I'm going through the two covers on the schedule, starting with the insurer, insured, and broker details for the first line, which is a property and fire cover for a retail business in Central, Hong Kong.\n\nI'm filling in the second line as Business Interruption, with a HKD 5,000,000 limit, a HKD 1,000 deductible and a HKD 13,300 premium. I'm also noting that the sub-limits are clause details rather than separate lines, and that the output should be single-line JSON in schema key order.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm pulling out the policy number POL-HK-813853 and the document type, and noting that there's no previous policy number, renewal date, or tax information stated. The base premium is HKD 30,200 and the total payable is HKD 30,250, with the 50 HKD processing fee treated as a fee rather than tax.\n\nNow I'm going through the two covers on the schedule, starting with the insurer, insured, and broker details for the first line, which is a property and fire cover for a retail business in Central, Hong Kong.\n\nI'm filling in the second line as Business Interruption, with a HKD 5,000,000 limit, a HKD 1,000 deductible and a HKD 13,300 premium. I'm also noting that the sub-limits are clause details rather than separate lines, and that the output should be single-line JSON in schema key order.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1233,
+   "prompt_tokens": 4975,
+   "total_tokens": 6208,
+   "completion_tokens_details": {
+    "reasoning_tokens": 676,
+    "text_tokens": 557
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4975,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

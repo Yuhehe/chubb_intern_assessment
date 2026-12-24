@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/barrier_reef/prime_brothers_group_pty_ltd_quotation.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4563,
+ "output_tokens": 692,
+ "cost_usd": 0.0008022999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Prime & Brothers Group Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 5,400\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"27 Nov 2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-a865b2d9-7f4b-4ad4-93aa-78c5fd3466fa",
+  "created": 1798034709,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Prime & Brothers Group Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 5,400\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"27 Nov 2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm checking the insurance details for this quote: the insurer is Barrier Reef Mutual Assurance, the insured is Prime & Brothers Group Pty. Ltd. in Australia, with no broker listed, and the product is Burglary cover in AUD.\n\nI'm settling the remaining fields: the premium is AUD 5,400 as the only figure, with a limit of AUD 500,000, a deductible of AUD 5,000, and a quotation effective from 27 Nov 2026. Expiry, policy number, and the tax and total fields stay empty, since no total is actually printed and I'd rather not guess.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm checking the insurance details for this quote: the insurer is Barrier Reef Mutual Assurance, the insured is Prime & Brothers Group Pty. Ltd. in Australia, with no broker listed, and the product is Burglary cover in AUD.\n\nI'm settling the remaining fields: the premium is AUD 5,400 as the only figure, with a limit of AUD 500,000, a deductible of AUD 5,000, and a quotation effective from 27 Nov 2026. Expiry, policy number, and the tax and total fields stay empty, since no total is actually printed and I'd rather not guess.\n\n",
+       "signature": "CAQSpA0KEAgkGAI4AUIIdGhpbmtpbmcSDOkWFXCBFy3ZcXMOiBoM7hPeD38ZcoR4I828IjDk8rmvtcTZntai8Px2xNCZe3mePwTfCPb0rbd91mUplJTJ+tEdDo6qtS54U0My3G8qwQwdsnVvG+tcDdLQ77VgFz51aH4PRqK2jb4r8AusF6Rk56nmsTsHUX5E3ymDXFDijARoiJ1LFWy2RVVuZsBp80hsJTGQu20sVrFprUDQZwwbHz5ONceO9GvMxZH/2wAR3Z8kraAMiiioXdad+Hif6+AfXgl3fZWuUDiH2aw+vJgchyQ9kUWHTvyBXAB3tSK0fNs1ZJycnMh4CHyS6DogK7rugCDT/mlL2WntKgf0tgooitkKs+h9SaYqx6VzyLEHixuKeIAjOcnhRjEYuj8sY7zFojGAMaq3DRP5aY09uKgJDBFMtKjj+FgSuvoNGuE5JXtylspoOtBHOVa/LMeVqGqjtD8rTVt5j/tcB67/V8XhVRSpugEJs3gv6GISsTf+GSkTssqTKuTlkXJUC0lGdsGSnTRkGP9WXZZcYXWsr42P0UiF3xZQZTWtgratVdSnuzLhElT/xMoNhW+TGUU3xQp9jb6MapgyGXirQeWRAPdHdjc2qbjRrluruU2C56yndW5n7nOL9JPcBoG4K0LMVJqSEzqZctNlLqYiG6VBDfQOlCwRi5Dnf2ozDCMtCxur0vxWHqgpzNGpz12cnVXdsc/pfKYUPaup/SZoTEm1HQpBsq0aaYfM8GDdSmioWkJqqQNB6wmd1tql6Of0ciPeK2epSzK4UnvJSaB3XrtMEt9KiaUNN4w4VTO5h4leFvXcV8b2FwRI4a6/OTVSYlQFDGoewbHsILrW3zULxsP/4qLWWQTrdjik6xRvQF1i+ALzaz7myLrNvBZLinH0NyoKmJDxC1RXZwIsv7XDLI3bAMKFGhT8J6uuH527w8qsl6sAkgoNv5ShQ03pqKMHffFnonkLPuSMfxCC38woeesVAoOLxtYnFbh9Ue3A1ue04fGXOlmNXgNLsDFtnInWMvtYur5iBsS9kXEeWSGWGqi74xWSIVBwJQNPifQmS045zCbvWz/4h5IRNjS533hG6Jd54rI2P8D1tPhLbb4tiETOByIFxNfYuxUqwMbpO33pcF74RwKb0q7/SyW0k/UctqkJMF3uXe8pMzHxG8MGZbebZDBAImVEhLusw96d8ErB3ltoc6c1u7vj6Po0x8nqzG5d5wxng6CmBrD9189HeXJ4pHuHScYWjn4yz50es0wbR6hZooPprMR25ljCcMekmmtwCj8Ywzsc+U8cVzH2NCoB14RikqJS/vjn0R1lsYI8PIzFsyCM/XZffWWpTNPBoBvWoe87BFuibcrCBymz1rqNd2+l2ihzQYemc5eO48mgn9fWzD0kx0j83XWudC+eX28YF23Xj1V/gFB4tCiMNLwGPFoW4zsMXJQNcG6m7QPhQO3JWdxG4exshQqx1b7AU3qO95EeNDK6B95Lx+HbErcYqxyttGPRWHNrXOqk5NiCcoR1WSKYnMOqNhqo8uUyrackDqUz7Z4TpS1WGqIPJSLIaiW6FFjV0KTSdRMFi44v09wn2N91e5/mYjHXhn9unwNzYmkYqy1DUkLcDNWcBcuHPI0A+25dV8ZxhNm6iE4pMrj27e+jAXWrVVor3GxopASF/y1GHR5oLqXRRhpEho7LbIAROn4YAvk13t2RiIcRdYExPz4CXni7vjEnS9ppxxBMsepABN84XkDSs5rnYlyv7bwdTixXhe7vZMcaftf5zVgS7pz1803c66KPlg1rSOpECHoFLx4ZaPm4li2v9jq6xm+U+zq2fD4x85g/5ODuY2NNP75uLTGBUMejU7E1OOh4kcL0Dnb9p0knl8XXqlQkWok5KVBbb5iUjq9hgYA97gzXCFNzazQAYOoOrOyD0aaJbIVD9Ouxs+bQp+7muclI6Z5L7qN90YilekQUcN11AXnVX6wq5ZHi8qstwXnpQXtKnCeDyUSJO2RjQj5y3qxNhsFGBrV72GYLbuHdMPzYe2y/Ds4xe7Jf9Y59MS1g7nUjLFMjQc35sB209MskvCR/fydyFGt/nq9eCtevbCdSLSvY9/dqx78GG81uY06MkfPz/TyvxoPB3trVlr/ljKRfpFEI/UvvaZZ8vYwSfnnmLfFbwAEj3pWS/9mC25HOCjwS4tj+FvR6h6cUuKJNuu8eGyhJwbnhRu46b/pKEFxc9eD+Tt5c33gktx3O59WsfBNOrV4VxhgB"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm checking the insurance details for this quote: the insurer is Barrier Reef Mutual Assurance, the insured is Prime & Brothers Group Pty. Ltd. in Australia, with no broker listed, and the product is Burglary cover in AUD.\n\nI'm settling the remaining fields: the premium is AUD 5,400 as the only figure, with a limit of AUD 500,000, a deductible of AUD 5,000, and a quotation effective from 27 Nov 2026. Expiry, policy number, and the tax and total fields stay empty, since no total is actually printed and I'd rather not guess.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 692,
+   "prompt_tokens": 4563,
+   "total_tokens": 5255,
+   "completion_tokens_details": {
+    "reasoning_tokens": 419,
+    "text_tokens": 273
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4563,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

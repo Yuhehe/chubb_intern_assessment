@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/southern_cross_partners_holdings_pty_ltd_quotation.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2857,
+ "output_tokens": 732,
+ "cost_usd": 0.0006517000000000001,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Southern Cross & Partners Holdings Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Public Liability cover\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD10,200\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD1,000,000\",\"deductible\":\"AUD10,000\",\"effective_date\":\"2026-09-26\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-9ea24b12-237f-494f-8bea-d7daff252482",
+  "created": 1798034700,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Outback Trail Underwriters\",\"insured_name\":\"Southern Cross & Partners Holdings Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"chain of general merchandise retail stores\",\"industry_label\":\"Retail Trade\",\"product_text\":\"Public Liability cover\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD10,200\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD1,000,000\",\"deductible\":\"AUD10,000\",\"effective_date\":\"2026-09-26\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm going through the single quote: insurer Outback Trail Underwriters, insured Southern Cross & Partners Holdings Pty. Ltd., no broker listed, in Australia. The industry text reads \"general merchandise retail stores,\" which I'm mapping to Retail Trade, and the product is Public Liability cover in AUD. I'm now checking whether the AUD10,200 premium is inclusive or exclusive of tax, which isn't stated, so I'm marking it not_stated.\n\nI'm settling the remaining fields: policy number, previous policy, renewal date, and tax details are all absent, so they stay empty. For the totals, nothing is labeled as a total, and the AUD10,200 premium isn't clearly the amount payable, so I'll leave those empty too rather than guess. Then I'll output a single line of JSON with no markdown.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm going through the single quote: insurer Outback Trail Underwriters, insured Southern Cross & Partners Holdings Pty. Ltd., no broker listed, in Australia. The industry text reads \"general merchandise retail stores,\" which I'm mapping to Retail Trade, and the product is Public Liability cover in AUD. I'm now checking whether the AUD10,200 premium is inclusive or exclusive of tax, which isn't stated, so I'm marking it not_stated.\n\nI'm settling the remaining fields: policy number, previous policy, renewal date, and tax details are all absent, so they stay empty. For the totals, nothing is labeled as a total, and the AUD10,200 premium isn't clearly the amount payable, so I'll leave those empty too rather than guess. Then I'll output a single line of JSON with no markdown.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm going through the single quote: insurer Outback Trail Underwriters, insured Southern Cross & Partners Holdings Pty. Ltd., no broker listed, in Australia. The industry text reads \"general merchandise retail stores,\" which I'm mapping to Retail Trade, and the product is Public Liability cover in AUD. I'm now checking whether the AUD10,200 premium is inclusive or exclusive of tax, which isn't stated, so I'm marking it not_stated.\n\nI'm settling the remaining fields: policy number, previous policy, renewal date, and tax details are all absent, so they stay empty. For the totals, nothing is labeled as a total, and the AUD10,200 premium isn't clearly the amount payable, so I'll leave those empty too rather than guess. Then I'll output a single line of JSON with no markdown.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 732,
+   "prompt_tokens": 2857,
+   "total_tokens": 3589,
+   "completion_tokens_details": {
+    "reasoning_tokens": 458,
+    "text_tokens": 274
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2857,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "task": "extract",
+ "item": "hk/all_others/diamond_contractors_company_limited_quotation.xlsx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2852,
+ "output_tokens": 276,
+ "cost_usd": 0.0004232,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Ding Ding Tram Insurance\",\"insured_name\":\"Diamond Contractors Co. Ltd.\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 6,700\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-07-18\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-4d30ce9d-5621-446f-a417-9c02876956f2",
+  "created": 1798034755,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Ding Ding Tram Insurance\",\"insured_name\":\"Diamond Contractors Co. Ltd.\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"operates a group of casual dining restaurants and cafes\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"HKD\",\"premium\":\"HKD 6,700\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 1,000,000\",\"deductible\":\"HKD 5,000\",\"effective_date\":\"2026-07-18\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": null
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 276,
+   "prompt_tokens": 2852,
+   "total_tokens": 3128,
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "text_tokens": 276
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2852,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

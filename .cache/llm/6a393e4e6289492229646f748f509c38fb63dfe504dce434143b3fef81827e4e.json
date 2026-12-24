@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/blue_ocean_fabrication_pty_ltd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4745,
+ "output_tokens": 1047,
+ "cost_usd": 0.000998,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-674012\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 23,100\",\"total_payable\":\"AUD 25,425\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Blue Ocean Fabrication Pty. Ltd.\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 23,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-13\",\"expiry_date\":\"2027-10-13\"}]}",
+ "response": {
+  "id": "chatcmpl-3f955f9d-984d-4585-9472-68da59d02b36",
+  "created": 1798034730,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-674012\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 23,100\",\"total_payable\":\"AUD 25,425\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Blue Ocean Fabrication Pty. Ltd.\",\"broker_name\":\"Trident Broking\",\"country\":\"AU\",\"industry_text\":\"general contractor for building construction works\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 23,100\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-13\",\"expiry_date\":\"2027-10-13\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reading the policy schedule for POL-AU-674012, which has no previous policy and no renewal date. The GST is 10%, and the total payable of AUD 25,425 checks out: the 23,100 pre-tax total plus 2,310 GST is 25,410, and the 15 fee brings it to 25,425, matching the tax invoice.\n\nI'm settling on the printed total of AUD 23,100 before tax and copying the figures exactly as printed, currency included. For the cover line I'm pulling the insurer, insured, broker, and AU country details, with the industry as construction, and the product as Property / Fire. The AUD 23,100 is the premium for this cover alone, exclusive of GST, since the tax is added after the premiums.\n\nThe limit is the total sum insured of AUD 500,000 rather than a sub-limit, and the deductible is AUD 1,000. The policy runs from 2026-10-13 to 2027-10-13. The occupation field says retail premises, but the industry is general contractor, so I'll go with construction. The clauses are sub-limits rather than separate covers, so this stays a single line, and the output will be one JSON object with every key filled in, GST at 10%.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reading the policy schedule for POL-AU-674012, which has no previous policy and no renewal date. The GST is 10%, and the total payable of AUD 25,425 checks out: the 23,100 pre-tax total plus 2,310 GST is 25,410, and the 15 fee brings it to 25,425, matching the tax invoice.\n\nI'm settling on the printed total of AUD 23,100 before tax and copying the figures exactly as printed, currency included. For the cover line I'm pulling the insurer, insured, broker, and AU country details, with the industry as construction, and the product as Property / Fire. The AUD 23,100 is the premium for this cover alone, exclusive of GST, since the tax is added after the premiums.\n\nThe limit is the total sum insured of AUD 500,000 rather than a sub-limit, and the deductible is AUD 1,000. The policy runs from 2026-10-13 to 2027-10-13. The occupation field says retail premises, but the industry is general contractor, so I'll go with construction. The clauses are sub-limits rather than separate covers, so this stays a single line, and the output will be one JSON object with every key filled in, GST at 10%.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reading the policy schedule for POL-AU-674012, which has no previous policy and no renewal date. The GST is 10%, and the total payable of AUD 25,425 checks out: the 23,100 pre-tax total plus 2,310 GST is 25,410, and the 15 fee brings it to 25,425, matching the tax invoice.\n\nI'm settling on the printed total of AUD 23,100 before tax and copying the figures exactly as printed, currency included. For the cover line I'm pulling the insurer, insured, broker, and AU country details, with the industry as construction, and the product as Property / Fire. The AUD 23,100 is the premium for this cover alone, exclusive of GST, since the tax is added after the premiums.\n\nThe limit is the total sum insured of AUD 500,000 rather than a sub-limit, and the deductible is AUD 1,000. The policy runs from 2026-10-13 to 2027-10-13. The occupation field says retail premises, but the industry is general contractor, so I'll go with construction. The clauses are sub-limits rather than separate covers, so this stays a single line, and the output will be one JSON object with every key filled in, GST at 10%.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1047,
+   "prompt_tokens": 4745,
+   "total_tokens": 5792,
+   "completion_tokens_details": {
+    "reasoning_tokens": 739,
+    "text_tokens": 308
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4745,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "hk/all_others/silver_apparel_holdings_ltd_quotation.jpg",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 3285,
+ "output_tokens": 726,
+ "cost_usd": 0.0006915,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"旋風集團保險\",\"insured_name\":\"Silver Apparel Holdings Ltd\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"經營診所及醫療服務\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 11,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-06-23\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-5f5cf82b-5c11-4397-b5f0-b8282d221bac",
+  "created": 1798034713,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"旋風集團保險\",\"insured_name\":\"Silver Apparel Holdings Ltd\",\"broker_name\":\"\",\"country\":\"HK\",\"industry_text\":\"經營診所及醫療服務\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Business Interruption\",\"product_line\":\"Business Interruption\",\"currency\":\"HKD\",\"premium\":\"HKD 11,600\",\"premium_tax\":\"not_stated\",\"limit\":\"HKD 500,000\",\"deductible\":\"HKD 1,000\",\"effective_date\":\"2026-06-23\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm going through this insurance document now. The insurer is Cyclone Group Insurance, covering Silver Apparel Holdings Ltd under a Business Interruption policy for a healthcare services business in Hong Kong, with an annual premium of HKD 11,600. I'm also noting the HKD 500,000 limit and HKD 1,000 deductible, and I'm about to check the effective date.\n\nI'm filling in the remaining fields: no broker, expiry, policy number, or tax details are stated, so those stay empty, and the premium tax is marked as not stated. I'm also mapping the healthcare industry text to the Healthcare Services label, and recording the Business Interruption product line along with the HKD premium, limit, deductible, and effective date. The scanned copy seems readable enough, so I'll format the output as single-line JSON.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm going through this insurance document now. The insurer is Cyclone Group Insurance, covering Silver Apparel Holdings Ltd under a Business Interruption policy for a healthcare services business in Hong Kong, with an annual premium of HKD 11,600. I'm also noting the HKD 500,000 limit and HKD 1,000 deductible, and I'm about to check the effective date.\n\nI'm filling in the remaining fields: no broker, expiry, policy number, or tax details are stated, so those stay empty, and the premium tax is marked as not stated. I'm also mapping the healthcare industry text to the Healthcare Services label, and recording the Business Interruption product line along with the HKD premium, limit, deductible, and effective date. The scanned copy seems readable enough, so I'll format the output as single-line JSON.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm going through this insurance document now. The insurer is Cyclone Group Insurance, covering Silver Apparel Holdings Ltd under a Business Interruption policy for a healthcare services business in Hong Kong, with an annual premium of HKD 11,600. I'm also noting the HKD 500,000 limit and HKD 1,000 deductible, and I'm about to check the effective date.\n\nI'm filling in the remaining fields: no broker, expiry, policy number, or tax details are stated, so those stay empty, and the premium tax is marked as not stated. I'm also mapping the healthcare industry text to the Healthcare Services label, and recording the Business Interruption product line along with the HKD premium, limit, deductible, and effective date. The scanned copy seems readable enough, so I'll format the output as single-line JSON.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 726,
+   "prompt_tokens": 3285,
+   "total_tokens": 4011,
+   "completion_tokens_details": {
+    "reasoning_tokens": 464,
+    "text_tokens": 262
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 3285,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

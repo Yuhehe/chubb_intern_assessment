@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/koala_comfort/wattle_partners_pty_ltd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5213,
+ "output_tokens": 1451,
+ "cost_usd": 0.0012468,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-610424\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 40,500\",\"total_payable\":\"AUD 44,565\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Wattle & Partners Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-10-19\",\"expiry_date\":\"2027-10-19\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Wattle & Partners Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 14,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-10-19\",\"expiry_date\":\"2027-10-19\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Wattle & Partners Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 9,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-19\",\"expiry_date\":\"2027-10-19\"}]}",
+ "response": {
+  "id": "chatcmpl-c5cf389d-77fb-47f7-b947-f818d67951f6",
+  "created": 1798034738,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-AU-610424\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 40,500\",\"total_payable\":\"AUD 44,565\",\"lines\":[{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Wattle & Partners Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 17,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 500,000\",\"deductible\":\"AUD 10,000\",\"effective_date\":\"2026-10-19\",\"expiry_date\":\"2027-10-19\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Wattle & Partners Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 14,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 1,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-10-19\",\"expiry_date\":\"2027-10-19\"},{\"insurer\":\"Koala Comfort Insurance\",\"insured_name\":\"Wattle & Partners Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"runs several restaurant and food-outlet locations\",\"industry_label\":\"Food & Beverage Service\",\"product_text\":\"Public Liability\",\"product_line\":\"Public Liability\",\"currency\":\"AUD\",\"premium\":\"AUD 9,000\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 1,000\",\"effective_date\":\"2026-10-19\",\"expiry_date\":\"2027-10-19\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm looking over this policy schedule: three lines for Property/Fire, Workmen's Comp, and Public Liability, issued by Koala Comfort Insurance through Meridian Risk Solutions. The insured is Wattle & Partners Pty. Ltd., a restaurant and food-outlet operator in Australia, so it falls under Food & Beverage Service in AUD. Now I'm turning to the premium figures.\n\nNow I'm working out the tax treatment, noting that the premiums are quoted before GST at 10%, so the total before tax is 40,500 and the payable figure is 44,565. I'm also recording the document-level identifiers and the limits, deductibles and premiums for each of the three lines, and checking the cover dates from 2026-10-19 to 2027-10-19.\n\nI'm picking the product text as \"Property / Fire\" and noting the industry text, which describes several restaurant and food-outlet locations, and the Food & Beverage Service label. Next I'm setting the output format: a single line of JSON with no markdown, and making sure every required key is included.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm looking over this policy schedule: three lines for Property/Fire, Workmen's Comp, and Public Liability, issued by Koala Comfort Insurance through Meridian Risk Solutions. The insured is Wattle & Partners Pty. Ltd., a restaurant and food-outlet operator in Australia, so it falls under Food & Beverage Service in AUD. Now I'm turning to the premium figures.\n\nNow I'm working out the tax treatment, noting that the premiums are quoted before GST at 10%, so the total before tax is 40,500 and the payable figure is 44,565. I'm also recording the document-level identifiers and the limits, deductibles and premiums for each of the three lines, and checking the cover dates from 2026-10-19 to 2027-10-19.\n\nI'm picking the product text as \"Property / Fire\" and noting the industry text, which describes several restaurant and food-outlet locations, and the Food & Beverage Service label. Next I'm setting the output format: a single line of JSON with no markdown, and making sure every required key is included.\n\n",
+       "signature": "CAQSzBEKEAgkGAI4AUIIdGhpbmtpbmcSDJ1K4QuPdSrRdKCpjRoMJG1IHevb/Vwo1VnBIjD36YTjUxIGCaMs8bxaZE7aYWYOpDntLJxODLf51gmxqHrzgN0/miN3UVxUWzmFfD8q6RAoVEGVQPIiSw5k4xnKqIjCeFZWZVLeO/ORgbDaAwgVfy+XXyHgyJ2ysjKerdjNwqxPpAiZ6DEiESeGdyH4CB3o9f0tLuZWL8LbeoBHhVfuznw1vCjlFJrf8ly7/SEeglnS+huNdEIuwTDCZ+2MbX/pKGJweVFjs1k3Cj1/akvy2k93jYS6yAKOCLYINBHUZb7x8Aw/Ef1SYh5DBmzFVNQjEHgW6biV7F5Va7jXozb1NCbbF8K3GKBTkHH3eTKkE/Mb8uVqCASIBj02s6DdnspZgQF1Z1KS6egJ6ibQqpvxom/Bq1ba/Ld5PSUsRnrEo6062aJUFrori7zCgyx2RERtvdo4cHhBGKMCUyxinjsQV2HyA1i3vU6mH/fZ8Usf4p4FkKClf8JZg1T+DNyZaUim6j8MbACveUL8j67yiFw40hsVoEKl8XWw54ESjNzVAJ0rxsUvoG3xm3m3sSKVKn4ZfGVsKicpauAADydcoBnDwNuneWz0vma8KmqZQuSBH1dZtcvv3mibcti5PzBU0yZunZwtPgTlySxR8VYGtf+hSb04z8UUgN40D573mJG5NShFD2FZk2rvYnkmOGTCTQYXcAtRYVg9zVzG4VlzhHzzP3qu3Yde1Ifcy6ky5FGrKgGMsLOkAMD4RCu7AZgIFUq9nmbEHSMeOMDh3gQazezLDDaBiBc3+myBsREkpk52+xDQi9+WlGXKNcmdQuZuwnFIVQUPkLyAmXtNcaUS1HZ732CkIFgILZKXYIkhTy0Haz8bsocqttpmJyJfEJovpWiCobiv+Zif3T3OKETz5MnFeOC6mi8rGhj7WyOjA5yq7Pl/Wg5MpV/zmV1TelzAL9/DVuc4hNrdzfjh3A7P9HywEESLGJcpF0vN4orCemMZo7pX+4ih+tm4LNXMaQ0sefD55UxHh5fONjp0t9XHf98tGLTo6UZB5TwlK5BmvGSH3oe/6m4azxx1lEWlujfoT8Xh5sf8s7gYKt43yLYYTPiPlo38RTx/cc9uygnwrufio+Ckwenwia8XSsgnSG//khJ73mqcKL4iBmdcrg3KyovxksiTmkj5//t+GNMJ0X3r9iPNOZQ1RtCEdiZNWxylkNKIvtujyQFl1LGMopdDVqr8UomV/4LUsjLSfnjPxMJ5KFutp8Etj+lo350yJRQi2rT3kOOfN/UrtApy4VBe4PuPBLkuDWrwecmv7DGQjfra8EYV4zZn1tFuzMAh/Vc/GtcWusNCXZdc62op3ykCCHR172Z3kbkhLmV4XQro3L+ZRYz3STwP1qqg5/hCK2z5faPAI2QQwOmr7CJvnEcezgbkC8Es3vRmmTsfVw4yRCh6aXmIusdbUDavwzztfGjV3tHyLM5WXBHqpOs8O5zuQwUPp+Rhxj1hqrH0i72jJ05YZv0cBY/NxZt8NXm5IbqbbUIg3XAxP5leM+XLw1+kFgmldS13ymUVXwuQubwS1bwJIU3uZ1VBzQ44H9My1TESdCi65jY0x13s4Xs0/FBFT7M43ywaHi9x2T089GSDPSnlcGHhRiGD3i1LI5Zy6G1Dn+U9vVsUD+qBvlYOxWd3bPjkBFaTn2hGs60ikdy1g5w68fN0195fiISAgKQmOES8qphwNGks7qamrlMmtaiwcjh6R004I3lhLD8SSlaNznL4OHLR85hUf5C2Iq+cjyF+Dy5hN1i5u7Tj93xW4yo+wV/K5iFYuyrd8yzrgm1KNVR6IrGv/68ajI8xQ2+TqOLpoPr25X6hPehc6ibN5Io03JKTR6fL55IAku35QtDtu/GNA9UngtzcyN4UQgXaRjmQ73D9DoVRlf78sUdBnNt8Iazr6jvVk4as0MM4dK8PwRc6IMuAXGnkdmTt4MHBr5LgCKQTi+qki+gyOcBmWmYUTRR8t4Avc1En0pzDro8rnrF0X+NrG822Q3Jo423z6pUgQJj6WP6XWTObz1L9zHK3FVbuzVCBQM8ktzbHnR8/L/nuPhfrTWddBY5dIZFt1OpNEYeVJQCuh8dA7jw4WuMQhJJ3hVxJVg5DZR/HSxN3cHodMOKUZ1QmoWJoX96ug+TgQjkT6FGaos9LMPh5S5IxpFXlq4cvY53UzoKxcFsRr5CLNKe7fgpD8dxl9gt61zGYXWsKu/a8YcXr6i+Bz4g35Kk2YYSu9puO1GQOQ5YowvnMeuh7sVzgDINf94iNRezsIKo3+legOB/MDDyz8YTiotiQMKQVr56A0PqzFoHhFBHKdr6/Bdv5c0KBrcw6DRRrtc/4BePmxaXm6UijSBPmI9a+hE+6VuRL+rXfqH7b06nMSc80+UbERadnrBmQ3BvF0+3kPJ8Yt3G//+juY8VLMYAHM4Es0Clcg6mI144v0Kfl9r4iqstcaRV83EAvZa0gZrvwtfhhYRe1Vxkowm4YR89RJXCvuyOFe2pOxz0UPi4egpJ9berzwXdlL1tb4e6MHHckVDZJAbqfOt44wPV0MglvMkr+omJgubLHQdSXU3xh/wH7vyfFTSHuoX0gPVZFZ1qICJlgup1CvdcBuBpB5Z4qJv073ER/pNpC1j72CX0An6Z7HFddYDHgElz86o9paZy3Crcu5hyagxSgyr6xz7JKyamJOAeG2xQmSXw+PfJ74rWfhFad7cDQOUwvIdCcPyG/7yeXSbe7/igXe+J1unfSdtx+eJVuY0sXEjdV7a1XZLm+sSoEckGbdqlHeJ0eoBlKnUrpOPqf7qnfVc6GzsYFxNwFOAHpaKVdTTeCGMYA385qSXhTeBtxt5NcUsDlj8lRcE0Zc3dab2QsCTQ0IoPx8/cOYgUNJdMj0dzVaxvqAXCrNfZkm0bYOLmhr0uttux8ZXSxtAWW0HHypI2zv035a0+TmpYmpElmRRgB"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm looking over this policy schedule: three lines for Property/Fire, Workmen's Comp, and Public Liability, issued by Koala Comfort Insurance through Meridian Risk Solutions. The insured is Wattle & Partners Pty. Ltd., a restaurant and food-outlet operator in Australia, so it falls under Food & Beverage Service in AUD. Now I'm turning to the premium figures.\n\nNow I'm working out the tax treatment, noting that the premiums are quoted before GST at 10%, so the total before tax is 40,500 and the payable figure is 44,565. I'm also recording the document-level identifiers and the limits, deductibles and premiums for each of the three lines, and checking the cover dates from 2026-10-19 to 2027-10-19.\n\nI'm picking the product text as \"Property / Fire\" and noting the industry text, which describes several restaurant and food-outlet locations, and the Food & Beverage Service label. Next I'm setting the output format: a single line of JSON with no markdown, and making sure every required key is included.\n\n",
+        "signature": "CAQSzBEKEAgkGAI4AUIIdGhpbmtpbmcSDJ1K4QuPdSrRdKCpjRoMJG1IHevb/Vwo1VnBIjD36YTjUxIGCaMs8bxaZE7aYWYOpDntLJxODLf51gmxqHrzgN0/miN3UVxUWzmFfD8q6RAoVEGVQPIiSw5k4xnKqIjCeFZWZVLeO/ORgbDaAwgVfy+XXyHgyJ2ysjKerdjNwqxPpAiZ6DEiESeGdyH4CB3o9f0tLuZWL8LbeoBHhVfuznw1vCjlFJrf8ly7/SEeglnS+huNdEIuwTDCZ+2MbX/pKGJweVFjs1k3Cj1/akvy2k93jYS6yAKOCLYINBHUZb7x8Aw/Ef1SYh5DBmzFVNQjEHgW6biV7F5Va7jXozb1NCbbF8K3GKBTkHH3eTKkE/Mb8uVqCASIBj02s6DdnspZgQF1Z1KS6egJ6ibQqpvxom/Bq1ba/Ld5PSUsRnrEo6062aJUFrori7zCgyx2RERtvdo4cHhBGKMCUyxinjsQV2HyA1i3vU6mH/fZ8Usf4p4FkKClf8JZg1T+DNyZaUim6j8MbACveUL8j67yiFw40hsVoEKl8XWw54ESjNzVAJ0rxsUvoG3xm3m3sSKVKn4ZfGVsKicpauAADydcoBnDwNuneWz0vma8KmqZQuSBH1dZtcvv3mibcti5PzBU0yZunZwtPgTlySxR8VYGtf+hSb04z8UUgN40D573mJG5NShFD2FZk2rvYnkmOGTCTQYXcAtRYVg9zVzG4VlzhHzzP3qu3Yde1Ifcy6ky5FGrKgGMsLOkAMD4RCu7AZgIFUq9nmbEHSMeOMDh3gQazezLDDaBiBc3+myBsREkpk52+xDQi9+WlGXKNcmdQuZuwnFIVQUPkLyAmXtNcaUS1HZ732CkIFgILZKXYIkhTy0Haz8bsocqttpmJyJfEJovpWiCobiv+Zif3T3OKETz5MnFeOC6mi8rGhj7WyOjA5yq7Pl/Wg5MpV/zmV1TelzAL9/DVuc4hNrdzfjh3A7P9HywEESLGJcpF0vN4orCemMZo7pX+4ih+tm4LNXMaQ0sefD55UxHh5fONjp0t9XHf98tGLTo6UZB5TwlK5BmvGSH3oe/6m4azxx1lEWlujfoT8Xh5sf8s7gYKt43yLYYTPiPlo38RTx/cc9uygnwrufio+Ckwenwia8XSsgnSG//khJ73mqcKL4iBmdcrg3KyovxksiTmkj5//t+GNMJ0X3r9iPNOZQ1RtCEdiZNWxylkNKIvtujyQFl1LGMopdDVqr8UomV/4LUsjLSfnjPxMJ5KFutp8Etj+lo350yJRQi2rT3kOOfN/UrtApy4VBe4PuPBLkuDWrwecmv7DGQjfra8EYV4zZn1tFuzMAh/Vc/GtcWusNCXZdc62op3ykCCHR172Z3kbkhLmV4XQro3L+ZRYz3STwP1qqg5/hCK2z5faPAI2QQwOmr7CJvnEcezgbkC8Es3vRmmTsfVw4yRCh6aXmIusdbUDavwzztfGjV3tHyLM5WXBHqpOs8O5zuQwUPp+Rhxj1hqrH0i72jJ05YZv0cBY/NxZt8NXm5IbqbbUIg3XAxP5leM+XLw1+kFgmldS13ymUVXwuQubwS1bwJIU3uZ1VBzQ44H9My1TESdCi65jY0x13s4Xs0/FBFT7M43ywaHi9x2T089GSDPSnlcGHhRiGD3i1LI5Zy6G1Dn+U9vVsUD+qBvlYOxWd3bPjkBFaTn2hGs60ikdy1g5w68fN0195fiISAgKQmOES8qphwNGks7qamrlMmtaiwcjh6R004I3lhLD8SSlaNznL4OHLR85hUf5C2Iq+cjyF+Dy5hN1i5u7Tj93xW4yo+wV/K5iFYuyrd8yzrgm1KNVR6IrGv/68ajI8xQ2+TqOLpoPr25X6hPehc6ibN5Io03JKTR6fL55IAku35QtDtu/GNA9UngtzcyN4UQgXaRjmQ73D9DoVRlf78sUdBnNt8Iazr6jvVk4as0MM4dK8PwRc6IMuAXGnkdmTt4MHBr5LgCKQTi+qki+gyOcBmWmYUTRR8t4Avc1En0pzDro8rnrF0X+NrG822Q3Jo423z6pUgQJj6WP6XWTObz1L9zHK3FVbuzVCBQM8ktzbHnR8/L/nuPhfrTWddBY5dIZFt1OpNEYeVJQCuh8dA7jw4WuMQhJJ3hVxJVg5DZR/HSxN3cHodMOKUZ1QmoWJoX96ug+TgQjkT6FGaos9LMPh5S5IxpFXlq4cvY53UzoKxcFsRr5CLNKe7fgpD8dxl9gt61zGYXWsKu/a8YcXr6i+Bz4g35Kk2YYSu9puO1GQOQ5YowvnMeuh7sVzgDINf94iNRezsIKo3+legOB/MDDyz8YTiotiQMKQVr56A0PqzFoHhFBHKdr6/Bdv5c0KBrcw6DRRrtc/4BePmxaXm6UijSBPmI9a+hE+6VuRL+rXfqH7b06nMSc80+UbERadnrBmQ3BvF0+3kPJ8Yt3G//+juY8VLMYAHM4Es0Clcg6mI144v0Kfl9r4iqstcaRV83EAvZa0gZrvwtfhhYRe1Vxkowm4YR89RJXCvuyOFe2pOxz0UPi4egpJ9berzwXdlL1tb4e6MHHckVDZJAbqfOt44wPV0MglvMkr+omJgubLHQdSXU3xh/wH7vyfFTSHuoX0gPVZFZ1qICJlgup1CvdcBuBpB5Z4qJv073ER/pNpC1j72CX0An6Z7HFddYDHgElz86o9paZy3Crcu5hyagxSgyr6xz7JKyamJOAeG2xQmSXw+PfJ74rWfhFad7cDQOUwvIdCcPyG/7yeXSbe7/igXe+J1unfSdtx+eJVuY0sXEjdV7a1XZLm+sSoEckGbdqlHeJ0eoBlKnUrpOPqf7qnfVc6GzsYFxNwFOAHpaKVdTTeCGMYA385qSXhTeBtxt5NcUsDlj8lRcE0Zc3dab2QsCTQ0IoPx8/cOYgUNJdMj0dzVaxvqAXCrNfZkm0bYOLmhr0uttux8ZXSxtAWW0HHypI2zv035a0+TmpYmpElmRRgB"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1451,
+   "prompt_tokens": 5213,
+   "total_tokens": 6664,
+   "completion_tokens_details": {
+    "reasoning_tokens": 694,
+    "text_tokens": 757
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5213,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

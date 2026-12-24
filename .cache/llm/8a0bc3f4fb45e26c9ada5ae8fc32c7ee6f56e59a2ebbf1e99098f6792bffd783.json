@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/durian_shield/blue_ocean_printing_sdn_bhd_policy_schedule_2026.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4593,
+ "output_tokens": 1005,
+ "cost_usd": 0.0009618000000000001,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-696934\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 13,900\",\"total_payable\":\"MYR 14,744\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Blue Ocean Printing Sdn Bhd\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan penasihat kewangan / Provides financial advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 13,900\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-08-14\",\"expiry_date\":\"2027-08-14\"}]}",
+ "response": {
+  "id": "chatcmpl-1f7643c4-1fcf-4b59-8e1a-36085f7583cf",
+  "created": 1798034807,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-696934\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 13,900\",\"total_payable\":\"MYR 14,744\",\"lines\":[{\"insurer\":\"Durian Shield Insurance\",\"insured_name\":\"Blue Ocean Printing Sdn Bhd\",\"broker_name\":\"Trident Broking\",\"country\":\"MY\",\"industry_text\":\"Menyediakan perkhidmatan penasihat kewangan / Provides financial advisory services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 13,900\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 500,000\",\"deductible\":\"MYR 2,500\",\"effective_date\":\"2026-08-14\",\"expiry_date\":\"2027-08-14\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm reading through this Malaysian policy schedule: a single Property/Fire cover from Durian Shield Insurance, placed through Trident Broking for Blue Ocean Printing Sdn Bhd. The nature-of-business field describes financial advisory services, which conflicts with the printing company name, and I'm checking the occupation line against that.\n\nI'm settling on the cover's wording: I'll use \"Property / Fire\" as the product text, and the premium is MYR 13,900 with SST at 6% added on top, bringing the total payable to MYR 14,744 with the processing fee included. The limit is MYR 500,000.\n\nI'm noting the deductible at MYR 2,500, the policy period running from 14 August 2026 to 14 August 2027, and the policy number POL-MY-696934. The previous policy number and renewal date are blank, and the premium tax is treated as exclusive.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm reading through this Malaysian policy schedule: a single Property/Fire cover from Durian Shield Insurance, placed through Trident Broking for Blue Ocean Printing Sdn Bhd. The nature-of-business field describes financial advisory services, which conflicts with the printing company name, and I'm checking the occupation line against that.\n\nI'm settling on the cover's wording: I'll use \"Property / Fire\" as the product text, and the premium is MYR 13,900 with SST at 6% added on top, bringing the total payable to MYR 14,744 with the processing fee included. The limit is MYR 500,000.\n\nI'm noting the deductible at MYR 2,500, the policy period running from 14 August 2026 to 14 August 2027, and the policy number POL-MY-696934. The previous policy number and renewal date are blank, and the premium tax is treated as exclusive.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm reading through this Malaysian policy schedule: a single Property/Fire cover from Durian Shield Insurance, placed through Trident Broking for Blue Ocean Printing Sdn Bhd. The nature-of-business field describes financial advisory services, which conflicts with the printing company name, and I'm checking the occupation line against that.\n\nI'm settling on the cover's wording: I'll use \"Property / Fire\" as the product text, and the premium is MYR 13,900 with SST at 6% added on top, bringing the total payable to MYR 14,744 with the processing fee included. The limit is MYR 500,000.\n\nI'm noting the deductible at MYR 2,500, the policy period running from 14 August 2026 to 14 August 2027, and the policy number POL-MY-696934. The previous policy number and renewal date are blank, and the premium tax is treated as exclusive.\n\n",
+        "signature": "CAQS+xEKEAgkGAI4AUIIdGhpbmtpbmcSDNR5BDGKMB3wrWCruxoMLVw4uqe0T1HYlA6UIjDvEZh/zFOPp6sLvJCEE9pJRQAM3NND34rNwFQytU0ssAgXScUDwFnO4tHNNMJwMcoqmBFT2Lo5S/4ImfSMIAt8/yoq/wEJjlAWsoUp2tc2LydxZjIVtmMjrY+exIPVIMDYCkR/mLmCppe6wH273/umIrIycADlWW5GGfMJFe5ZFfEzNqXPV7N4GKqpLUmkaQHOqGCdlOwC2z9Op8U8CPO7MZSx1NjEVgyxsGu86y7HlZEYG/VZczPgUiDidgFujjnrlZrLMK3oa5qU+QmRwbP+QNVQ8ny8tOUIvNavW71JuHR67agPnShiQ1NDP/94Gz74qeesZxAd0R7rNtvCE4z5y67V79Bx/kB30JYN9XRdrWPz/TirJo80TekUrUA6PucDjw3bHhOstSq+6ZVHbHv92dAW4LF2NA6l7Pp4YuIGjBLUFjcUkL7PiPd4FzlcIIK6s/Wmg9dL0Ee5br991p2zsCczGPqcWPtdjV7peohWgO+ZjOcZnkZ5uOSDjTMsU/4aPFyWgC4dTSD2I9IUp1L+hj9X1UCWKfwkbwWU1R3sBFJ/ONQh6S/ys5qvr0dmtOQ5QI9KXWXSTlQ1SJKvkOP99TOmEMxezM1MwzUiK7hd2BTA8GTPmgBLbPv8wJBOqXIbw1HjGeGEyv2mxi9dxs3Vq8de4FPhtjJ/kgMG1w3sC5YE6uQrCinUY1nLF7lyFVHHXtdMwIQH6NJFUzzQ0UP0u+bmIy79F8YbGLC6BxI3tRJwpPkJOjMwLvxUX2tq7XVtET2awXLTMZRgAKvn9Qzt83DTBBS4xs/S3XyAyzquNpZvrRNRkEuvprN6sVj/pOfLIGOvpVxjeDZBlEjsrkfhrDwJdtGiny/l2GJaE+AF3fFJsXkXG/uIKbvvTP9vb/2DHSygFXH4Ai8Kq11aZ0K4g+55yum8zLKjS4699AwDP0Wvc1KQ7p8RGx9TY5R0NBDTSyoKN1uNV5YpQzpIMKhak8JeNVjTEkg0j9mCMwd8KbThuwVXOMAqwAshbou57qWRBEOmP5CV31gzYtMhRpGnAswr9hVmlzpI4l7r4Zjdo7HFlmyAJjdl4vBvD2RDTdAw9+HNzrcjQxxvyv8jyntI36m82VdNy72CXht87HreaQbQ1INBUkzAVR3FxxVlJCTkcy/5WQotxLAsJZJLeMRdJirp2/JJOzc+fjIXBLx1t5YZbNGwMC1+1OpuKOOQdNSK47GKdp0RF+PRrOQu5kuvzeQg+rUh428w86U2YWWIdNzu9slxEQFFh92P34S/+n16fvtc2/3cgq/FPdWirpyupRl9d04u14ReqX4HZKCyPKQ+Ry5iKWK+sq5R251+1JQlFkCDgJzG8ag8H/bZJjl5boOXmPdVzLdFyZMgfzuWkmb4GIuJ8buGrfF6X/snAqVeKJCIsPjRoGxeKPVFVGAVI6VMixKH1N79CBeBr/3RiKl7va3TzOwZROGMoJN5CsYWP7/ZgIGyhjoYrcx0ens0XhBZEXpBWErwrYkIL42ijsCbKpQlgSjUL41ieVXPKXHgZH1EZG5oeCmHqaOLLKnVlv+o4qKNIcDX7FlTsbqrsjQbO5yo4/RSzm/Rcd0xPHzLXES7b2Q8o00IgL8v4Yl/BQckWTld6ZMK1z4kFHNHFcEkJWyHnKJSJtF9KCaG1FY5C/KvpWXeO3IrXeq7Bpn5ElFzfDVTclhu6D4mAMvUX8Qirijo1QEKzFaHfMhR3gijFJL3nnd20NAec++3DlS3OMA6O+/RgULuMjSKSaReQQTfQuwvdDWdRI3nWdSZ+XnVREkUxZq/fl8K+E6FlcL6wMoeott46BpzJl/mSugr/TxftWHgi4B+eGz+Itwe/M8nbujVoVzIvnQ2kzJrthhUK0ejs8kPpYTSxO2tKEmGNwETNOV+0TqZJ3aD2r2ctGQhq8M0sJnPfkIoAgiS9WeVqQcIBjMWkqNe1fKx9jcXfpl0R/RewQuRU16PinTewyfhPsAO/sVX1iQny6yro7xew+j8VpoQ06KjmfVqjOvARY0/FbdxcI6WQR5uDMmNPFCuWUrFaEvCyOtn+2sIG9eez3BQJs4e99HuaGqqRTDEAZf396ZENym81qOjYrAZ4hU20y1JwR52Ryq741MxTOVdXFc1Mf8r797kpeWCH1HYLgeydq7UXa4GTo23jmcTads3llFoJShgfq7wLMLjWtAZCvr6fo4e3O3ctcj6jmhSa/6/N0foc7aaSYjpwLhWxdP3lkLptdl+F8eRb0LPj20/BCjyCfNpjrkkdPSAFqNUx5yuTgo70HA7xbe2AjUuAbmadXiz3jXLbbZmSGPW1nMT2nTctbZE9LeX+m+rw0EqIXJFZwdrY40XeAHeZL8JoJxIaDufnOlNsoPvxKoxJE7ssB5sSp/x/RpQhNVPLJrVWuA4eiLdQI9VlFpTXAo2Tg4DhZzyhGJqsoc3/zsRqlcgimbiGt6fZdkTaqZO8w0GqtB0pE33+yF/7sccOaBBoukEfh9nWl/3Bg2AL/Sk0rcWyIFzbynmGAdsLfuUI9LD/XAj+DqiYKuIIhmEd553jPPa2WmuZVe+trH52nshcOWzVwEYJBtycjY4ANsWG9RVHJ93csF7b+N6QhcdEgpE+TZn8lM2FptiRd/31BQvnJkJuH+YE+H72/g2odI/tydkBt7JDP1IS6iGQBEziW3Ndyjzqvln0dds5mjuBSf1oBgxfFqIQaUFxFjb1A7ABQygTs2tkn3oAiT+LObNmJAv50xRFljJG/eg/bBsd/nST/vhrS+38bO4+kl5W4Z4Xtm0LZWN1qm5M5uqp/Ee0SDVDGzwwGCrpGus6Fhj8KKvtgSwS6V3vGeo1JZ1rBm1Rqop8WYml/xY6OUCB/4mcA5rfC6lVVuJU1XfEcYfGfEJ2zqjTi869jkaUnGdwYY9OwM0ub/I0EuQSoG56Poo2b0AGh6mxXMA3yKlisU+B43B0Zm4RF1pFJLfdcddgHxCcBi0PaKbtd/NJETQwMg+GAE="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1005,
+   "prompt_tokens": 4593,
+   "total_tokens": 5598,
+   "completion_tokens_details": {
+    "reasoning_tokens": 677,
+    "text_tokens": 328
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4593,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/ironbark_electronics_pty_ltd_quotation.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5211,
+ "output_tokens": 818,
+ "cost_usd": 0.0009300999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Uluru Sunrise Guarantee Co.\",\"insured_name\":\"Ironbark Electronics Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary cover\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD7,700\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD500,000\",\"deductible\":\"AUD10,000\",\"effective_date\":\"2026-06-27\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-cb556bc8-e025-4f6e-a0eb-aa9ba46e848b",
+  "created": 1798034710,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Uluru Sunrise Guarantee Co.\",\"insured_name\":\"Ironbark Electronics Pty Ltd\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"logistics and distribution network\",\"industry_label\":\"Logistics & Transport\",\"product_text\":\"Burglary cover\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD7,700\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD500,000\",\"deductible\":\"AUD10,000\",\"effective_date\":\"2026-06-27\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm working through the fields of this single quote document: no policy number, so that stays blank, along with the previous policy number, renewal date, and tax fields. On the total before tax, the only premium printed is AUD 7,700, and I'm weighing whether it counts as a printed total, since there's no tax stated. I'm leaning toward leaving the total field empty.\n\nI'm settling on the total fields: no total is printed, only the single premium, so I'll leave total_before_tax and total_payable blank. Next I'm filling in the parties, product, currency, premium, limit, deductible and effective date from the quote, and leaving expiry blank.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm working through the fields of this single quote document: no policy number, so that stays blank, along with the previous policy number, renewal date, and tax fields. On the total before tax, the only premium printed is AUD 7,700, and I'm weighing whether it counts as a printed total, since there's no tax stated. I'm leaning toward leaving the total field empty.\n\nI'm settling on the total fields: no total is printed, only the single premium, so I'll leave total_before_tax and total_payable blank. Next I'm filling in the parties, product, currency, premium, limit, deductible and effective date from the quote, and leaving expiry blank.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm working through the fields of this single quote document: no policy number, so that stays blank, along with the previous policy number, renewal date, and tax fields. On the total before tax, the only premium printed is AUD 7,700, and I'm weighing whether it counts as a printed total, since there's no tax stated. I'm leaning toward leaving the total field empty.\n\nI'm settling on the total fields: no total is printed, only the single premium, so I'll leave total_before_tax and total_payable blank. Next I'm filling in the parties, product, currency, premium, limit, deductible and effective date from the quote, and leaving expiry blank.\n\n",
+        "signature": "CAQSrRAKEAgkGAI4AUIIdGhpbmtpbmcSDL1r6Nxvv/dHeQPRdRoMCeR7jt4MIHA2j7gJIjBJePpq3bEmGl45C6YLg3k0iB0qNJCijFfd2AONyxXJkIlCwKbnhXlqwBGugSWdMo4qyg8ivY8+LZZymq9SMnsfhvDjl3YorzNIIMX6hPIbakhDQ+79Cmr6uU27THXlroHaB0rmBE0HO8IJfhje/bbbsnXsLE9h823QmvKU+s85ERViNjRn0IhvfxG31+g+nyejIzjxixeI2csQOHjaLVEX6DawNTxNx31sZHLPfXLTg8IkdWZz+FvBfTONnkfM+doHnHEIWPIL35PSCNV2WLaxYmXn/Jj1w6qfrWEDkXy4D+sj+EnOkgCCJE/PsV5PN+vmpiWZ/YUH5YcoO9PFW4IqfX37+BgkHrxEcOfkF9eIpcexIjg9jGbNvCJat3/p1FJ96PgulcT2qXPNWsIQMhkZ+dxJWWdJb+nPOL+bRwDXGc9o0zPFJHCU5NFzzZIHzcXkvcuy4dBVp2FMw7C8cH97oHQEz00jK9+GWMThsqkO3nL40XoyLzVuHUO3fzS36laq2F7sm45Xf8foKtGDp6LfoS3enUMexK/VPK4HDu/1/nn0AO/6CO1ELAB0dEfxIZK4xByPEZy21TJI0cPVlvkCN+5GPHqjlfABBBjHpCnUItiUS4NGJFis0CbHBem0lO3qZ3GguJUXjqOo0Tfq12MEVBiC4CQEBLXzNx/dOwCe8fVE7GeHZ46blWgboonNq1QfEN0AbO7XApr+HDTHENX538qyNTYvssgyy2e87Hso0pHIoSfXEI5//iZANHx+KeP69DCPtz+a9WrFrXh8qku1CsxmcArLkXooOMH3iEUdZ6z3jsA4GNLFoxEox7Akedi/XRzhdmwDrbN18aD++iMQaggABQx4hLC6o0gklIPM3UDAeXJ59x8ACQWqFQ44KJIyhTtu4Wdv64SskJ/hTIopGi1bd+dlNWuytK0vAQuY3CGB4j9Jf5vZVyvVFpc50ybk4bNTjQmwbxTm3tCtQk0agsp/tot8cAKJ5to9BBt3MmvoWmBwfK0GepVtr1SlY3wdO6ABnFJVfL+0HZKahuvgYY07UftzzWYbd/2xS/TXnoA8Pe7iz9rmNA8RqZ63rLFEotX9+hWl4qnn8XtPtBFt/qsbL10aHzq9EsoGPqbBk+IL37YbR5GPH46spX7nHfr0hIBAGg1abm5zbym91qQmSvx9+iefIU0diJsiUE2kFLXBBi1zPvEmCTwiBw/Q8TiEc9VrYDhDKLsYEQHIw+zAJXPj5S3U5rjLmFfpp4UlcwBfQ0x0UOeTEIZdrTonyDM8ky3pwc6sFdaK9G5O1PTyFE2hyPgEakd3LwPawMigBiXYoRpNeTUq7gFE5334rnqzNhTyVME8awAg551+8kM0q/DNgQN/wmROapgdq8KvAD34+Nh3gI6t809uew9wZjshrQOcLqhLIgb+DlN7clWlHqPlI69U/f42H/9ccnO7Db0/ypYZT8UeACs3K96QegvV9gNYAaeRj5CK+vkcPfLqw2kYT5ybbGURIeR4L9qR9YDg0pDQDZI0PdT8s92HvmElJeeUKucNUaqyoZaqcaUTveoAgk2AliQORBmac4WtgPhkNtqoJqX3c4Wbcv9yQ9XGQEOj2F1p91DwmC68WTt4G1hTDR5a2G1ng1DPbG8HBJuGeSpq/oKd7VPfl2FRKIAlU8LtKyR5r8KP0MYIpx3yXAaYw3yI92KAIcDMQ3Kuf7ENgSCg+Tcd48y/P3TIgG9cvEySQHCsmb5PT8ptaI6vUqeb5zIfGKiYSTAACwENeZdgOmXjfPeOIXi1SclEy+zmSDC1RZFv2qOZeM8dsJcFlwR9H15J5yA+O19IykMQLH1aufGTMVTrYH+NfasDuiv8t2C9FZ8OgJeVoHhs4IhJWRkp1sQ3KghXlFT92Iqq6cJuFmIzgdtewu9wB0uk9kCWpmEEuvc0uBgBuzQRtooJD9Uq5gin3uwsIfsyMp867emFUWTUrEbj0CQVR051YlghF2a2eon+ZS4zu3YD/Wm/pX6gyre2yJGBAX/Jjg/IuJDpId/Dq2LP1g0PmFuEfiSHL4Dz+PMeRo6OU8z89uoJwmNrVtreFRbCc1Re6u+on7K5cyvDqiLOTJfGuuQYJiRU+20MrSnVzyd8tbxMBvAt4nSmyUSY+hrhTCRwsQC8rDcGeEfR+LiwXHApYBxVWaWepD3tDmCTl+1v/o+4V2/PHOvCQuXt5grCI+dAxmjZRRBRqVp+FytoNT615ovnMPbvhG0AtWv3qcFKLdOVbOcanKaFJvl+qwvTTweo7bWxsmKnCPOF3MMJnJAfLqaTezUQ299xK1hB/WOo77qeT2y28EwpluRMXqXPjeatVMvUzhLF40wGu54dhP9QbfrMPwhxLdt/gMIIXeisPjhmtyPTow7WUbr+AOmTij3U3fuYlLLAS+b3iA8D2XhJoP8+7iCTUzFhrPngdzEaRJLKyxqHgeoQ7h5TmQiWTbNfzpmcA+arq6GBvCEp6l7ckaC8OkNHBC2XF98TRUdUVt7NzwO0XAOPPntosjvh3xirctDTpc8Z1J4F/PkRCHj1WvWyrfQ81BYLYJm7oc34HANECmvq+JLdX99GZG91/50ZLnU2Qx6tOV/CwKOZKuTLPtnbZcFADA8HzM7TrVmdGnYtpx6KLtg5v58rUv2BkEqd3EEo4sBBTNcu/bc0fGV3pOdr0uoKLoRHvxc9dIFIWplNaHJ6TMYgZYS7DgO0176JWRgB"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 818,
+   "prompt_tokens": 5211,
+   "total_tokens": 6029,
+   "completion_tokens_details": {
+    "reasoning_tokens": 551,
+    "text_tokens": 267
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5211,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

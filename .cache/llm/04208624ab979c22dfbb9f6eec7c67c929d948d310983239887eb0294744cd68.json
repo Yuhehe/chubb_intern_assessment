@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/grand_engineering_pty_ltd_quotation.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4203,
+ "output_tokens": 610,
+ "cost_usd": 0.0007252999999999999,
+ "text": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Uluru Sunrise Guarantee Co.\",\"insured_name\":\"Grand Engineering Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire cover\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD20,500\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD5,000,000\",\"deductible\":\"AUD1,000\",\"effective_date\":\"2026-07-24\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-e2ea2e40-374e-4873-9c12-b96e3b268ecf",
+  "created": 1798034708,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"single_quote\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"Uluru Sunrise Guarantee Co.\",\"insured_name\":\"Grand Engineering Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"produces and packages food items for retail chains\",\"industry_label\":\"Food Manufacturing\",\"product_text\":\"Property / Fire cover\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD20,500\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD5,000,000\",\"deductible\":\"AUD1,000\",\"effective_date\":\"2026-07-24\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm marking this as a single quote with no policy number, previous policy, renewal date, tax details, or totals, since none are printed; the only premium stated is AUD 20,500. The insurer is Uluru Sunrise Guarantee Co. and the insured is Grand Engineering Pty.\n\nI'm filling in the rest of the fields: the industry is food manufacturing, the product is property and fire cover, the limit is AUD5,000,000 with a AUD1,000 excess, and the premium is AUD20,500. I'm leaving the broker, expiry, and tax fields blank since none are stated, and noting the quote is valid from 2026-07-24.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm marking this as a single quote with no policy number, previous policy, renewal date, tax details, or totals, since none are printed; the only premium stated is AUD 20,500. The insurer is Uluru Sunrise Guarantee Co. and the insured is Grand Engineering Pty.\n\nI'm filling in the rest of the fields: the industry is food manufacturing, the product is property and fire cover, the limit is AUD5,000,000 with a AUD1,000 excess, and the premium is AUD20,500. I'm leaving the broker, expiry, and tax fields blank since none are stated, and noting the quote is valid from 2026-07-24.\n\n",
+       "signature": "CAQSxQsKEAgkGAI4AUIIdGhpbmtpbmcSDIbB+QblSjmmXSbxbBoMpc7fQfzQs++NcZYhIjCsZRAgFvmb+LeP5f2CrUmmraRsmGAGtj4ib6pMMI9dPO0CZiQoOHPCfkvJK/tm4Cgq4gqMvhjX+7ceB23sLcrvBU7DWE0ipu7ud1wfPD73z69kor4Lwq62FHyVCBg2aPhIVt8c4JyfSv7XeFgxAT7Rij8aRUkGAA+FI68ZzT3zsI3xwAfzcZkQuKM6UWe8DwfYnAJgSh6RXLJFHgUrj7zgQQQ4L2CP6oi4/x+bqRbBZWon9WXCq5Pyiu3EDVOhii+u8yTZSBJdTiNYzkJArwYrIYKdZoimgDYx4YGSG0Ffnqa2YPdOjefWWeNREG/DhkecDseziNqHzuW5eR/AxrdTYrP3xDVsgpLTJmOsNizbYMB1VyqUawhkTYqpavtTQxcVzZs2l2RKa+PoA8TXSaXh6ToY31taVulADR3c9dYkJU8vpTEZH9jMXYTYp2MPr6k8BPQm+Z6+LrEzahLJDMycoor+X4OlRMJBCJIpSibeyGBPt87qpbryZUez9XIcLcJKTs4PL9rk1b0tyVA1k5jworjDavfpWUDPAjZHGZZjpWpS9eZGUCfdXN0OQyP8PUmCmWhiXoMAw52k2mu2JPiimKFAKlhEuJyuHMr0S6R7vO/8NRu4Vc5hDS/F5vuQy9byfU94GsqzLbZ+FbJtSUp0JbMb1rRhnbqbAZyE7Wpszlz/xdw9eEjKcembdcGfbl06Zeuw5OlOTkwNyxD4PCXQAfje5gZB2eNgoEuxSXU0x+pobpNpIszNx6UOmai316ycPODtzflSrQrcxHhIYKxwUmjUD85LgKHOfUxZMimNPP8Ffpjzip25baHBBSvXiuQLtTFtwSbAFRMTCDUDDLLGOkit9heNrGdaHbcdMToPyD18YWRJDM1V7lFb/VpZ6uQpVj+sF/0LNp/H+rOuiqcg0CxB/odKH3izdjh4jnn/Tju+kcIGk2r8NLxi4pgXE8+1q6WoTB5ouqvPk+AlZ+JGMkCeOgPQ/iu4urMS0SzX5J1uXptX+PazUfcKJB6SiK+vMbuOpTo+2LlVsG0mxkOA8Q0HSJItTou1IYNkcQU2N+rqIo3OvuEfdIQ2h4tromRXHx0APPFc7LM2LopRXpA8epEY4veMlZrZ1HC9H5bWaTyuIerrVorOLaTpgUdcLHekroId8dwgqD1zkYa4C+3cTBXxg6n1v8jYprKrEUFOxfnRSQmbMbY3EKzD8gZF/TdZCNGmDm61qvsbkQPbD/L/sLwZzCqDmheEq5IFOXWc9qsMlnX9HTZtatMR4m6DsVZnZxG6dfx30ibHCHl+0oj6AfBbhc7NAxfoKtWzvLjkNQWBiAsnHUdvn9dFyFJslXJytfRLxmTjwEpOui05CDRFU7oRDcbdSHiTwLtsLTsyu7BFi17qoaWirMdqSxLEInbcEh8tQay4yihff7XsQ6eV6c5qUfGgBF7An5JA0X7yfa5rPCCrZb0awkGBD3R2T1vhUviUmmPleiS+IN49Xw/nFBMdvQ9tsFtrHNjTgs8nYmA3BZQC5FT+eQZAQ4uALQvMa+OsC2oM0j72FOV0fIh+kJlqjp/jzJF9oXc7DFGwuknNNU6jkANu0BBq02eE7qAHmEcZgsQbY3vBixr4S8rnRu20OlEV5/IM8UHC3eK4dPMy7CXyGT+SyuzHTdh3hjeKaDOHkfrl+6/MVVTHqPnXHmoluMOaVFTjTgE+8HBzYQa8doN7Tl5LJqtaHA569s9PgV1CnsLgiLFtoS2uwfJYLyaEaE/zOYmNAOMPGGB48nLqQXCEVMuvNg8pZOUpZEDNsRzQKNBJJQ6Sv0afTsPkCgdoahBtwHLbzynhBVRYh+hLZJ6aecc46cZ9pciqHVcNC0UXlPgmMHgA6ORD81W98+cKhiRlqv+vXHdTtNoufgFF7U5qGAE="
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm marking this as a single quote with no policy number, previous policy, renewal date, tax details, or totals, since none are printed; the only premium stated is AUD 20,500. The insurer is Uluru Sunrise Guarantee Co. and the insured is Grand Engineering Pty.\n\nI'm filling in the rest of the fields: the industry is food manufacturing, the product is property and fire cover, the limit is AUD5,000,000 with a AUD1,000 excess, and the premium is AUD20,500. I'm leaving the broker, expiry, and tax fields blank since none are stated, and noting the quote is valid from 2026-07-24.\n\n",
+        "signature": "CAQSxQsKEAgkGAI4AUIIdGhpbmtpbmcSDIbB+QblSjmmXSbxbBoMpc7fQfzQs++NcZYhIjCsZRAgFvmb+LeP5f2CrUmmraRsmGAGtj4ib6pMMI9dPO0CZiQoOHPCfkvJK/tm4Cgq4gqMvhjX+7ceB23sLcrvBU7DWE0ipu7ud1wfPD73z69kor4Lwq62FHyVCBg2aPhIVt8c4JyfSv7XeFgxAT7Rij8aRUkGAA+FI68ZzT3zsI3xwAfzcZkQuKM6UWe8DwfYnAJgSh6RXLJFHgUrj7zgQQQ4L2CP6oi4/x+bqRbBZWon9WXCq5Pyiu3EDVOhii+u8yTZSBJdTiNYzkJArwYrIYKdZoimgDYx4YGSG0Ffnqa2YPdOjefWWeNREG/DhkecDseziNqHzuW5eR/AxrdTYrP3xDVsgpLTJmOsNizbYMB1VyqUawhkTYqpavtTQxcVzZs2l2RKa+PoA8TXSaXh6ToY31taVulADR3c9dYkJU8vpTEZH9jMXYTYp2MPr6k8BPQm+Z6+LrEzahLJDMycoor+X4OlRMJBCJIpSibeyGBPt87qpbryZUez9XIcLcJKTs4PL9rk1b0tyVA1k5jworjDavfpWUDPAjZHGZZjpWpS9eZGUCfdXN0OQyP8PUmCmWhiXoMAw52k2mu2JPiimKFAKlhEuJyuHMr0S6R7vO/8NRu4Vc5hDS/F5vuQy9byfU94GsqzLbZ+FbJtSUp0JbMb1rRhnbqbAZyE7Wpszlz/xdw9eEjKcembdcGfbl06Zeuw5OlOTkwNyxD4PCXQAfje5gZB2eNgoEuxSXU0x+pobpNpIszNx6UOmai316ycPODtzflSrQrcxHhIYKxwUmjUD85LgKHOfUxZMimNPP8Ffpjzip25baHBBSvXiuQLtTFtwSbAFRMTCDUDDLLGOkit9heNrGdaHbcdMToPyD18YWRJDM1V7lFb/VpZ6uQpVj+sF/0LNp/H+rOuiqcg0CxB/odKH3izdjh4jnn/Tju+kcIGk2r8NLxi4pgXE8+1q6WoTB5ouqvPk+AlZ+JGMkCeOgPQ/iu4urMS0SzX5J1uXptX+PazUfcKJB6SiK+vMbuOpTo+2LlVsG0mxkOA8Q0HSJItTou1IYNkcQU2N+rqIo3OvuEfdIQ2h4tromRXHx0APPFc7LM2LopRXpA8epEY4veMlZrZ1HC9H5bWaTyuIerrVorOLaTpgUdcLHekroId8dwgqD1zkYa4C+3cTBXxg6n1v8jYprKrEUFOxfnRSQmbMbY3EKzD8gZF/TdZCNGmDm61qvsbkQPbD/L/sLwZzCqDmheEq5IFOXWc9qsMlnX9HTZtatMR4m6DsVZnZxG6dfx30ibHCHl+0oj6AfBbhc7NAxfoKtWzvLjkNQWBiAsnHUdvn9dFyFJslXJytfRLxmTjwEpOui05CDRFU7oRDcbdSHiTwLtsLTsyu7BFi17qoaWirMdqSxLEInbcEh8tQay4yihff7XsQ6eV6c5qUfGgBF7An5JA0X7yfa5rPCCrZb0awkGBD3R2T1vhUviUmmPleiS+IN49Xw/nFBMdvQ9tsFtrHNjTgs8nYmA3BZQC5FT+eQZAQ4uALQvMa+OsC2oM0j72FOV0fIh+kJlqjp/jzJF9oXc7DFGwuknNNU6jkANu0BBq02eE7qAHmEcZgsQbY3vBixr4S8rnRu20OlEV5/IM8UHC3eK4dPMy7CXyGT+SyuzHTdh3hjeKaDOHkfrl+6/MVVTHqPnXHmoluMOaVFTjTgE+8HBzYQa8doN7Tl5LJqtaHA569s9PgV1CnsLgiLFtoS2uwfJYLyaEaE/zOYmNAOMPGGB48nLqQXCEVMuvNg8pZOUpZEDNsRzQKNBJJQ6Sv0afTsPkCgdoahBtwHLbzynhBVRYh+hLZJ6aecc46cZ9pciqHVcNC0UXlPgmMHgA6ORD81W98+cKhiRlqv+vXHdTtNoufgFF7U5qGAE="
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 610,
+   "prompt_tokens": 4203,
+   "total_tokens": 4813,
+   "completion_tokens_details": {
+    "reasoning_tokens": 333,
+    "text_tokens": 277
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4203,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

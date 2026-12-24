@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "my/all_others/pacific_logistics_holdings_sdn_bhd_policy_schedule_2026.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 4578,
+ "output_tokens": 1169,
+ "cost_usd": 0.0010423,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-511360\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 19,000\",\"total_payable\":\"MYR 20,150\",\"lines\":[{\"insurer\":\"Orangutan Guarantee Co.\",\"insured_name\":\"Pacific Logistics Holdings Sdn Bhd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 19,000\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-05-28\",\"expiry_date\":\"2027-05-28\"}]}",
+ "response": {
+  "id": "chatcmpl-c54de19d-5ad2-48d6-9e7d-a321e181bca4",
+  "created": 1798034803,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"POL-MY-511360\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"SST\",\"tax_rate\":\"6%\",\"total_before_tax\":\"MYR 19,000\",\"total_payable\":\"MYR 20,150\",\"lines\":[{\"insurer\":\"Orangutan Guarantee Co.\",\"insured_name\":\"Pacific Logistics Holdings Sdn Bhd\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"MY\",\"industry_text\":\"Kontraktor pembinaan bangunan kediaman dan komersial / Residential & commercial building contractor\",\"industry_label\":\"Construction\",\"product_text\":\"Property / Fire - Buildings, contents and stock against fire and allied perils\",\"product_line\":\"Property / Fire\",\"currency\":\"MYR\",\"premium\":\"MYR 19,000\",\"premium_tax\":\"exclusive\",\"limit\":\"MYR 2,000,000\",\"deductible\":\"MYR 5,000\",\"effective_date\":\"2026-05-28\",\"expiry_date\":\"2027-05-28\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm filling in the policy schedule's Property/Fire line: Orangutan Guarantee Co. as insurer, Pacific Logistics Holdings Sdn Bhd as insured, and Meridian Risk Solutions as broker, with Malaysia as the country. Next I'm working out the industry label from the business description, which reads as residential and commercial building contracting.\n\nNext I'm settling on the cover's class of business label and the premium, limit and deductible figures from the schedule. The premium is MYR 19,000 before SST, the sum insured is MYR 2,000,000, the deductible is MYR 5,000, and the policy runs from 28 May 2026 to 28 May 2027.\n\nI'm checking the document-level fields now: policy number POL-MY-511360, no previous policy or renewal date, and SST at 6% as the tax. The totals are MYR 19,000 before tax and MYR 20,150 payable, which I'll take as printed.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm filling in the policy schedule's Property/Fire line: Orangutan Guarantee Co. as insurer, Pacific Logistics Holdings Sdn Bhd as insured, and Meridian Risk Solutions as broker, with Malaysia as the country. Next I'm working out the industry label from the business description, which reads as residential and commercial building contracting.\n\nNext I'm settling on the cover's class of business label and the premium, limit and deductible figures from the schedule. The premium is MYR 19,000 before SST, the sum insured is MYR 2,000,000, the deductible is MYR 5,000, and the policy runs from 28 May 2026 to 28 May 2027.\n\nI'm checking the document-level fields now: policy number POL-MY-511360, no previous policy or renewal date, and SST at 6% as the tax. The totals are MYR 19,000 before tax and MYR 20,150 payable, which I'll take as printed.\n\n",
+       "signature": "CAQShhQKEAgkGAI4AUIIdGhpbmtpbmcSDEQbtpmLnoCjNCmhrxoMlFJPo49uhzzr9zIhIjA8yC6GShfJW0XmErbNIy+N7KtxiIbnCZGSXvDS5DxyHp/5kJ63MWc7EZTkCElphAgqoxOKeG7BJ+1z2RXcYGOf8+bABfqSi0albmZNwH2D7qYW5yWP4Qu8p6MDYiLVKuOK9+tk+B2kiK8AqNnflHYWou7n9E9FtAy6hTtclrKk61vL2PiiKlPiNXZXtJwUbU3JybEb45LyFuSa3NWN0L5DUSkuIemHtcuMdts3LZKGZxXe/HzNUHHTgTp0gHFuB+7pT/o1L7RXm4y1fSkjAnw3Jaab2tlU0IqwWJy1YnMM4N2McswRwCsszLoRfo20kl6pYHJeMv8Dpp+HHPMVoYjuyEqlRnFRhRM35xz40Um0b3CLvT6D7ZBBVILJ2hDOBcst8EIwCCH2YKPXKnlX90kfXE/Ecp9YEmCtQoqbiECPwswR0OdogkOwFv/8GTe5yruku3YTa9aQBZp9YJBOzGX7gHh2HjTa9mOSm+Ia0NVxYt4Z6wUVMYMtJqw3Tg+etsQECL8jopHTjzkvG53yQUOxmzseZ6ynFoHLSuNI7hNkSioFkbhxJI5mO+uTlVC0WLulw0M1DSos0c0Qbd1Y4x82+tSnJtlJt7nnOb9FzosQ6nIobAtH1gnWrTXj5doBlIz7qf60ewYzn8KjChqqQwkpDspgDh5Pe6mH+NO+A+acTdzB0BqjpZ7oMZvK1wl4SaTCDYCdXjrI6vGBOirX0tmBX6UclOzMOmQ6RCLzgwiU3r84s3WoLH+yabVF+yhj2rDHyCrfu10X3MjHh3W82ZxYKcGSt2O+H3J1M4Ih53l0qpiVXoxn2QhVUpMgqj1AATw2MwsN3x9p3didVGuD4sDjYAlNp5Jr2dKu86RpiSd2iAm/OFDweNkpxaQTksGTQwh8qsfzultNrGSs3ZsVykPV/EvoYam/pF/KqmI+47/EuHCS97FxhXOUGIvgNmL7R3U9sg2u50U4GIJsds+khg+dxgOF0/FozrMZ7IRbMoIElhE9ISySZ11V9MVu6rB6DPsRC9KQRMZKHasznEI8ZCD744HRrq853TuBi/UuCIXFGopiJIZihkHibLqxVrEwgAhG1l42w0R/XzA186MpLcLftZaWgqXgwFw/n65zhXE9D7ovd2b1ZhM9jChOKNMWY8EK+TxmebsS82mUL1joCOw4JDDIkgLv71YbnPh7LitErI2tHdCsidk198PhoupHt0nKnbzqgE8ci4LUvnz/SowBd8dauPno4wQq7+Uenni3kASCZB+FX7qB10k1hBHfG6mJrLT2jCxEDqNf12X9s2yB9TKYJsJpB+xmMEoveqta+JcTtyW0Ngts/UvkZFxKhx9ipbqaXMjEbukER6HAvjAxBGp+l0U0OvFBM3ggrD9SaK/1mrGyB2AmCSg5j6B8AoxNTzhxG/g6h4nA4RFZW4kkAKK8p2sGqeanW+ymexdtGspdV3MnuD2bmuIJE6h2F/wjZl2fKDxDSwU7vqEPxIcKMnkTix1yKwH62E9ta6nK0z4UAQKZERj/3L2UX4ShuiDk/96ocdYQEQDbRRB7zyj7Ok2tVCw+/mQEG+Y0Sq1xch0CwjHvH/JXk1jDC5nF1p9g7jTBQN0uH9+IbB4xjNT5Gu9JYOGVuMjxyExkBsLgPP4MRNZ+2wcwLjsGYKAKoUpUWz2WLcdVOt8R3oAUMHaLHLBie6Bwcsq0TbSVlHco1WNhGYNMAPNkIQhl+8QmKiws9vnoDNdlH2miK2HaavVXqT2Ci4AZw3Fh6s2Hy5E+QvPL/YXNAgXBxD6wa8YJJ/wOvTMhu4f1ZOgqEhlE/wgXr52YIHyAbZc9RHJv1Mu9hPbUEltHcrQA7+mptMLlFaM6TsUiR5z2G/wGKErUkgyJSEVwsKeO1BDf870kCJoMea0FduZNxkk61jkm7c8O5HOSS4mjLB/vFiMQvGEWaoQhrCyPB9SX0yFQraRoZpR2AN5LXHhbVlkl/fMOZsNBH1CYS0IEYJ6eWM/CgUvsqglUtQ/Clij7InnLENkttQnHaEL0LuuT6zt9mDwl4E3mHKlFmfWzfp6fSuruLSzurY0DP2fNTOHvwONP221wkL1hRb1fRy7/MAIvXu7jvLCsiQ5w6JsPDXcgUEYmF90aNJIVh4nL2jPGi2V5Q/BneXBPToc92DiRzUQVA+wZn0l/1aefgpOlFWVr5lJMxrgVBbV3C1tdDUXE/8TzID/aLIqsXb/HPWlHPpWJTBBm9xQcdDXbI6lnm0quTZeaJsR1+HPkbSuP8/wcAOMhx+2s6gP5Qq366tMj1EAKgTuHSJhxemdjwVtmDrGn9DeBVE9IJ1EwikuNd/KAhxaYgyNXQ0ET776ZyDdGslVKSHm62wEoDeHUZ3XGe302y3tuuknmvzGcHdnkhkejiE0vo24zrxSL0TN67N/uMEb+mqBIsaOvYsTug7rSJlvcYDgXJPm3JWQWFeMDdwcvJomvHwRvQkdcua3fQLHvPJSHmWKjeSEsiBbWLHUAeXu3VnEdliue1C6h17XUVMJPvjUc8/e0OuYAIsYCPFXscxJ6bTgmIVJZK5R0zliwmybeznbzpCR/3lWrlxbjlwD2lyyfZoKcJpvmhrFqYFHfX3nFDBsPyY2TjScpIC1rsTZsIsfrV5ljyw0AN7hR1QqD72VeMphxycSbh0YUUd1he/dsyiltCoXccJ538lqJfCP0D0KPCjXGwXcx39Bq+UJ5gdzO+G/UFjuSSP6u5CayvQ52Xt/hUKdGQ5huF9GXjed0zy3lAV3HielQSZBkxGy2mGHqmRlx83/4D9gYb6Zs45AkzxTBlXteFeWej03mcvcTJxfRXrX5cI7+UFRufG3BRkhBACalZ43bAJhF2I0806jstPIWCDBaM2l94y8Wn+XDD2ef5ilHNUfhmlZDl8wdfLsrBv46zxEf/mqVXx+Zti8TXo+6snW+HOcATeAW6pfjDigh5jri4+44rPvNLD8sFBnbFwK2guxT6+scQjxOWMrEYTN3mjgUc5nsLL1YtFs3PMUbDQGGGPW7gSt3OWXDbBs8PfDNSqhJ8sNhoyoqsayb5coi5kX+xgVMerd2Hi2mkX1lajyneDWv9m6fPQsEyPFOV6jTBZZeV0HjJmVoH2rMUIfjxy4v1ymlIbbGDAJuS3V4P9RtV6kbK2sthRvi3HwEjsh2zv7A7QPT2uUQ0D71bIAEO5kLrhPTSMBxXaEAhAWp6WdIykvBoJ6IAFesmbqPD/djtG95mIz9YuudBX+BDY52Vr3Kd2QuE9jW4Isy7AuSFBEU2jXOn/WohX1MClXlN/oBUVE1Xoxru5qvQaCEoVgoqE1ZwPLqtdjZ1O5D4aHfoS/lYed+MhjYXwhLGAE="
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm filling in the policy schedule's Property/Fire line: Orangutan Guarantee Co. as insurer, Pacific Logistics Holdings Sdn Bhd as insured, and Meridian Risk Solutions as broker, with Malaysia as the country. Next I'm working out the industry label from the business description, which reads as residential and commercial building contracting.\n\nNext I'm settling on the cover's class of business label and the premium, limit and deductible figures from the schedule. The premium is MYR 19,000 before SST, the sum insured is MYR 2,000,000, the deductible is MYR 5,000, and the policy runs from 28 May 2026 to 28 May 2027.\n\nI'm checking the document-level fields now: policy number POL-MY-511360, no previous policy or renewal date, and SST at 6% as the tax. The totals are MYR 19,000 before tax and MYR 20,150 payable, which I'll take as printed.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1169,
+   "prompt_tokens": 4578,
+   "total_tokens": 5747,
+   "completion_tokens_details": {
+    "reasoning_tokens": 807,
+    "text_tokens": 362
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 4578,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

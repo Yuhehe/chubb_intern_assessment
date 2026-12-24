@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/all_others/vantage_apparel_group_pty_ltd_quotation.docx",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 2840,
+ "output_tokens": 1034,
+ "cost_usd": 0.000801,
+ "text": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"ULURU SUNRISE GUARANTEE CO.\",\"insured_name\":\"Vantage Apparel Group Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"~ AUD 18,800\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"13/06/2026\",\"expiry_date\":\"\"}]}",
+ "response": {
+  "id": "chatcmpl-8ee7372a-703e-4681-a11e-29ff8fabeb40",
+  "created": 1798034705,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"policy_schedule\",\"policy_number\":\"\",\"previous_policy_number\":\"\",\"renewal_due_date\":\"\",\"tax_name\":\"\",\"tax_rate\":\"\",\"total_before_tax\":\"\",\"total_payable\":\"\",\"lines\":[{\"insurer\":\"ULURU SUNRISE GUARANTEE CO.\",\"insured_name\":\"Vantage Apparel Group Pty. Ltd.\",\"broker_name\":\"\",\"country\":\"AU\",\"industry_text\":\"offers financial advisory and wealth management services\",\"industry_label\":\"Financial Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"~ AUD 18,800\",\"premium_tax\":\"not_stated\",\"limit\":\"AUD5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"13/06/2026\",\"expiry_date\":\"\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm trying to decide whether this short scanned document is a single quote or a policy schedule. It doesn't say either outright, though the mention of premium and effective dates feels like a quote, and it lists the cover, which points toward a schedule. I'm going with policy_schedule.\n\nI'm settling on policy_schedule as the document type, since it sets out the cover. For the fields, I'm leaving the policy number, previous, renewal date, and tax fields empty because none are stated. The only premium shown is approximate and isn't labeled as a total, so I'm leaving the totals empty as well.\n\nNow I'm filling in the remaining fields from the document: the insurer and insured names, the country, the Property / Fire product line, and AUD as the currency. For the premium I'm keeping the approximate figure with its tilde, since that's how it's printed, and I'm marking its tax as not stated. The limit, deductible, and effective date come straight from the text, and the expiry date stays empty.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm trying to decide whether this short scanned document is a single quote or a policy schedule. It doesn't say either outright, though the mention of premium and effective dates feels like a quote, and it lists the cover, which points toward a schedule. I'm going with policy_schedule.\n\nI'm settling on policy_schedule as the document type, since it sets out the cover. For the fields, I'm leaving the policy number, previous, renewal date, and tax fields empty because none are stated. The only premium shown is approximate and isn't labeled as a total, so I'm leaving the totals empty as well.\n\nNow I'm filling in the remaining fields from the document: the insurer and insured names, the country, the Property / Fire product line, and AUD as the currency. For the premium I'm keeping the approximate figure with its tilde, since that's how it's printed, and I'm marking its tax as not stated. The limit, deductible, and effective date come straight from the text, and the expiry date stays empty.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm trying to decide whether this short scanned document is a single quote or a policy schedule. It doesn't say either outright, though the mention of premium and effective dates feels like a quote, and it lists the cover, which points toward a schedule. I'm going with policy_schedule.\n\nI'm settling on policy_schedule as the document type, since it sets out the cover. For the fields, I'm leaving the policy number, previous, renewal date, and tax fields empty because none are stated. The only premium shown is approximate and isn't labeled as a total, so I'm leaving the totals empty as well.\n\nNow I'm filling in the remaining fields from the document: the insurer and insured names, the country, the Property / Fire product line, and AUD as the currency. For the premium I'm keeping the approximate figure with its tilde, since that's how it's printed, and I'm marking its tax as not stated. The limit, deductible, and effective date come straight from the text, and the expiry date stays empty.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1034,
+   "prompt_tokens": 2840,
+   "total_tokens": 3874,
+   "completion_tokens_details": {
+    "reasoning_tokens": 749,
+    "text_tokens": 285
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 2840,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}

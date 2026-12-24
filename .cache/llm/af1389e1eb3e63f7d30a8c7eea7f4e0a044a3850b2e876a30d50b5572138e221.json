@@ -1,0 +1,76 @@
+{
+ "task": "extract",
+ "item": "au/barrier_reef/eastern_bakery_pty_ltd_renewal_notice.pdf",
+ "model": "anthropic/claude-haiku-5-5",
+ "input_tokens": 5676,
+ "output_tokens": 1569,
+ "cost_usd": 0.0013521,
+ "text": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-818948\",\"previous_policy_number\":\"POL-AU-818948-PY\",\"renewal_due_date\":\"2027-09-23\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 39,400\",\"total_payable\":\"AUD 43,355\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Eastern Bakery Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 20,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-10-23\",\"expiry_date\":\"2027-10-23\"},{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Eastern Bakery Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 12,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-10-23\",\"expiry_date\":\"2027-10-23\"},{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Eastern Bakery Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 6,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-10-23\",\"expiry_date\":\"2027-10-23\"}]}",
+ "response": {
+  "id": "chatcmpl-fc7f6c74-1ad4-42f4-a0c6-5f971b27d247",
+  "created": 1798034708,
+  "model": "claude-haiku-5-5",
+  "object": "chat.completion",
+  "choices": [
+   {
+    "finish_reason": "stop",
+    "index": 0,
+    "message": {
+     "content": "{\"doc_type\":\"renewal_notice\",\"policy_number\":\"POL-AU-818948\",\"previous_policy_number\":\"POL-AU-818948-PY\",\"renewal_due_date\":\"2027-09-23\",\"tax_name\":\"GST\",\"tax_rate\":\"10%\",\"total_before_tax\":\"AUD 39,400\",\"total_payable\":\"AUD 43,355\",\"lines\":[{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Eastern Bakery Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Property / Fire\",\"product_line\":\"Property / Fire\",\"currency\":\"AUD\",\"premium\":\"AUD 20,300\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-10-23\",\"expiry_date\":\"2027-10-23\"},{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Eastern Bakery Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Workmen's Compensation\",\"product_line\":\"Workmen's Compensation\",\"currency\":\"AUD\",\"premium\":\"AUD 12,500\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 2,000,000\",\"deductible\":\"AUD 5,000\",\"effective_date\":\"2026-10-23\",\"expiry_date\":\"2027-10-23\"},{\"insurer\":\"Barrier Reef Mutual Assurance\",\"insured_name\":\"Eastern Bakery Pty. Ltd.\",\"broker_name\":\"Meridian Risk Solutions\",\"country\":\"AU\",\"industry_text\":\"operates outpatient clinics and allied health services\",\"industry_label\":\"Healthcare Services\",\"product_text\":\"Burglary\",\"product_line\":\"Burglary\",\"currency\":\"AUD\",\"premium\":\"AUD 6,600\",\"premium_tax\":\"exclusive\",\"limit\":\"AUD 5,000,000\",\"deductible\":\"AUD 2,500\",\"effective_date\":\"2026-10-23\",\"expiry_date\":\"2027-10-23\"}]}",
+     "role": "assistant",
+     "tool_calls": null,
+     "function_call": null,
+     "reasoning_content": "I'm putting together a single-line JSON for a renewal notice, starting with the policy numbers and renewal date. The pre-tax total is the printed base premium of AUD 39,400, and I'm checking the total payable figure of 43,355 against the note that it includes document processing fees.\n\nI'm laying out the remaining fields for the notice: three covers with their premiums, limits and deductibles, plus the insurer, insured, broker and industry details. I'm also working out how the GST applies, since the premiums are quoted before tax and the tax is added on top.\n\nI'm settling the effective and expiry dates at 2026-10-23 and 2027-10-23, with the renewal due date kept at document level since it's stated. I'm also checking the premium figures: the base total of AUD 39,400 is copied as printed, and each cover's premium stays with its own line.\n\n",
+     "thinking_blocks": [
+      {
+       "type": "thinking",
+       "thinking": "I'm putting together a single-line JSON for a renewal notice, starting with the policy numbers and renewal date. The pre-tax total is the printed base premium of AUD 39,400, and I'm checking the total payable figure of 43,355 against the note that it includes document processing fees.\n\nI'm laying out the remaining fields for the notice: three covers with their premiums, limits and deductibles, plus the insurer, insured, broker and industry details. I'm also working out how the GST applies, since the premiums are quoted before tax and the tax is added on top.\n\nI'm settling the effective and expiry dates at 2026-10-23 and 2027-10-23, with the renewal due date kept at document level since it's stated. I'm also checking the premium figures: the base total of AUD 39,400 is copied as printed, and each cover's premium stays with its own line.\n\n",
+       "signature": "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"
+      }
+     ],
+     "provider_specific_fields": {
+      "citations": null,
+      "thinking_blocks": [
+       {
+        "type": "thinking",
+        "thinking": "I'm putting together a single-line JSON for a renewal notice, starting with the policy numbers and renewal date. The pre-tax total is the printed base premium of AUD 39,400, and I'm checking the total payable figure of 43,355 against the note that it includes document processing fees.\n\nI'm laying out the remaining fields for the notice: three covers with their premiums, limits and deductibles, plus the insurer, insured, broker and industry details. I'm also working out how the GST applies, since the premiums are quoted before tax and the tax is added on top.\n\nI'm settling the effective and expiry dates at 2026-10-23 and 2027-10-23, with the renewal due date kept at document level since it's stated. I'm also checking the premium figures: the base total of AUD 39,400 is copied as printed, and each cover's premium stays with its own line.\n\n",
+        "signature": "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"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "usage": {
+   "completion_tokens": 1569,
+   "prompt_tokens": 5676,
+   "total_tokens": 7245,
+   "completion_tokens_details": {
+    "reasoning_tokens": 792,
+    "text_tokens": 777
+   },
+   "prompt_tokens_details": {
+    "audio_tokens": null,
+    "cache_write_tokens": 0,
+    "cached_tokens": 0,
+    "image_tokens": null,
+    "text_tokens": 5676,
+    "video_tokens": null,
+    "initial_prompt_tokens": null,
+    "cache_creation_tokens": 0,
+    "cache_creation_token_details": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_30m_input_tokens": null,
+     "ephemeral_1h_input_tokens": 0,
+     "ephemeral_12h_input_tokens": null
+    }
+   },
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "iterations": null,
+   "inference_geo": "global",
+   "speed": "standard",
+   "service_tier": "standard"
+  }
+ }
+}
