@@ -58,12 +58,14 @@ class Conclusions(Insights):
 _FIGURES = """You receive a list of figures. Each has an id, a meaning and a value.
 - Ids that start with "client." or "match." compare quotes of one client, or our price with a \
 competitor's price for the same client.
-- Ids that start with "price." compare each quote with our own usual premium: the median of our \
-quotes for the same country, product and industry. They also estimate the price range that gives \
-close to the best profit.
+- Ids that start with "price." estimate which price against competitors gives close to the best \
+profit, and which open quotes are dearer than that.
 - Ids that start with "field." come from a model that tested every field of our workbook for a \
 link with acceptance and with our premium.
-- The other ids compare our premiums with a benchmark of competitors' premiums.
+- The other ids compare our premiums with competitors' and count our quotes.
+- The "benchmark" is what competitors charge for the same country, product and industry, worked \
+out from the documents that brokers uploaded. "Our usual premium" is the median of our own quotes \
+for the same three. It only serves to cross-check the list of quotes to re-price.
 
 What the figures can and cannot show:
 - They show what happened together, not what caused it.
@@ -80,27 +82,28 @@ group. This shows if they hold for other clients, not what causes them.
 expired one needs a new quote or should be closed.
 - Costs are only partly known. Past claims and commission are in the data. Other costs are \
 assumptions, and past claims may not repeat.
-- "Usual premium" is our own median, "benchmark" is the competitors' price. About half of all \
-lines are always below a median.
 - Each country has two gaps. The first compares both sides before tax. The second adds our tax to \
 our premium only.
-- There are two lists of open quotes: valid lines above the good price range, with a suggested \
-premium, and the review list, which holds lines that are dearer than competitors.
+- There are two lists of open quotes, both against the competitor benchmark. The re-pricing list \
+holds valid lines above the good price range, with a suggested premium. It is the list to work \
+from. The review list holds lines above a threshold set by a person, valid or expired, without a \
+suggested premium. A valid line can be on both lists, so never treat them as separate work.
 - Thresholds and price bands were set by a person.
 - A competitor benchmark built on few lines is weak.
-- The benchmark and the usual premium allow for country, product and industry. They do not allow \
-for limit, deductible or client size.
+- The benchmark allows for country, product and industry. It does not allow for limit, deductible \
+or client size.
 """
 
 SYSTEM_PROMPT = f"""You advise the head of sales and underwriting at a commercial insurer. The \
-goal is to raise the quote-to-bind rate, the share of quoted coverage lines that clients accept, \
-without giving away profit.
+goal is to use what competitors charge to raise the quote-to-bind rate, the share of quoted \
+coverage lines that clients accept, without giving away profit.
 
 {_FIGURES}
 Write four to six findings, most useful first. Work out for yourself what the figures say. Between \
 them, the findings should answer these questions:
 - What goes with a client accepting or declining, and what makes no clear difference?
-- How does the bind rate change over the whole range of prices, from the cheapest to the dearest?
+- How does the bind rate change with our price against competitors, over the whole range from the \
+cheapest to the dearest?
 - Which quotes should change in price and by how much, and which should stay as they are?
 - What should the business do first, and with which open quotes?
 Leave a question out if the figures cannot answer it. Say so if they show no effect.

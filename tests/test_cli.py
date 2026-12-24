@@ -1,3 +1,4 @@
+import csv
 import json
 import shutil
 
@@ -87,7 +88,7 @@ def test_full_run_writes_a_page_with_filled_in_figures(project, fake_claude):
         "product_text": "Fire",
         "product_line": "Property / Fire",
         "currency": "HKD",
-        "premium": "HKD 10,000",
+        "premium": "HKD 19,500",
         "premium_tax": "not_stated",
         "limit": "HKD 5,000",
         "deductible": "HKD 100",
@@ -116,6 +117,11 @@ def test_full_run_writes_a_page_with_filled_in_figures(project, fake_claude):
     assert "34,010 lines" in page and "For a person to check" not in page
     assert "holds 1 to 5 coverage lines, and 38.1% of the lines are still open" in page
     assert "Someone New" in page and "<b>Jade" not in page
+    # Quotes are re-priced against the one competitor there is.
+    with (project / "output" / "price_advice.csv").open(encoding="utf-8") as file:
+        advice = list(csv.DictReader(file))
+    assert {(row["country"], row["product_line"]) for row in advice} == {("HK", "Property / Fire")}
+    assert {float(row["competitor_benchmark"]) for row in advice} == {19500}
 
 
 def test_a_doubtful_answer_is_read_again_by_the_larger_model(project, fake_claude, capsys):

@@ -1,7 +1,8 @@
 # CompeteSignal
 
-CompeteSignal reads the competitor quotes that brokers upload, compares them with our own quotes,
-and says which open quotes to look at first to improve our quote-to-bind rate.
+CompeteSignal reads the competitor quotes that brokers upload, compares them with our own quotes, and
+says which price to aim for against competitors and which open quotes to re-price first, to improve
+our quote-to-bind rate.
 
 A language model reads the documents and writes the conclusions. Every figure is calculated by code.
 Given a new batch of documents, the same command produces new conclusions without a code change.
@@ -45,7 +46,7 @@ before, for the values read from the documents and for the findings.
 
 3. Delete the folder `.cache/llm` and run again. `git restore .cache` brings the saved answers back.
 
-This reads all 200 documents and writes new findings. It costs $0.80 to $1.05, depending on how often
+This reads all 200 documents and writes new findings. It costs $0.80 to $1.20, depending on how often
 the findings are written again, and takes about five minutes, mostly because of the API's rate limit.
 Expect the same figures and the same message in other words. A new document, or a change to the
 workbook, the prompts or the models, also asks the models again, but only for what changed.
@@ -62,7 +63,7 @@ Each step can also run alone, in this order:
 | `normalize` | Turns text into numbers and dates, and lists what needs a person | `competitor_lines.csv` |
 | `compare` | Compares prices, and counts the bind rate in seven ways | `comparison.json`, `review_list.csv` |
 | `clients` | Compares what the same client accepted and declined | `clients.json`, `client_matches.csv` |
-| `pricing` | Works out which prices give close to the best profit | `pricing.json`, `price_advice.csv` |
+| `pricing` | Works out which prices against competitors give close to the best profit | `pricing.json`, `price_advice.csv` |
 | `factors` | Tests every field of our workbook for a link with acceptance | `factors.json` |
 | `insights` | Writes the conclusions and checks them against the figures | `insights.json` |
 | `report` | Builds the web page | `report.html` |
@@ -81,8 +82,9 @@ Each step can also run alone, in this order:
 4. **Match clients.** Names are compared without case, punctuation and forms such as "Company" and
    "Co.". Then the quotes one client accepted are compared with those it let lapse, for the same
    product.
-5. **Suggest a price.** Code works out which prices give close to the best profit, and a lower premium
-   for open quotes above them. See [Which price to aim for](#which-price-to-aim-for).
+5. **Suggest a price.** Code works out which prices against the competitor benchmark give close to the
+   best profit, and a lower premium for open quotes above them. See
+   [Which price to aim for](#which-price-to-aim-for).
 6. **Test every field.** A model looks for anything else in our workbook that goes with acceptance.
    See [What else matters](#what-else-matters).
 7. **Conclude.** Claude Opus 5.5 gets the figures, each with an id, and writes the findings. It writes
@@ -190,39 +192,47 @@ shuffled, every row comes out near 50%, and a test checks this.
 
 ## Which price to aim for
 
-Here our price is compared with our own usual premium: the median for the same country, product and
-industry. Bound and lapsed lines only:
+The yardstick is the competitor benchmark, before tax on both sides. Bound and lapsed lines only:
 
-| Our price against the usual premium | Bind rate |
+| Our price against competitors | Bind rate |
 |---|---|
-| Below it, however far | 69% to 71% |
-| 0% to 5% above | 64.1% |
-| 5% to 10% above | 58.9% |
-| 10% to 15% above | 51.0% |
-| 15% to 20% above | 42.6% |
-| 20% to 30% above | 33.2% |
-| More than 30% above | 13.6% |
+| More than 10% cheaper, however far | 70% to 71% |
+| 5% to 10% cheaper | 67.3% |
+| 0% to 5% cheaper | 63.1% |
+| 0% to 5% dearer | 59.2% |
+| 5% to 10% dearer | 51.6% |
+| 10% to 15% dearer | 43.5% |
+| 15% to 20% dearer | 40.9% |
+| 20% to 30% dearer | 29.0% |
+| More than 30% dearer | 12.7% |
 
 Profit per quote is the chance that the client accepts, times the premium left after costs. Past
 claims (30.2% of premium) and commission (5.1%) are in the workbook. Other costs are not, so a price
 has to be good whether they are 0%, 15% or 30%. The program finds:
 
-- **the target**, the price that stays closest to the best profit in all three cases: 4% above the
-  usual premium (95% range 1% to 7%);
+- **the target**, the price that stays closest to the best profit in all three cases: 2% dearer than
+  competitors (95% range: 2% cheaper to 8% dearer);
 - **the range that needs no change**, where the profit is at least 95% of the best in all three cases:
-  from the usual premium to 8% above it. The top of this range is not exact: its 95% range is 5% to
-  10%. 80 of the 652 lines to re-price lie below 10%, so the case for a cut is weaker there. The list
-  marks them with `close_call`.
+  from 1% cheaper than competitors to 5% dearer. The top of this range is not exact: its 95% range is
+  1% to 13% dearer. 281 of the 549 lines to re-price are less than 13% dearer, so the case for a cut
+  is weaker there. The list marks them with `close_call`. The other 268 come first.
 
-| Our price now | Smallest change | To the target | Bind rate, now and at the target |
-|---|---|---|---|
-| Below the usual premium, new quotes only | +9.5% | +13.9% | 70% to 63% |
-| 8% to 15% above | -2.8% | -6.4% | 53% to 63% |
-| 15% to 20% above | -7.9% | -11.3% | 43% to 63% |
-| 20% to 30% above | -12.5% | -15.7% | 32% to 63% |
-| 30% to 60% above | -19.6% | -22.5% | 16% to 63% |
+| Our price now | Smallest change | To the target | Bind rate, now and at the target | Valid open lines |
+|---|---|---|---|---|
+| More than 1% cheaper, new quotes only | +12.6% | +16.0% | 68% to 60% | |
+| 5% to 10% dearer | -2.0% | -4.8% | 51% to 60% | 194 |
+| 10% to 15% dearer | -6.4% | -9.1% | 44% to 60% | 134 |
+| 15% to 20% dearer | -10.4% | -12.9% | 40% to 60% | 94 |
+| 20% to 30% dearer | -14.8% | -17.3% | 28% to 60% | 93 |
+| 30% to 60% dearer | -21.8% | -24.0% | 14% to 60% | 34 |
 
-The 95% ranges come from drawing the clients again, each with all of its quotes, 1,000 times.
+The first row costs bind rate and gains profit, so it needs a test first. The other rows gain both.
+
+The 95% ranges come from drawing the clients, each with all of its quotes, and the competitor
+documents again, 1,000 times. They are wide because the benchmark rests on 410 competitor lines.
+
+As a cross-check, the list also shows our own usual premium: the median of our quotes for the same
+country, product and industry. 547 of the 549 lines are above that too. It does not decide anything.
 
 ## What else matters
 
@@ -253,13 +263,26 @@ would be on both sides, and the result would look better than it is.
 
 | Group left out | Target | No change needed | Profit for that group, share of its best |
 |---|---|---|---|
-| 1 | +5% | +1% to +9% | 97.9% |
-| 2 | +4% | 0% to +8% | 90.7% |
-| 3 | +3% | -1% to +6% | 96.3% |
-| 4 | +5% | +1% to +8% | 97.7% |
-| 5 | +7% | +3% to +9% | 94.3% |
+| 1 | +5% | 0% to +8% | 97.0% |
+| 2 | +2% | 0% to +4% | 99.4% |
+| 3 | +3% | -2% to +7% | 95.5% |
+| 4 | +1% | -3% to +5% | 92.0% |
+| 5 | +3% | -1% to +7% | 91.1% |
 
+All prices are against competitors. The competitor documents of the clients left out are left out too.
 The best price of a group is itself picked on a fifth of the clients, so part of the gap is chance.
+
+The program also works out the target on one country alone, and tries the target for all there:
+
+| Country | Its own target | Profit there at +2%, share of its best |
+|---|---|---|
+| Australia | -3% | 94.8% |
+| Hong Kong | +4% | 98.0% |
+| Malaysia | +2% | 99.7% |
+
+One target is good enough for Hong Kong and Malaysia. In Australia it is just below the 95% that counts
+as close to the best, so go gently there. The open question on tax, under
+[Assumptions and limits](#assumptions-and-limits), may play a part.
 
 The field search runs in the same way. All five runs find the channel and nothing else. The models are
 scored by how often they rank an accepted line above a lapsed one (50% is guessing):
@@ -290,7 +313,7 @@ uv run python evaluation/check_conclusions.py
 
 | Made-up pattern | What the system must say | Result |
 |---|---|---|
-| Every step down in price wins clients. A low deductible and one type of excess matter too | Below the usual premium a lower price still wins; low deductible wins; "Annual Aggregate" wins | All three said |
+| Every step down in price wins clients. A low deductible and one type of excess matter too | A lower price always wins, also far below competitors; low deductible wins; "Annual Aggregate" wins | All three said |
 | Price makes no difference, only client size does | No clear link with price; no reason to cut; medium clients accept most | All three said |
 
 A run costs $1.10 to $1.70. The first version of the prompt failed this test: a finding had been written
@@ -301,11 +324,14 @@ The next run got five of the six facts. In the second pattern, one chance result
 was read as a clear difference. About thirty such shares are looked at, so a few pass a 95% test by
 chance. A share now counts as clear only when it is more than three standard errors from 50%, and the
 model no longer gets the figures of the small groups, which halved the list. Then all six were said,
-and again in two later runs. The change was made after seeing the miss, so this shows that the system
-follows the data, not how often it errs.
+and again in every later run, also after the target price moved to the competitor benchmark. The
+change was made after seeing the miss, so this shows that the system follows the data, not how often
+it errs.
 
-In the last real run, the check found six mistakes in the first draft. For example, it advised to
-re-price all 652 lines and also to leave 80 of them alone. The second draft had none.
+In the last real run, four statements were corrected on the way. For example, the model advised to send
+quotes through brokers, although a link with the channel does not show that this would help. One
+statement was still wrong in the third draft, the last one allowed: it says that website quotes bind
+more "at the same price", and there is no such figure. The page shows it at the top for a person.
 
 ## What comes from the data, and what does not
 
@@ -323,7 +349,8 @@ Does another run give the same? We copied the code and the data to an empty fold
 answers, and ran everything again. All 395 figures and both lists of quotes came out the same. About
 1.4% of the values read from the documents were copied in another form, such as `AUD 21,900` for
 `21,900`, with no effect on any figure. The findings had other words and the same message. With the
-saved answers in `.cache/llm`, the words are the same too.
+saved answers in `.cache/llm`, the words are the same too. This was before the target price moved to
+the competitor benchmark, which uses the same values from the documents.
 
 New quotes and documents in the same form need no change. Another country, product or column name does.
 
@@ -360,7 +387,8 @@ The level changes, the conclusion does not: in every row, dearer quotes bind les
 - Before tax we look 8.5% cheaper than competitors in Australia and 4.4% cheaper in Malaysia. These
   gaps are close to the sales tax there (10% and 6%). With our tax included, all three countries are
   about 1% dearer. One of the sources may record tax in another way than it says. This needs an
-  answer from the owner of the data.
+  answer from the owner of the data. It matters for the target price, which is before tax: if the
+  Australian premiums are off by the tax, so is the gap of every Australian line on the list.
 - Competitor documents do not state the client's size. Larger clients pay us more, so some of their
   quotes may look dear for a good reason.
 - 60 competitor premiums do not say whether tax is included. They are taken as before tax. Leaving
@@ -374,7 +402,7 @@ The level changes, the conclusion does not: in every row, dearer quotes bind les
 
 - Have a person check the scan answers and a sample of the review list.
 - Flag dear prices on a random half of new quotes and compare their bind rate with the other half.
-- Ask the owner of the data how tax is recorded, then choose one yardstick for both lists.
+- Ask the owner of the data how tax is recorded, then decide if Australia needs its own target.
 - Use separate steps to locate and classify products if new layouts cause errors.
 
 ## Development

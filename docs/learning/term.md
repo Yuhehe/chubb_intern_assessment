@@ -82,7 +82,8 @@
 | 术语 | 中文解释 | English |
 |---|---|---|
 | Price gap 价差 ★ | 我方保费 ÷ 竞品保费 − 1。我方 12,000、竞品 10,000，就是贵 20% | How far our premium is above or below a competitor's |
-| Usual premium 常见保费 ★ | 我方对同国家、同险种、同行业报价的保费中位数，用来判断一份报价贵不贵、该降多少 | The median of our own premiums for the same country, product and industry |
+| Competitor benchmark 竞品基准价 ★ | 竞品对同国家、同险种、同行业通常收多少钱（税前），从经纪上传的文档算出。用来判断一份报价贵不贵、该降多少 | What competitors charge for the same country, product and industry |
+| Usual premium 常见保费 | 我方对同国家、同险种、同行业报价的保费中位数。只用来核对改价清单，不决定目标价 | The median of our own premiums for the same country, product and industry |
 | Like-for-like 同等条件比较 ★ | 保额、免赔额相近时，比保费才公平 | Comparing prices only when the cover is similar |
 | Close-to-best range 不用改价的范围 | 利润不低于最优 95% 的价格区间。报价落在里面就不用动 | The prices that give at least 95% of the best profit |
 | Logistic regression 逻辑回归 | 一种机器学习模型：根据价格、渠道等信息，估计一条报价被接受的可能性。用来检验“价格相同时，某个字段还有没有影响” | A model that estimates the chance that a quote is accepted |

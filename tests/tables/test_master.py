@@ -63,7 +63,7 @@ def test_bad_data_is_rejected(column, value, message):
 
 
 def test_real_workbook():
-    """The counts and rates recorded in docs/plan.md, stage 0."""
+    """Counts and rates from a separate, one-off count of the workbook."""
     lines = load_master(ROOT / "business_package_quote_master_data.xlsx")
     assert definition_mismatches(lines) == []
     table = baseline(lines, ["product_line"]).set_index("product_line")

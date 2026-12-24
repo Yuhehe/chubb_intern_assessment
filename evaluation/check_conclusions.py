@@ -20,7 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from competesignal.analysis.clients import study_clients
 from competesignal.analysis.comparison import compare
 from competesignal.analysis.factors import study_factors
-from competesignal.analysis.pricing import against_usual, study_prices
+from competesignal.analysis.pricing import against_competitors, study_prices
 from competesignal.config import load_settings
 from competesignal.llm import LLMClient
 from competesignal.reporting.insights import write_insights
@@ -29,23 +29,22 @@ from competesignal.tables.master import load_fields
 SETTINGS = load_settings(Path(__file__).parent.parent / "config.toml")
 
 
-def cheaper_always_wins(lines: pd.DataFrame) -> pd.Series:
+def cheaper_always_wins(lines: pd.DataFrame, gap: pd.Series) -> pd.Series:
     """Every step down in price wins clients, who also want a low deductible and one excess type."""
-    above = against_usual(lines, 1)["above"].clip(-0.4, 0.5)
     alike = lines.groupby(["country", "product_line"])["deductible"]
     low_deductible = np.sign(alike.transform("median") - lines["deductible"])
     aggregate = np.where(lines["excess_type"].eq("Annual Aggregate"), 1.3, -0.6)
-    return 0.55 - 6 * above + 0.7 * low_deductible + aggregate
+    return 0.55 - 6 * gap.clip(-0.4, 0.5) + 0.7 * low_deductible + aggregate
 
 
-def price_does_not_matter(lines: pd.DataFrame) -> pd.Series:
+def price_does_not_matter(lines: pd.DataFrame, gap: pd.Series) -> pd.Series:
     """Only the size of the client counts."""
     return lines["sme_size_band"].map({"Micro": -0.6, "Small": 0.3, "Medium": 1.2})
 
 
 WORLDS: dict[Callable, list[str]] = {
     cheaper_always_wins: [
-        "Prices below our usual premium are accepted more often than prices at it.",
+        "Clients accept more at every step down in price, also far below competitors' prices.",
         "Clients accept a lower deductible more often.",
         "The type of excess goes with acceptance: annual aggregate is accepted most.",
     ],
@@ -78,9 +77,9 @@ def client(model: str) -> LLMClient:
     )
 
 
-def decide(lines: pd.DataFrame, world: Callable) -> pd.DataFrame:
+def decide(lines: pd.DataFrame, gap: pd.Series, world: Callable) -> pd.DataFrame:
     """Bound and lapsed lines get a new outcome. Open lines stay open."""
-    chance = 1 / (1 + np.exp(-world(lines)))
+    chance = 1 / (1 + np.exp(-world(lines, gap)))
     bound = np.random.default_rng(1).random(len(lines)) < chance
     closed = lines["status"].isin(["Bound", "Lapsed"])
     new = lines["status"].where(~closed, np.where(bound, "Bound", "Lapsed"))
@@ -88,8 +87,10 @@ def decide(lines: pd.DataFrame, world: Callable) -> pd.DataFrame:
 
 
 def check(world: Callable, lines: pd.DataFrame, competitors: pd.DataFrame):
-    ours = decide(lines, world)
-    pricing, _ = study_prices(ours, SETTINGS.comparison, SETTINGS.pricing)
+    usable = competitors[competitors["price_is_comparable"].astype(bool)]
+    gap = against_competitors(lines, usable, SETTINGS.comparison)["gap"]
+    ours = decide(lines, gap, world)
+    pricing, _ = study_prices(ours, competitors, SETTINGS.comparison, SETTINGS.pricing)
     conclusions, drafts, reviews = write_insights(
         client(SETTINGS.llm.write_model),
         compare(ours, competitors, SETTINGS.comparison)[0],

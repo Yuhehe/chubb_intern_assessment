@@ -64,7 +64,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 <div class="tiles">
   <div class="panel">Competitor documents read<strong>{{ reading.read }} of {{ reading.found }}</strong><span class="muted">{{ comparison.competitor_lines }} coverage lines</span></div>
   <div class="panel">Our lines with a benchmark<strong>{{ "{:,}".format(comparison.compared_lines) }}</strong><span class="muted">of {{ "{:,}".format(comparison.our_lines) }}</span></div>
-  <div class="panel">Open lines to re-price<strong>{{ "{:,}".format(pricing.advice_lines) }}</strong><span class="muted">still valid, and above the price range that needs no change. Against competitors: {{ "{:,}".format(still_valid) }} more than {{ "%g"|format(review_above * 100) }}% dearer</span></div>
+  <div class="panel">Open lines to re-price<strong>{{ "{:,}".format(pricing.advice_lines) }}</strong><span class="muted">still valid, and dearer against competitors than the range that needs no change. More than {{ "%g"|format(review_above * 100) }}% dearer: {{ "{:,}".format(still_valid) }}</span></div>
   <div class="panel">Competitor lines to check<strong>{{ to_review }}</strong><span class="muted">something in the document needs a person</span></div>
 </div>
 
@@ -116,10 +116,10 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </div>
 
 <h2>What price to aim for</h2>
-<p class="muted">Here our price is compared with our own usual premium: the median for the same country, product and industry. Bound and lapsed lines only.</p>
+<p class="muted">The price against the competitor benchmark that gives close to the best profit. Bound and lapsed lines only, in finer steps than above.</p>
 <div class="panel scroll">
 <table>
-  <thead><tr><th>Our price against our usual premium</th><th>Bind rate</th><th></th><th class="num">Lines</th></tr></thead>
+  <thead><tr><th>Our price against competitors</th><th>Bind rate</th><th></th><th class="num">Lines</th></tr></thead>
   <tbody>
   {% for step in pricing.steps %}
   <tr><td>{{ step.label|capitalize }}</td><td><span class="track"><i style="width: {{ (step.bind_rate / (pricing.steps|map(attribute="bind_rate")|max or 1) * 100)|round(1) }}%"></i></span></td><td class="num">{{ step.bind_rate|percent }}</td><td class="num">{{ "{:,}".format(step.lines) }}</td></tr>
@@ -127,7 +127,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
   </tbody>
 </table>
 </div>
-<p><strong>Target: {{ pricing.target|against_usual }}</strong> (95% range: {{ pricing.target_low|against_usual }} to {{ pricing.target_high|against_usual }}). <strong>No change needed</strong> from {{ pricing.range_low|against_usual }} to {{ pricing.range_high|against_usual }}: these prices give at least {{ "%g"|format(pricing.near_best * 100) }}% of the best profit. The top of that range is not exact: 95% range {{ pricing.range_high_between[0]|against_usual }} to {{ pricing.range_high_between[1]|against_usual }}.{% if pricing.close_calls %} {{ "{:,}".format(pricing.close_calls) }} of the {{ "{:,}".format(pricing.advice_lines) }} lines to re-price are below its upper end, so the case for a cut is weaker there.{% endif %}</p>
+<p><strong>Target: {{ pricing.target|than_competitors }}</strong> (95% range: {{ pricing.target_low|than_competitors }} to {{ pricing.target_high|than_competitors }}). <strong>No change needed</strong> from {{ pricing.range_low|than_competitors }} to {{ pricing.range_high|than_competitors }}: these prices give at least {{ "%g"|format(pricing.near_best * 100) }}% of the best profit. The top of that range is not exact: 95% range {{ pricing.range_high_between[0]|than_competitors }} to {{ pricing.range_high_between[1]|than_competitors }}.{% if pricing.close_calls %} {{ "{:,}".format(pricing.close_calls) }} of the {{ "{:,}".format(pricing.advice_lines) }} lines to re-price are below its upper end, so the case for a cut is weaker there.{% endif %}</p>
 <p>Profit per quote is the chance that the client accepts, times what is left of the premium after claims ({{ pricing.claims_share|percent }}), commission ({{ pricing.commission_share|percent }}) and other costs. Other costs are not in the data, so a price has to be good enough for every assumption from {{ pricing.other_costs|min|percent }} to {{ pricing.other_costs|max|percent }}.</p>
 <div class="panel scroll">
 <table>
@@ -166,10 +166,13 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 {% if pricing.folds %}
 <div class="panel scroll">
 <table>
-  <thead><tr><th>Price, group left out</th><th class="num">Its closed lines</th><th class="num">Target</th><th class="num">No change needed</th><th class="num">Profit there, share of the best</th></tr></thead>
+  <thead><tr><th>Price against competitors</th><th class="num">Bound and lapsed lines</th><th class="num">Target</th><th class="num">No change needed</th><th class="num">Profit there, share of the best</th></tr></thead>
   <tbody>
-  {% for fold in pricing.folds %}
-  <tr><td>{{ loop.index }}</td><td class="num">{{ "{:,}".format(fold.lines) }}</td><td class="num">{{ "{:+.0%}".format(fold.target) }}</td><td class="num">{{ "{:+.0%}".format(fold.range_low) }} to {{ "{:+.0%}".format(fold.range_high) }}</td><td class="num">{{ fold.share_of_best|percent }}</td></tr>
+  {% for heading, tests in (("Without one group of clients, tried on that group", pricing.folds), ("One country alone, and how the target for all does there", pricing.countries)) %}
+  <tr><th colspan="5">{{ heading }}</th></tr>
+  {% for fold in tests %}
+  <tr><td>{{ fold.name }}</td><td class="num">{{ "{:,}".format(fold.lines) }}</td><td class="num">{{ "{:+.0%}".format(fold.target) }}</td><td class="num">{{ "{:+.0%}".format(fold.range_low) }} to {{ "{:+.0%}".format(fold.range_high) }}</td><td class="num">{{ fold.share_of_best|percent }}</td></tr>
+  {% endfor %}
   {% endfor %}
   <tr><th>All clients</th><th class="num"></th><th class="num">{{ "{:+.0%}".format(pricing.target) }}</th><th class="num">{{ "{:+.0%}".format(pricing.range_low) }} to {{ "{:+.0%}".format(pricing.range_high) }}</th><th class="num"></th></tr>
   </tbody>
@@ -281,11 +284,11 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </div>
 
 <h2>Suggested premiums for open quotes</h2>
-<p class="muted">Valid open lines more than {{ pricing.range_high|against_usual }}. "Check claims first" means that the cut would not pay if the client's past claims repeat. An underwriter decides. "Close to range" means that the price may already be good enough, as the top of the range is not exact. The list is also in price_advice.csv.</p>
+<p class="muted">Valid open lines more than {{ pricing.range_high|than_competitors }}, the dearest first. {{ "{:,}".format(pricing.advice_above_usual) }} of the {{ "{:,}".format(pricing.advice_lines) }} are also above our own usual premium, the median of our quotes for the same country, product and industry. "Check claims first" means that the cut would not pay if the client's past claims repeat. An underwriter decides. "Close to range" means that the price may already be good enough, as the top of the range is not exact. The list is also in price_advice.csv.</p>
 <div class="panel" id="advice"></div>
 
-<h2>Open quotes to look at first</h2>
-<p class="muted">Open lines more than {{ "%g"|format(review_above * 100) }}% dearer than the competitor benchmark. Quotes that are still valid come first, then the largest difference. The full list is in review_list.csv.</p>
+<h2>Open quotes far above competitors, expired ones included</h2>
+<p class="muted">Open lines more than {{ "%g"|format(review_above * 100) }}% dearer than the competitor benchmark. Quotes that are still valid come first, then the largest difference. {{ "{:,}".format(pricing.advice_on_review) }} of the {{ "{:,}".format(still_valid) }} valid ones are in the table above as well, with a suggested premium. The full list is in review_list.csv.</p>
 <div class="panel" id="review"></div>
 
 <h2>What competitors quoted</h2>

@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from competesignal.analysis.clients import ClientView
 from competesignal.analysis.comparison import Comparison
 from competesignal.analysis.factors import Factors
-from competesignal.analysis.pricing import Pricing, signed
+from competesignal.analysis.pricing import Pricing, than_competitors
 from competesignal.definitions.product_lines import OUR_PRODUCT_LINES
 from competesignal.reporting.insights import Conclusions
 
@@ -39,11 +39,12 @@ ADVICE_COLUMNS = {
     "assigned_sales_rep": "Sales rep",
     "currency": "Currency",
     "net_premium": "Our premium",
-    "usual_premium": "Usual premium",
-    "above": "Above usual",
+    "competitor_benchmark": "Competitor benchmark",
+    "gap": "Dearer by",
     "least_cut": "Smallest cut",
     "suggested_cut": "Suggested cut",
     "suggested_premium": "Suggested premium",
+    "usual_premium": "Our usual premium",
     "coverage_limit": "Limit",
     "deductible": "Deductible",
     "claims_count_prior_3yrs": "Claims, 3 years",
@@ -120,7 +121,7 @@ def write_report(
     )
     environment.filters["percent"] = lambda value: f"{value:.1%}"
     environment.filters["signed_percent"] = lambda value: f"{value:+.1%}"
-    environment.filters["against_usual"] = signed
+    environment.filters["than_competitors"] = than_competitors
     page = environment.get_template("report.html.j2").render(
         created=datetime.now().strftime("%d %B %Y, %H:%M"),
         insights=insights,

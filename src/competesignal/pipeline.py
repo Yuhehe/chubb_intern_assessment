@@ -223,18 +223,22 @@ def run_clients(settings: Settings) -> None:
 
 
 def run_pricing(settings: Settings) -> None:
-    """Find the price range with close to the best profit, and the open quotes above it."""
+    """Find the price against competitors with the best profit, and the open quotes above it."""
     ours = load_master(settings.paths.master_data)
-    view, advice = study_prices(ours, settings.comparison, settings.pricing)
+    competitors = pd.read_csv(_input(settings, COMPETITOR_LINES))
+    view, advice = study_prices(ours, competitors, settings.comparison, settings.pricing)
     if view is None:
-        raise ValueError("too few bound and lapsed lines to see how price and bind rate relate")
+        raise ValueError(
+            "too few bound and lapsed lines with a competitor benchmark to see how price and bind "
+            "rate relate"
+        )
     _output(settings, PRICING).write_text(view.model_dump_json(indent=1), encoding="utf-8")
     advice.to_csv(_output(settings, PRICE_ADVICE), index=False)
-    print("Bind rate by price against our usual premium, bound and lapsed lines")
+    print("Bind rate by price against competitors, bound and lapsed lines")
     for step in view.steps:
         print(f"  {step.label:<24} {step.lines:>6,} lines, bind rate {step.bind_rate:.1%}")
     print(
-        f"Target price: {view.target:+.0%} against the usual premium "
+        f"Target price: {view.target:+.0%} against competitors "
         f"({view.target_low:+.0%} to {view.target_high:+.0%}), "
         f"at least {view.share_of_best:.0%} of the best profit. "
         f"No change needed from {view.range_low:+.0%} to {view.range_high:+.0%} "
@@ -246,6 +250,11 @@ def run_pricing(settings: Settings) -> None:
             f"range {fold.range_low:+.0%} to {fold.range_high:+.0%}, "
             f"{fold.share_of_best:.1%} of the best profit for the clients left out"
         )
+    for country in view.countries:
+        print(
+            f"  {country.name} alone: target {country.target:+.0%}. The target for all gives "
+            f"{country.share_of_best:.1%} of the best profit there"
+        )
     for cut in view.cuts:
         print(
             f"  {cut.label:<24} cut {cut.suggested:.1%} ({cut.least:.1%} to {cut.most:.1%}), "
@@ -256,6 +265,7 @@ def run_pricing(settings: Settings) -> None:
         print(f"  {pair.name}: the cheaper one was accepted {pair.share:.1%} of the time")
     print(
         f"{view.advice_lines} valid open lines with a suggested premium, "
+        f"{view.advice_above_usual} of them also above our own usual premium, "
         f"{view.claims_first} need a look at past claims first, "
         f"{view.close_calls} are close to the range"
     )
