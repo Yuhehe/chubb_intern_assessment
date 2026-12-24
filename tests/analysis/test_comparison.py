@@ -2,9 +2,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from competesignal.comparison import band_labels, compare
+from competesignal.analysis.comparison import band_labels, compare
 from competesignal.config import ComparisonSettings
-from competesignal.insights import Finding, Insights, check_figures, fill_figures
+from competesignal.reporting.insights import Finding, Insights, check_figures, fill_figures
 
 SETTINGS = ComparisonSettings(
     min_competitor_lines=2,
@@ -216,3 +216,28 @@ def test_benchmark_is_tested_on_documents_it_has_not_seen():
     assert test.unseen < 0.05
     assert test.unseen_without_industry > 0.1
     assert test.unseen_shuffled_industries > 0.1
+    assert test.shuffles_as_good == 0
+    assert "makes the benchmark better, and not by chance" in test.verdict
+
+
+def test_verdict_on_the_industry_factor_follows_the_data():
+    """Here the industry makes no difference to the premium, so the page must not claim it does."""
+    competitors = competitor_sample({"AU": [15] * 6, "HK": [15] * 6})
+    competitors["premium_net"] /= competitors["industry_label"].map(FACTOR)
+    test = compare(data()[0], competitors, SETTINGS)[0].benchmark
+    assert test.shuffles_as_good > 2
+    assert "no clear sign" in test.verdict
+
+
+def test_tax_and_open_lines_are_reported_as_facts():
+    ours, competitors = data()
+    ours["tax_amount"] = ours["net_premium"] / 10
+    ours["quote_id"] = list("AAABCDE")
+    competitors["tax_basis"] = ["exclusive", "not_stated", "exclusive", "exclusive"]
+    comparison, _ = compare(ours, competitors, SETTINGS)
+    (au,) = comparison.countries
+    assert au.our_tax == pytest.approx(0.1)
+    assert au.with_our_tax == pytest.approx(1.1 * (1 + au.before_tax) - 1)
+    assert au.competitor_tax == {"exclusive": 1, "not_stated": 1}  # Without the unsafe price
+    assert comparison.lines_per_quote == (1, 3)
+    assert comparison.open_share == pytest.approx(1 / 7)

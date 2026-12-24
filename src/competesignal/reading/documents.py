@@ -12,7 +12,7 @@ import openpyxl
 import pypdfium2 as pdfium
 from docx.table import Table
 
-from competesignal.schema import ExtractionMethod
+from competesignal.definitions.schema import ExtractionMethod
 
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
 # Fewer characters than this on a page that holds a picture means the page is a scan.

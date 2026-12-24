@@ -8,10 +8,12 @@ import pandas as pd
 from jinja2 import Environment, PackageLoader, StrictUndefined
 from pydantic import BaseModel
 
-from competesignal.clients import ClientView
-from competesignal.comparison import Comparison
-from competesignal.insights import Insights
-from competesignal.product_lines import OUR_PRODUCT_LINES
+from competesignal.analysis.clients import ClientView
+from competesignal.analysis.comparison import Comparison
+from competesignal.analysis.factors import Factors
+from competesignal.analysis.pricing import Pricing, signed
+from competesignal.definitions.product_lines import OUR_PRODUCT_LINES
+from competesignal.reporting.insights import Conclusions
 
 REVIEW_COLUMNS = {
     "quote_id": "Quote",
@@ -27,6 +29,26 @@ REVIEW_COLUMNS = {
     "currency": "Currency",
     "net_premium": "Our premium",
     "competitor_benchmark": "Competitor benchmark",
+}
+ADVICE_COLUMNS = {
+    "quote_id": "Quote",
+    "insured_name": "Client",
+    "country": "Country",
+    "product_line": "Product",
+    "quote_valid_until": "Valid until",
+    "assigned_sales_rep": "Sales rep",
+    "currency": "Currency",
+    "net_premium": "Our premium",
+    "usual_premium": "Usual premium",
+    "above": "Above usual",
+    "least_cut": "Smallest cut",
+    "suggested_cut": "Suggested cut",
+    "suggested_premium": "Suggested premium",
+    "coverage_limit": "Limit",
+    "deductible": "Deductible",
+    "claims_count_prior_3yrs": "Claims, 3 years",
+    "check_claims_first": "Check claims first",
+    "close_call": "Close to range",
 }
 COMPETITOR_COLUMNS = {
     "insurer": "Insurer",
@@ -49,6 +71,9 @@ COMPETITOR_COLUMNS = {
     "check_status": "Check",
     "check_notes": "To review",
 }
+
+
+_YES_NO = {True: "Yes", False: "No"}
 
 
 class StepCost(BaseModel):
@@ -78,9 +103,12 @@ class ReadingSummary(BaseModel):
 def write_report(
     path: Path,
     *,
-    insights: Insights,
+    insights: Conclusions,
     comparison: Comparison,
     clients: ClientView,
+    pricing: Pricing,
+    factors: Factors,
+    advice: pd.DataFrame,
     review: pd.DataFrame,
     competitors: pd.DataFrame,
     reading: ReadingSummary,
@@ -88,15 +116,25 @@ def write_report(
     review_above: float,
 ) -> None:
     environment = Environment(
-        loader=PackageLoader("competesignal"), autoescape=True, undefined=StrictUndefined
+        loader=PackageLoader("competesignal.reporting"), autoescape=True, undefined=StrictUndefined
     )
     environment.filters["percent"] = lambda value: f"{value:.1%}"
     environment.filters["signed_percent"] = lambda value: f"{value:+.1%}"
+    environment.filters["against_usual"] = signed
     page = environment.get_template("report.html.j2").render(
         created=datetime.now().strftime("%d %B %Y, %H:%M"),
         insights=insights,
         comparison=comparison,
         clients=clients,
+        pricing=pricing,
+        factors=factors,
+        advice=_table(
+            advice.assign(
+                check_claims_first=advice["check_claims_first"].map(_YES_NO),
+                close_call=advice["close_call"].map(_YES_NO),
+            ),
+            ADVICE_COLUMNS,
+        ),
         reading=reading,
         costs=costs,
         review_above=review_above,
@@ -108,7 +146,7 @@ def write_report(
         products=[line.value for line in OUR_PRODUCT_LINES],
         still_valid=int(review["still_valid"].sum()),
         review=_table(
-            review.assign(still_valid=review["still_valid"].map({True: "Yes", False: "No"})),
+            review.assign(still_valid=review["still_valid"].map(_YES_NO)),
             REVIEW_COLUMNS,
         ),
         competitors=_table(competitors, COMPETITOR_COLUMNS),

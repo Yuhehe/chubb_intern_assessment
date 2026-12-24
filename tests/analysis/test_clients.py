@@ -3,9 +3,9 @@ import pandas as pd
 import pytest
 from conftest import ROOT
 
-from competesignal.clients import client_key, study_clients
+from competesignal.analysis.clients import client_key, study_clients
 from competesignal.config import ComparisonSettings
-from competesignal.master import load_master
+from competesignal.tables.master import load_master
 
 SETTINGS = ComparisonSettings(
     min_competitor_lines=1,

@@ -1,6 +1,6 @@
 """The bind rate, counted in every reasonable way.
 
-One quote holds one to five coverage lines, each with its own status, and many are still open.
+One quote can hold several coverage lines, each with its own status, and some are still open.
 So "how many quotes do we win" has several answers.
 """
 

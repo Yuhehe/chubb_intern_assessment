@@ -73,7 +73,7 @@
 
 **算一遍：** 保额 100 万，费率 1.5%，保费就是 1.5 万。如果免赔额 5,000、实际损失 3 万，保险公司赔 2.5 万。
 
-**常见规律：** 其他条件相同时，保额越高，保费越高；免赔额越高，保费越低。但在这份数据里，保额和免赔额几乎不影响绑定率。
+**常见规律：** 其他条件相同时，保额越高，保费越高；免赔额越高，保费越低。但在这份数据里，保额和免赔额既不影响保费，也不影响绑定率。
 
 > 注意：竞品文档里的“费率 × 保额”不一定等于文档写明的保费。例如 `anchor_agro_company_limited_renewal_notice.pdf` 的盗窃险，5,000,000 × 0.333% = 16,650，但写明的保费是 7,800。所以以写明的保费为准，不要用费率反推或校验。
 
@@ -82,7 +82,13 @@
 | 术语 | 中文解释 | English |
 |---|---|---|
 | Price gap 价差 ★ | 我方保费 ÷ 竞品保费 − 1。我方 12,000、竞品 10,000，就是贵 20% | How far our premium is above or below a competitor's |
+| Usual premium 常见保费 ★ | 我方对同国家、同险种、同行业报价的保费中位数，用来判断一份报价贵不贵、该降多少 | The median of our own premiums for the same country, product and industry |
 | Like-for-like 同等条件比较 ★ | 保额、免赔额相近时，比保费才公平 | Comparing prices only when the cover is similar |
+| Close-to-best range 不用改价的范围 | 利润不低于最优 95% 的价格区间。报价落在里面就不用动 | The prices that give at least 95% of the best profit |
+| Logistic regression 逻辑回归 | 一种机器学习模型：根据价格、渠道等信息，估计一条报价被接受的可能性。用来检验“价格相同时，某个字段还有没有影响” | A model that estimates the chance that a quote is accepted |
+| Boosted trees 提升树 | 更灵活的机器学习模型，能看到所有字段。只用来对照：如果它预测得也不更准，说明没有漏掉重要字段 | A more flexible model, used here only as a control |
+| Overfitting 过拟合 | 模型把见过的数据“背”了下来，换一批客户就不准。表现为：在见过的客户上分数高，在没见过的客户上低很多 | Learning the known data by heart, so that new data is predicted badly |
+| Cross-validation 多折检验 ★ | 把客户分成 5 组，轮流留出一组不看，用其余 4 组得出结论，再到留出的那组上验证。同一客户的报价必须在同一组 | Leaving out one group of clients at a time and trying the result on it |
 | Effective date 生效日 | 保障开始的日期，用来判断两份报价是否属于同一次询价；我方对应 `period_of_insurance_from` | The date cover begins |
 
 例如竞品便宜 20%，但保额只有我们的一半，就不能说它“更便宜”。这就是**保障不对等**。

@@ -98,6 +98,7 @@ def test_full_run_writes_a_page_with_filled_in_figures(project, fake_claude):
     fake_claude.answer(json.dumps({**json.loads(EMPTY_ANSWER), "lines": [line]}))
     fake_claude.answer(json.dumps({"headline": "H 42", "findings": [finding]}))  # Typed a figure
     fake_claude.answer(json.dumps({"headline": "H", "findings": [finding]}))
+    fake_claude.answer(json.dumps({"problems": []}))
 
     (project / "competitor_docs" / "hk" / "someone_new" / "quote.png").unlink()
     (project / "competitor_docs" / "hk" / "someone_new" / "quote.txt").write_text(
@@ -110,9 +111,10 @@ def test_full_run_writes_a_page_with_filled_in_figures(project, fake_claude):
     config.write_text(text)
 
     assert main(["--config", str(config), "run"]) == 0
-    assert "An earlier answer was rejected" in json.dumps(fake_claude.requests[-1])
+    assert "An earlier answer was rejected" in json.dumps(fake_claude.requests[-2])
     page = (project / "output" / "report.html").read_text(encoding="utf-8")
-    assert "34,010 lines" in page
+    assert "34,010 lines" in page and "For a person to check" not in page
+    assert "holds 1 to 5 coverage lines, and 38.1% of the lines are still open" in page
     assert "Someone New" in page and "<b>Jade" not in page
 
 

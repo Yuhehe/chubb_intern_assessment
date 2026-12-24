@@ -48,10 +48,16 @@ class ComparisonSettings(_Section):
         return edges
 
 
+class PricingSettings(_Section):
+    near_best: float = Field(gt=0, le=1)
+    other_costs: list[float] = Field(min_length=1)
+
+
 class Settings(_Section):
     paths: Paths
     llm: LLMSettings
     comparison: ComparisonSettings
+    pricing: PricingSettings
 
 
 def load_settings(config_path: Path) -> Settings:

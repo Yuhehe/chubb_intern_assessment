@@ -1,9 +1,9 @@
 import pytest
 
-from competesignal.evidence import OcrEvidence, TextEvidence
-from competesignal.extraction import ExtractedDocument
-from competesignal.extraction import find_problems as find_problems_with
-from competesignal.regex_check import compare, read_with_patterns
+from competesignal.reading.evidence import OcrEvidence, TextEvidence
+from competesignal.reading.extraction import ExtractedDocument
+from competesignal.reading.extraction import find_problems as find_problems_with
+from competesignal.reading.regex_check import compare, read_with_patterns
 
 TEXT = """Egg Tart Insurance Group
 RENEWAL NOTICE

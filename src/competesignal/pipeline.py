@@ -1,16 +1,19 @@
 """The steps of the pipeline. Each one reads files and writes files, so it can run on its own."""
 
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
 
-from competesignal.clients import ClientView, study_clients
-from competesignal.comparison import Comparison, compare
-from competesignal.competitor_lines import build_lines, to_table
+from competesignal.analysis.clients import ClientView, study_clients
+from competesignal.analysis.comparison import Comparison, compare
+from competesignal.analysis.factors import Factors, study_factors
+from competesignal.analysis.pricing import Pricing, study_prices
 from competesignal.config import Settings
-from competesignal.documents import Document, find_files, pick_sample, read_document
-from competesignal.extraction import (
+from competesignal.llm import LLMClient, LLMError, LLMResult
+from competesignal.reading.documents import Document, find_files, pick_sample, read_document
+from competesignal.reading.extraction import (
     Extraction,
     evidence_for,
     extract_document,
@@ -18,12 +21,18 @@ from competesignal.extraction import (
     load_extractions,
     save_extractions,
 )
-from competesignal.insights import Insights, fill_figures, write_insights
-from competesignal.llm import LLMClient, LLMError, LLMResult
-from competesignal.master import baseline, definition_mismatches, load_master, unknown_industries
-from competesignal.regex_check import compare as compare_with_patterns
-from competesignal.regex_check import read_with_patterns
-from competesignal.report import ReadingSummary, StepCost, write_report
+from competesignal.reading.regex_check import compare as compare_with_patterns
+from competesignal.reading.regex_check import read_with_patterns
+from competesignal.reporting.insights import Conclusions, write_insights
+from competesignal.reporting.report import ReadingSummary, StepCost, write_report
+from competesignal.tables.competitor_lines import build_lines, to_table
+from competesignal.tables.master import (
+    baseline,
+    definition_mismatches,
+    load_fields,
+    load_master,
+    unknown_industries,
+)
 
 EXTRACTIONS = "extractions.jsonl"
 READING = "reading.json"
@@ -32,6 +41,9 @@ COMPARISON = "comparison.json"
 REVIEW_LIST = "review_list.csv"
 CLIENTS = "clients.json"
 CLIENT_MATCHES = "client_matches.csv"
+PRICING = "pricing.json"
+PRICE_ADVICE = "price_advice.csv"
+FACTORS = "factors.json"
 INSIGHTS = "insights.json"
 INSIGHTS_COST = "insights_cost.json"
 REPORT = "report.html"
@@ -210,32 +222,105 @@ def run_clients(settings: Settings) -> None:
     )
 
 
+def run_pricing(settings: Settings) -> None:
+    """Find the price range with close to the best profit, and the open quotes above it."""
+    ours = load_master(settings.paths.master_data)
+    view, advice = study_prices(ours, settings.comparison, settings.pricing)
+    if view is None:
+        raise ValueError("too few bound and lapsed lines to see how price and bind rate relate")
+    _output(settings, PRICING).write_text(view.model_dump_json(indent=1), encoding="utf-8")
+    advice.to_csv(_output(settings, PRICE_ADVICE), index=False)
+    print("Bind rate by price against our usual premium, bound and lapsed lines")
+    for step in view.steps:
+        print(f"  {step.label:<24} {step.lines:>6,} lines, bind rate {step.bind_rate:.1%}")
+    print(
+        f"Target price: {view.target:+.0%} against the usual premium "
+        f"({view.target_low:+.0%} to {view.target_high:+.0%}), "
+        f"at least {view.share_of_best:.0%} of the best profit. "
+        f"No change needed from {view.range_low:+.0%} to {view.range_high:+.0%} "
+        f"(top end between {view.range_high_between[0]:+.0%} and {view.range_high_between[1]:+.0%})"
+    )
+    for fold in view.folds:
+        print(
+            f"  Without a fifth of the clients: target {fold.target:+.0%}, "
+            f"range {fold.range_low:+.0%} to {fold.range_high:+.0%}, "
+            f"{fold.share_of_best:.1%} of the best profit for the clients left out"
+        )
+    for cut in view.cuts:
+        print(
+            f"  {cut.label:<24} cut {cut.suggested:.1%} ({cut.least:.1%} to {cut.most:.1%}), "
+            f"bind rate {cut.bind_now:.0%} to {cut.bind_after:.0%}, "
+            f"{cut.open_lines} valid open lines"
+        )
+    for pair in view.pairs:
+        print(f"  {pair.name}: the cheaper one was accepted {pair.share:.1%} of the time")
+    print(
+        f"{view.advice_lines} valid open lines with a suggested premium, "
+        f"{view.claims_first} need a look at past claims first, "
+        f"{view.close_calls} are close to the range"
+    )
+
+
+def run_factors(settings: Settings) -> None:
+    """Test every field of the workbook for a link with acceptance and with our premium."""
+    view = study_factors(load_fields(settings.paths.master_data), settings.comparison)
+    _output(settings, FACTORS).write_text(view.model_dump_json(indent=1), encoding="utf-8")
+    print(f"{len(view.tested)} fields tested on {view.lines:,} bound and lapsed lines")
+    for title, links in (("acceptance", view.acceptance), ("our premium", view.premium)):
+        print(f"Linked with {title}, all else equal: {'' if links else 'none'}")
+        for link in links:
+            print(f"  {link.field}: {link.highest} {link.high:.1%}, {link.lowest} {link.low:.1%}")
+    print(
+        "Accepted line ranked above a lapsed one, for new clients: "
+        f"price only {view.ranking_price.new:.1%}, "
+        f"with the linked fields {view.ranking_found.new:.1%}, "
+        f"boosted trees with every field {view.ranking_all.new:.1%}"
+    )
+    print(
+        f"{view.folds_with_same_fields} of {len(view.fold_fields)} searches without a fifth of the "
+        f"clients found the same fields. False alarms: {view.false_alarms:.1%} of made-up outcomes"
+    )
+
+
 def run_insights(settings: Settings) -> None:
-    """Let the LLM write conclusions from the figures."""
+    """Let the LLM write conclusions from the figures, and check them."""
     comparison = _load(settings, COMPARISON, Comparison)
     clients = _load(settings, CLIENTS, ClientView)
+    pricing = _load(settings, PRICING, Pricing)
+    factors = _load(settings, FACTORS, Factors)
     client = make_client(settings, settings.llm.write_model)
-    result = write_insights(client, comparison, clients)
-    insights = fill_figures(result.value, [*comparison.metrics, *clients.metrics])
-    _output(settings, INSIGHTS).write_text(insights.model_dump_json(indent=2), encoding="utf-8")
-    cost = _step_cost("Write conclusions", [result])
-    _output(settings, INSIGHTS_COST).write_text(cost.model_dump_json(indent=2), encoding="utf-8")
-    print(f"{insights.headline}\n{len(insights.findings)} findings, {_price(cost)}")
+    conclusions, drafts, reviews = write_insights(client, comparison, clients, pricing, factors)
+    _output(settings, INSIGHTS).write_text(conclusions.model_dump_json(indent=2), encoding="utf-8")
+    costs = [_step_cost("Write conclusions", drafts), _step_cost("Check conclusions", reviews)]
+    _output(settings, INSIGHTS_COST).write_text(
+        json.dumps([cost.model_dump() for cost in costs], indent=2), encoding="utf-8"
+    )
+    print(f"{conclusions.headline}\n{len(conclusions.findings)} findings, {len(drafts)} drafts")
+    for cost in costs:
+        print(f"{cost.step}: {_price(cost)}")
+    for problem in conclusions.rejected:
+        print(f"  Corrected: {problem.statement} ({problem.reason})")
+    for problem in conclusions.open_problems:
+        print(f"  For a person to check: {problem.statement} ({problem.reason})")
 
 
 def run_report(settings: Settings) -> None:
     """Write the web page with conclusions, charts and tables."""
     reading = _load(settings, READING, ReadingSummary)
+    costs = json.loads(_input(settings, INSIGHTS_COST).read_text(encoding="utf-8"))
     path = _output(settings, REPORT)
     write_report(
         path,
-        insights=_load(settings, INSIGHTS, Insights),
+        insights=_load(settings, INSIGHTS, Conclusions),
         comparison=_load(settings, COMPARISON, Comparison),
         clients=_load(settings, CLIENTS, ClientView),
+        pricing=_load(settings, PRICING, Pricing),
+        factors=_load(settings, FACTORS, Factors),
+        advice=pd.read_csv(_input(settings, PRICE_ADVICE)),
         review=pd.read_csv(_input(settings, REVIEW_LIST)),
         competitors=pd.read_csv(_input(settings, COMPETITOR_LINES)),
         reading=reading,
-        costs=[*reading.costs, _load(settings, INSIGHTS_COST, StepCost)],
+        costs=[*reading.costs, *(StepCost(**cost) for cost in costs)],
         review_above=settings.comparison.review_above,
     )
     print(f"Open {path}")
@@ -266,6 +351,8 @@ STEPS = {
     "normalize": run_normalize,
     "compare": run_compare,
     "clients": run_clients,
+    "pricing": run_pricing,
+    "factors": run_factors,
     "insights": run_insights,
     "report": run_report,
 }

@@ -5,10 +5,10 @@ from collections import Counter, defaultdict
 
 import pandas as pd
 
-from competesignal.extraction import ExtractedLine, Extraction, Problem
-from competesignal.normalize import parse_amount, parse_date, parse_percent
-from competesignal.product_lines import ProductLine
-from competesignal.schema import CheckStatus, CompetitorLine, TaxBasis
+from competesignal.definitions.product_lines import ProductLine
+from competesignal.definitions.schema import CheckStatus, CompetitorLine, TaxBasis
+from competesignal.reading.extraction import ExtractedLine, Extraction, Problem
+from competesignal.tables.normalize import parse_amount, parse_date, parse_percent
 
 CURRENCY_OF = {"HK": "HKD", "MY": "MYR", "AU": "AUD"}
 # A problem with any of these makes the price unsafe to compare.

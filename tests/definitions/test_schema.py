@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from competesignal.schema import CheckStatus, CompetitorLine, TaxBasis
+from competesignal.definitions.schema import CheckStatus, CompetitorLine, TaxBasis
 
 BASE = {
     "source_file": "hk/a.txt",

@@ -17,13 +17,13 @@ from collections import Counter
 from pathlib import Path
 
 from competesignal.config import load_settings
-from competesignal.documents import Document, find_files, read_document
-from competesignal.extraction import SYSTEM_PROMPT, ExtractedDocument, extract_document
+from competesignal.definitions.schema import ExtractionMethod
 from competesignal.llm import LLMClient
-from competesignal.normalize import parse_amount, parse_date
-from competesignal.regex_check import compare, read_with_patterns
-from competesignal.scans import ocr_pieces
-from competesignal.schema import ExtractionMethod
+from competesignal.reading.documents import Document, find_files, read_document
+from competesignal.reading.extraction import SYSTEM_PROMPT, ExtractedDocument, extract_document
+from competesignal.reading.regex_check import compare, read_with_patterns
+from competesignal.reading.scans import ocr_pieces
+from competesignal.tables.normalize import parse_amount, parse_date
 
 HERE = Path(__file__).parent
 SETTINGS = load_settings(HERE.parent / "config.toml")

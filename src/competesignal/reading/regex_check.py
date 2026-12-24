@@ -6,8 +6,8 @@ which has to work on layouts nobody has seen yet.
 
 import re
 
-from competesignal.extraction import ExtractedDocument
-from competesignal.product_lines import OUR_PRODUCT_LINES
+from competesignal.definitions.product_lines import OUR_PRODUCT_LINES
+from competesignal.reading.extraction import ExtractedDocument
 
 _SECTION = re.compile(r"^SECTION \d+ - (.+)$", re.MULTILINE)
 

@@ -26,12 +26,13 @@ h3 { font-size: 16px; margin: 0 0 6px; }
 p { margin: 0 0 8px; }
 .muted { color: var(--muted); }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px; margin-top: 12px; }
+.panel + p { margin-top: 12px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 20px; }
 .tiles .panel { margin: 0; }
 .tiles strong { display: block; font-size: 26px; line-height: 1.3; }
 dl { display: grid; grid-template-columns: 90px 1fr; gap: 6px 12px; margin: 8px 0 0; }
 dt { color: var(--muted); }
-dd { margin: 0; }
+dd { margin: 0; white-space: pre-line; }
 .scroll { overflow: auto; max-height: 520px; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -63,12 +64,23 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 <div class="tiles">
   <div class="panel">Competitor documents read<strong>{{ reading.read }} of {{ reading.found }}</strong><span class="muted">{{ comparison.competitor_lines }} coverage lines</span></div>
   <div class="panel">Our lines with a benchmark<strong>{{ "{:,}".format(comparison.compared_lines) }}</strong><span class="muted">of {{ "{:,}".format(comparison.our_lines) }}</span></div>
-  <div class="panel">Open lines to look at now<strong>{{ "{:,}".format(still_valid) }}</strong><span class="muted">still valid, more than {{ "%g"|format(review_above * 100) }}% dearer; {{ "{:,}".format(review.rows|length - still_valid) }} more have expired</span></div>
+  <div class="panel">Open lines to re-price<strong>{{ "{:,}".format(pricing.advice_lines) }}</strong><span class="muted">still valid, and above the price range that needs no change. Against competitors: {{ "{:,}".format(still_valid) }} more than {{ "%g"|format(review_above * 100) }}% dearer</span></div>
   <div class="panel">Competitor lines to check<strong>{{ to_review }}</strong><span class="muted">something in the document needs a person</span></div>
 </div>
 
 <h2>What to do</h2>
-<p class="muted">Written by the language model. Every figure is filled in from the calculations below.</p>
+<p class="muted">Written by the language model. Every figure is filled in from the calculations below. A second call compared every statement with the figures{% if insights.rejected %} and had {{ insights.rejected|length }} corrected{% endif %}.</p>
+{% if insights.open_problems %}
+<section class="panel">
+  <h3>For a person to check</h3>
+  <dl>
+  {% for problem in insights.open_problems %}
+    <dt>Statement</dt><dd>“{{ problem.statement }}”</dd>
+    <dt>Figures</dt><dd>{{ problem.reason }}</dd>
+  {% endfor %}
+  </dl>
+</section>
+{% endif %}
 {% for finding in insights.findings %}
 <section class="panel">
   <h3>{{ loop.index }}. {{ finding.title }}</h3>
@@ -103,6 +115,79 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </table>
 </div>
 
+<h2>What price to aim for</h2>
+<p class="muted">Here our price is compared with our own usual premium: the median for the same country, product and industry. Bound and lapsed lines only.</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Our price against our usual premium</th><th>Bind rate</th><th></th><th class="num">Lines</th></tr></thead>
+  <tbody>
+  {% for step in pricing.steps %}
+  <tr><td>{{ step.label|capitalize }}</td><td><span class="track"><i style="width: {{ (step.bind_rate / (pricing.steps|map(attribute="bind_rate")|max or 1) * 100)|round(1) }}%"></i></span></td><td class="num">{{ step.bind_rate|percent }}</td><td class="num">{{ "{:,}".format(step.lines) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p><strong>Target: {{ pricing.target|against_usual }}</strong> (95% range: {{ pricing.target_low|against_usual }} to {{ pricing.target_high|against_usual }}). <strong>No change needed</strong> from {{ pricing.range_low|against_usual }} to {{ pricing.range_high|against_usual }}: these prices give at least {{ "%g"|format(pricing.near_best * 100) }}% of the best profit. The top of that range is not exact: 95% range {{ pricing.range_high_between[0]|against_usual }} to {{ pricing.range_high_between[1]|against_usual }}.{% if pricing.close_calls %} {{ "{:,}".format(pricing.close_calls) }} of the {{ "{:,}".format(pricing.advice_lines) }} lines to re-price are below its upper end, so the case for a cut is weaker there.{% endif %}</p>
+<p>Profit per quote is the chance that the client accepts, times what is left of the premium after claims ({{ pricing.claims_share|percent }}), commission ({{ pricing.commission_share|percent }}) and other costs. Other costs are not in the data, so a price has to be good enough for every assumption from {{ pricing.other_costs|min|percent }} to {{ pricing.other_costs|max|percent }}.</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Our price now</th><th class="num">Smallest change</th><th class="num">To the target</th><th class="num">Largest change</th><th class="num">Bind rate now</th><th class="num">At the target</th><th class="num">Profit per quote</th><th class="num">Valid open lines</th></tr></thead>
+  <tbody>
+  {% for move in ([pricing.rise] if pricing.rise else []) + pricing.cuts %}
+  <tr><td>{{ move.label|capitalize }}</td><td class="num">{{ (-move.least)|signed_percent }}</td><td class="num"><strong>{{ (-move.suggested)|signed_percent }}</strong></td><td class="num">{{ (-move.most)|signed_percent }}</td><td class="num">{{ move.bind_now|percent }}</td><td class="num">{{ move.bind_after|percent }}</td><td class="num">{{ "{:+.0%}".format(move.profit_change|min) }} to {{ "{:+.0%}".format(move.profit_change|max) }}</td><td class="num">{{ "–" if loop.first and pricing.rise else "{:,}".format(move.open_lines) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="muted">These are estimates from past quotes, not a promise.{% if pricing.rise %} A higher price is for new quotes only.{% endif %}{% for pair in pricing.pairs %} {{ pair.name }}, same client and product: the cheaper one was accepted {{ pair.share|percent }} of the time ({{ "a clear difference" if pair.matters else "no clear difference" }} from 50%).{% endfor %}</p>
+
+<h2>What else makes a difference</h2>
+<p class="muted">A model tested {{ factors.tested|length }} fields of our workbook at the same price, country, product and industry. The table shows those with a link that chance would not give.</p>
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Field</th><th>Highest</th><th class="num"></th><th>Lowest</th><th class="num"></th></tr></thead>
+  <tbody>
+  {% for heading, links, shown in (("Bind rate, bound and lapsed lines", factors.acceptance, "percent"), ("Our premium against the average", factors.premium, "signed_percent")) %}
+  <tr><th colspan="5">{{ heading }}</th></tr>
+  {% for link in links %}
+  <tr><td>{{ link.field|capitalize }}</td><td>{{ link.highest }}</td><td class="num">{{ link.high|percent if shown == "percent" else link.high|signed_percent }}</td><td>{{ link.lowest }}</td><td class="num">{{ link.low|percent if shown == "percent" else link.low|signed_percent }}</td></tr>
+  {% else %}
+  <tr><td colspan="5" class="muted">No field</td></tr>
+  {% endfor %}
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% if factors.acceptance_same_as %}<p class="muted">Linked with acceptance only through the fields above: {{ factors.acceptance_same_as|join(", ") }}.</p>{% endif %}
+<details><summary class="muted">All fields tested</summary><p class="muted">{{ factors.tested|join(", ") }}</p></details>
+
+<h2>Does it hold for other clients?</h2>
+<p class="muted">The clients are split into {{ factors.fold_fields|length }} groups. Each group is left out in turn, everything is worked out again on the others, and the result is tried on the group left out. All quotes of a client are in the same group.</p>
+{% if pricing.folds %}
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Price, group left out</th><th class="num">Its closed lines</th><th class="num">Target</th><th class="num">No change needed</th><th class="num">Profit there, share of the best</th></tr></thead>
+  <tbody>
+  {% for fold in pricing.folds %}
+  <tr><td>{{ loop.index }}</td><td class="num">{{ "{:,}".format(fold.lines) }}</td><td class="num">{{ "{:+.0%}".format(fold.target) }}</td><td class="num">{{ "{:+.0%}".format(fold.range_low) }} to {{ "{:+.0%}".format(fold.range_high) }}</td><td class="num">{{ fold.share_of_best|percent }}</td></tr>
+  {% endfor %}
+  <tr><th>All clients</th><th class="num"></th><th class="num">{{ "{:+.0%}".format(pricing.target) }}</th><th class="num">{{ "{:+.0%}".format(pricing.range_low) }} to {{ "{:+.0%}".format(pricing.range_high) }}</th><th class="num"></th></tr>
+  </tbody>
+</table>
+</div>
+{% endif %}
+<div class="panel scroll">
+<table>
+  <thead><tr><th>Accepted line ranked above a lapsed one (50% is guessing)</th><th class="num">Clients it learned from</th><th class="num">Clients left out</th></tr></thead>
+  <tbody>
+  {% for name, ranking in (("Price, country, product and industry", factors.ranking_price), ("With the linked fields", factors.ranking_found), ("Boosted trees with every field", factors.ranking_all)) %}
+  <tr><td>{{ name }}</td><td class="num">{{ ranking.seen|percent }}</td><td class="num">{{ ranking.new|percent }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="muted">{{ factors.folds_with_same_fields }} of {{ factors.fold_fields|length }} searches found the same fields linked with acceptance as the search on all clients. On made-up outcomes in which only price, country, product and industry count, the search named a field in {{ factors.false_alarms|percent }} of cases. This shows whether a pattern holds for other clients. It does not show what causes it, or whether it lasts over time.</p>
+
 <h2>What the same client accepted</h2>
 <p class="muted">Two quotes to one client for one product, one accepted and one lapsed: how often the accepted one was the one named here. 50% means it made no difference. The accepted quote was on average {{ (clients.price_difference or 0)|abs|percent }} {{ "cheaper" if (clients.price_difference or 0) < 0 else "dearer" }}.</p>
 <div class="panel scroll">
@@ -120,7 +205,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </div>
 
 <h2>Our price against a competitor's price for the same client</h2>
-<p class="muted">{{ "{:,}".format(clients.matched_lines) }} of our lines, {{ clients.matched_clients }} clients. A client is matched by name, country and industry. {{ clients.policy_documents }} competitor documents carry a policy number, so the client seems to have bought that cover. This does not mean our quote was lost: for {{ clients.policy_lines_also_ours }} of their {{ clients.policy_lines }} lines, a client of that name also bound the same product with us for an overlapping period.</p>
+<p class="muted">{{ "{:,}".format(clients.matched_lines) }} of our lines, {{ clients.matched_clients }} clients. A client is matched by name, country and industry.{% if clients.policy_documents %} {{ clients.policy_documents }} competitor documents carry a policy number, which means that the cover was issued. For {{ clients.policy_lines_also_ours }} of their {{ clients.policy_lines }} lines, a client of that name also bound the same product with us for an overlapping period.{% endif %}</p>
 <div class="panel scroll">
 <table>
   <thead><tr><th>Our price</th><th class="num">Our bind rate</th><th class="num">Lines</th></tr></thead>
@@ -133,7 +218,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </div>
 
 <h2>Our median price against competitors</h2>
-<p class="muted">Median difference, allowing for industry. Left of the line: we are cheaper. Right of the line: we are dearer.</p>
+<p class="muted">Median difference, allowing for industry. Left of the line: we are cheaper. Right of the line: we are dearer.{% for country in comparison.countries %} {{ country.country }} overall: {{ country.before_tax|signed_percent }}, or {{ country.with_our_tax|signed_percent }} if our premium includes tax ({{ country.our_tax|percent }}). Competitor lines there by tax:{% for basis, count in country.competitor_tax.items() %} {{ count }} {{ {"exclusive": "before tax", "inclusive": "including tax", "not_stated": "not stated"}[basis] }}{{ "." if loop.last else "," }}{% endfor %}{% endfor %}</p>
 <div class="panel scroll">
 <table>
   <thead><tr><th>Product</th>{% for country in countries %}<th>{{ country }}</th>{% endfor %}</tr></thead>
@@ -161,7 +246,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 <h2>Does the pattern hold?</h2>
 <p class="muted">Our bind rate when we are cheaper, close or dearer (more than {{ "%g"|format(review_above * 100) }}% either way), in different views of the data.</p>
 {% if comparison.benchmark and comparison.benchmark.unseen is not none %}
-<p class="muted">How good is the benchmark? Each document is left out in turn and its premiums are predicted from the others. The typical error is {{ comparison.benchmark.unseen|percent }}, against {{ comparison.benchmark.seen|percent }} on premiums it has seen. Without the industry factor it is {{ comparison.benchmark.unseen_without_industry|percent }}. With the industries shuffled it is {{ comparison.benchmark.unseen_shuffled_industries|percent }}, so the factors are not chance.</p>
+<p class="muted">How good is the benchmark? Each document is left out in turn and its premiums are predicted from the others. The typical error is {{ comparison.benchmark.unseen|percent }}, against {{ comparison.benchmark.seen|percent }} on premiums it has seen. Without the industry factor it is {{ comparison.benchmark.unseen_without_industry|percent }}.{% if comparison.benchmark.shuffles %} With the industries shuffled among the documents it is typically {{ comparison.benchmark.unseen_shuffled_industries|percent }}, and {{ comparison.benchmark.shuffles_as_good }} of {{ comparison.benchmark.shuffles }} shuffles did as well as the real industries.{% endif %} {{ comparison.benchmark.verdict }}</p>
 {% endif %}
 <div class="panel scroll">
 <table>
@@ -178,7 +263,7 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 </div>
 
 <h2>Ways to count the bind rate</h2>
-<p class="muted">One quote holds one to five coverage lines and many are still open, so the rate depends on what is counted. This page uses the first row unless it says otherwise.</p>
+<p class="muted">One of our quotes holds {{ comparison.lines_per_quote[0] }}{% if comparison.lines_per_quote[0] != comparison.lines_per_quote[1] %} to {{ comparison.lines_per_quote[1] }}{% endif %} coverage lines, and {{ comparison.open_share|percent }} of the lines are still open. So there are several ways to count. This page uses the first row unless it says otherwise.</p>
 <div class="panel scroll">
 <table>
   <thead><tr><th>What is counted</th><th class="num">Bound</th><th class="num">Out of</th><th class="num">Bind rate</th>{% for country in countries %}<th class="num">{{ country }}</th>{% endfor %}<th class="num">Cheaper</th><th class="num">Close</th><th class="num">Dearer</th></tr></thead>
@@ -194,6 +279,10 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
   </tbody>
 </table>
 </div>
+
+<h2>Suggested premiums for open quotes</h2>
+<p class="muted">Valid open lines more than {{ pricing.range_high|against_usual }}. "Check claims first" means that the cut would not pay if the client's past claims repeat. An underwriter decides. "Close to range" means that the price may already be good enough, as the top of the range is not exact. The list is also in price_advice.csv.</p>
+<div class="panel" id="advice"></div>
 
 <h2>Open quotes to look at first</h2>
 <p class="muted">Open lines more than {{ "%g"|format(review_above * 100) }}% dearer than the competitor benchmark. Quotes that are still valid come first, then the largest difference. The full list is in review_list.csv.</p>
@@ -224,11 +313,12 @@ select, input { font: inherit; color: inherit; background: var(--surface); borde
 
 <script>
 const SHOWN = 200;
-const FILTERS = ["country", "product_line", "still_valid", "status", "insurer", "check_status"];
+const PERCENT = ["gap", "above", "least_cut", "suggested_cut"];
+const FILTERS = ["country", "product_line", "check_claims_first", "close_call", "still_valid", "status", "insurer", "check_status"];
 
 function show(value, key) {
   if (value === null) return "";
-  if (key === "gap") return (value * 100).toFixed(0) + "%";
+  if (PERCENT.includes(key)) return (value * 100).toFixed(0) + "%";
   if (key === "check_status" || key === "tax_basis") return value.replaceAll("_", " ");
   return typeof value === "number" ? value.toLocaleString("en", {maximumFractionDigits: 0}) : value;
 }
@@ -290,6 +380,7 @@ function filterableTable(id, data) {
   draw();
 }
 
+filterableTable("advice", {{ advice|tojson }});
 filterableTable("review", {{ review|tojson }});
 filterableTable("competitors", {{ competitors|tojson }});
 

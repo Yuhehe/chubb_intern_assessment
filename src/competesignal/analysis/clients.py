@@ -11,8 +11,8 @@ import numpy as np
 import pandas as pd
 from pydantic import BaseModel
 
+from competesignal.analysis.metrics import Metric, Metrics, difference, slug
 from competesignal.config import ComparisonSettings
-from competesignal.metrics import Metric, Metrics, difference, slug
 
 NEED = ["client", "product_line"]
 _SHORT_FORMS = {"company": "co", "limited": "ltd", "sendirian": "sdn", "berhad": "bhd"}
@@ -32,7 +32,11 @@ class Preference(BaseModel):
 
     @property
     def matters(self) -> bool:
-        return self.low > 0.5 or self.high < 0.5
+        """Further from 50% than three standard errors. About thirty such shares are looked at, so
+        with two standard errors one or two would look clear by chance.
+        """
+        error = (self.high - self.low) / 2 / 1.96
+        return abs(self.share - 0.5) > 3 * error
 
 
 class MatchedBand(BaseModel):
@@ -69,10 +73,10 @@ def study_clients(
     ours: pd.DataFrame, competitors: pd.DataFrame, settings: ComparisonSettings
 ) -> tuple[ClientView, pd.DataFrame]:
     """Return the figures, and our lines next to a competitor's price for the same client."""
-    ours = _with_client(ours)
+    ours = with_client(ours)
     ours["bound"] = ours["status"].eq("Bound")
     decided = _terms(ours[ours["status"].isin(["Bound", "Lapsed"])])
-    usable = _with_client(competitors[competitors["price_is_comparable"].astype(bool)])
+    usable = with_client(competitors[competitors["price_is_comparable"].astype(bool)])
     usable["policy_issued"] = usable["policy_number"].notna()
     pairs = _same_client(ours, usable)
     nearby = pairs[pairs["days_apart"].abs() <= settings.match_days]
@@ -106,7 +110,7 @@ def study_clients(
     return view, matches[_MATCH_COLUMNS].sort_values(["source_file", "line_no", "coverage_id"])
 
 
-def _with_client(lines: pd.DataFrame) -> pd.DataFrame:
+def with_client(lines: pd.DataFrame) -> pd.DataFrame:
     """Industry is part of the client: a few names are shared by firms in different industries."""
     names = lines["insured_name"].fillna("").map(client_key)
     return lines.assign(client=lines["country"] + "|" + names + "|" + lines["industry_label"])
@@ -140,8 +144,8 @@ def _terms(lines: pd.DataFrame) -> pd.DataFrame:
 
 
 def _all_terms(decided: pd.DataFrame, enough: int) -> list[Preference]:
-    found = [_preference(decided, name, column, enough) for name, column in _TERMS.items()]
-    same_limit = _preference(
+    found = [preference(decided, name, column, enough) for name, column in _TERMS.items()]
+    same_limit = preference(
         decided, "Lower price, same limit", "lower_price", enough, [*NEED, "coverage_limit"]
     )
     return [term for term in (*found[:1], same_limit, *found[1:]) if term]
@@ -149,7 +153,7 @@ def _all_terms(decided: pd.DataFrame, enough: int) -> list[Preference]:
 
 def _price_by_group(decided: pd.DataFrame, enough: int) -> list[Preference]:
     found = [
-        _preference(group, f"{title}: {name}", "lower_price", enough)
+        preference(group, f"{title}: {name}", "lower_price", enough)
         for column, title in (
             ("sme_size_band", "Client size"),
             ("channel", "Channel"),
@@ -168,7 +172,7 @@ def _accepted_and_lapsed(decided: pd.DataFrame, column: str, same=NEED) -> pd.Da
     return accepted.merge(lapsed, on=same, suffixes=("_accepted", "_lapsed"))
 
 
-def _preference(
+def preference(
     decided: pd.DataFrame, name: str, column: str, enough: int, same=NEED
 ) -> Preference | None:
     pairs = _accepted_and_lapsed(decided, column, same)
@@ -309,4 +313,16 @@ def _describe(view: ClientView, settings: ComparisonSettings) -> list[Metric]:
         where = f"our price {band.label}, compared with a competitor's for the same client"
         metrics.count(f"match.band{number}.lines", f"{where}: lines", band.lines)
         metrics.percent(f"match.band{number}.bind", f"{where}: bind rate", band.bind_rate)
+    metrics.count(
+        "match.policy_documents",
+        "competitor documents with a policy number, which means that the cover was issued",
+        view.policy_documents,
+    )
+    metrics.count("match.policy_lines", "coverage lines in those documents", view.policy_lines)
+    metrics.count(
+        "match.policy_lines_also_ours",
+        "of those lines, how many where a client of that name also bound the same product with us "
+        "for an overlapping period",
+        view.policy_lines_also_ours,
+    )
     return metrics.items

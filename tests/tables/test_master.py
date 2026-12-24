@@ -2,14 +2,14 @@ import pandas as pd
 import pytest
 from conftest import ROOT
 
-from competesignal.master import (
+from competesignal.definitions.product_lines import OUR_PRODUCT_LINES, definitions_prompt
+from competesignal.tables.master import (
     MasterDataError,
     baseline,
     definition_mismatches,
     join_and_check,
     load_master,
 )
-from competesignal.product_lines import OUR_PRODUCT_LINES, definitions_prompt
 
 
 def small_data():

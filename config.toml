@@ -28,7 +28,7 @@ min_industry_lines = 20
 # A rate based on fewer of our own lines than this is not shown.
 min_our_lines = 30
 # Our premium against the competitor benchmark, before tax: -0.1 is 10% cheaper, 0.3 is 30% dearer.
-price_bands = [-0.3, -0.1, 0.1, 0.3, 0.6]
+price_bands = [-0.3, -0.1, 0.1, 0.15, 0.2, 0.3, 0.6]
 # Open quotes dearer than this go on the review list.
 review_above = 0.1
 # Our quote and a competitor's are for the same need if the client and product are the same and
@@ -36,3 +36,11 @@ review_above = 0.1
 match_days = 30
 # An open quote is still valid on this date or has expired. Remove the line to use today's date.
 as_of = 2026-12-23
+
+[pricing]
+# A price is good enough if it gives at least this share of the best profit. The program works out
+# which prices those are. Quotes in that range need no change.
+near_best = 0.95
+# Costs besides claims and commission, as a share of premium. They are not in the data, so a price
+# has to be good enough for each of these assumptions.
+other_costs = [0.0, 0.15, 0.3]

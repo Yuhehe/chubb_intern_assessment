@@ -4,8 +4,8 @@ import pypdfium2 as pdfium
 import pytest
 from PIL import Image
 
-from competesignal.documents import find_files, pick_sample, read_document
-from competesignal.schema import ExtractionMethod
+from competesignal.definitions.schema import ExtractionMethod
+from competesignal.reading.documents import find_files, pick_sample, read_document
 
 
 def test_files_are_found_in_any_folder(tmp_path):

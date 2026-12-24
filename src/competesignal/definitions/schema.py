@@ -5,7 +5,7 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from competesignal.product_lines import ProductLine
+from competesignal.definitions.product_lines import ProductLine
 
 
 class DocType(StrEnum):

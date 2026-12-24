@@ -11,14 +11,14 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from competesignal.documents import Document
-from competesignal.evidence import OcrEvidence, TextEvidence
-from competesignal.industries import Industry
+from competesignal.definitions.industries import Industry
+from competesignal.definitions.product_lines import ProductLine, definitions_prompt
+from competesignal.definitions.schema import DocType, ExtractionMethod, TaxBasis
 from competesignal.llm import LLMClient, LLMResult
-from competesignal.normalize import parse_amount
-from competesignal.product_lines import ProductLine, definitions_prompt
-from competesignal.scans import image_content, ocr_pieces
-from competesignal.schema import DocType, ExtractionMethod, TaxBasis
+from competesignal.reading.documents import Document
+from competesignal.reading.evidence import OcrEvidence, TextEvidence
+from competesignal.reading.scans import image_content, ocr_pieces
+from competesignal.tables.normalize import parse_amount
 
 # "" means "not stated". Optional types are avoided because the API limits how many a schema has.
 NOT_STATED = ""

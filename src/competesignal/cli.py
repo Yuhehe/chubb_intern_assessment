@@ -7,12 +7,12 @@ from pathlib import Path
 from pydantic import BaseModel, ConfigDict
 
 from competesignal.config import Settings, load_settings
-from competesignal.documents import find_files, read_document
+from competesignal.definitions.product_lines import ProductLine, definitions_prompt
+from competesignal.definitions.schema import ExtractionMethod
 from competesignal.llm import LLMError
 from competesignal.pipeline import STEPS, compare_extraction, make_client
-from competesignal.product_lines import ProductLine, definitions_prompt
-from competesignal.scans import image_content
-from competesignal.schema import ExtractionMethod
+from competesignal.reading.documents import find_files, read_document
+from competesignal.reading.scans import image_content
 
 
 class _QuickLook(BaseModel):

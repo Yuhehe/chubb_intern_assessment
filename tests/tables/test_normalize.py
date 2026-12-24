@@ -2,9 +2,9 @@ from datetime import date
 
 import pytest
 
-from competesignal.competitor_lines import build_lines, to_table
-from competesignal.extraction import ExtractedDocument, Extraction, Problem
-from competesignal.normalize import parse_amount, parse_date, parse_percent
+from competesignal.reading.extraction import ExtractedDocument, Extraction, Problem
+from competesignal.tables.competitor_lines import build_lines, to_table
+from competesignal.tables.normalize import parse_amount, parse_date, parse_percent
 
 
 @pytest.mark.parametrize(

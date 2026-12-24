@@ -39,8 +39,9 @@ You need [uv](https://docs.astral.sh/uv/) and an Anthropic API key. uv installs 
 uv run competesignal run
 ```
 
-The first full run reads 200 documents. It costs about $0.40 and takes a few minutes, mostly because
-of the API's rate limit. Answers are cached, so a repeat costs nothing unless something changed.
+The first full run reads 200 documents. It costs $0.80 to $1.05, depending on how often the
+conclusions are written again, and takes several minutes, mostly because of the API's rate limit.
+Answers are cached, so a repeat costs nothing unless something changed.
 
 To try it on a few documents first, add `--sample 40`. With too few documents, most groups have no
 benchmark; the page says so.
@@ -56,7 +57,9 @@ Each step can also run alone, in this order:
 | `normalize` | Turns text into numbers and dates, and lists what needs a person | `competitor_lines.csv` |
 | `compare` | Compares prices, and counts the bind rate in seven ways | `comparison.json`, `review_list.csv` |
 | `clients` | Compares what the same client accepted and declined | `clients.json`, `client_matches.csv` |
-| `insights` | Writes the conclusions | `insights.json` |
+| `pricing` | Works out which prices give close to the best profit | `pricing.json`, `price_advice.csv` |
+| `factors` | Tests every field of our workbook for a link with acceptance | `factors.json` |
+| `insights` | Writes the conclusions and checks them against the figures | `insights.json` |
 | `report` | Builds the web page | `report.html` |
 
 `output/llm_usage.jsonl` records the tokens and cost of every call.
@@ -73,11 +76,31 @@ Each step can also run alone, in this order:
 4. **Match clients.** Names are compared without case, punctuation and forms such as "Company" and
    "Co.". Then the quotes one client accepted are compared with those it let lapse, for the same
    product.
-5. **Conclude.** Claude Opus 5.5 receives the figures and writes the conclusions. It writes the id of
-   a figure and code fills in the value. An answer with a typed number or an unknown id is rejected.
+5. **Suggest a price.** Code works out which prices give close to the best profit, and a lower premium
+   for open quotes above them. See [Which price to aim for](#which-price-to-aim-for).
+6. **Test every field.** A model looks for anything else in our workbook that goes with acceptance.
+   See [What else matters](#what-else-matters).
+7. **Conclude.** Claude Opus 5.5 gets the figures, each with an id, and writes the findings. It writes
+   the id and code fills in the number. An answer with a typed number or an unknown id is rejected.
+8. **Check the conclusions.** A second call compares every statement with the figures. If one is
+   wrong, the findings are written again, at most twice. What is still wrong then is shown on the
+   page for a person.
 
 Settings such as the models, price bands and minimum group sizes are in [config.toml](config.toml).
 Models are called through LiteLLM, so another provider needs a different model name and key.
+
+The code follows the same steps:
+
+| Folder in `src/competesignal/` | What is in it |
+|---|---|
+| `definitions/` | Product lines, industries and the fields of a competitor line |
+| `reading/` | Open a document, ask the model, check the answer |
+| `tables/` | Our workbook and the competitor lines as clean tables |
+| `analysis/` | The price benchmark, bind rates, client choices and target price |
+| `reporting/` | The conclusions and the web page |
+
+`cli.py` holds the commands, `pipeline.py` the steps, `llm.py` the model calls and `config.py` the
+settings. The tests use the same folders.
 
 ## How well it reads
 
@@ -120,7 +143,10 @@ Every run tests the benchmark on competitor premiums:
 | Documents left out in turn, so the benchmark has not seen them | 7.0% |
 | Documents it has seen. Much lower would mean that it only fits this sample | 6.4% |
 | Left out, without the industry factor | 13.8% |
-| Left out, with the industries shuffled. As bad as no factor, so the factors are not chance | 14.3% |
+| Left out, with the industries shuffled among the documents, 40 times | typically 14.2% |
+
+None of the 40 shuffles does as well as the real industries, so the factors are not chance. The page
+works this verdict out on every run, and says the opposite if the data do.
 
 The method needs a mix of industries in each group. In a simulation with 85% of one country's lines
 from low-price industries and 15% of the other's, it was about 4% off (the plain median: 26%). With a
@@ -157,6 +183,145 @@ made no difference:
 Price matters most to medium clients (67.9%) and least to micro clients (54.4%). With the outcomes
 shuffled, every row comes out near 50%, and a test checks this.
 
+## Which price to aim for
+
+Here our price is compared with our own usual premium: the median for the same country, product and
+industry. Bound and lapsed lines only:
+
+| Our price against the usual premium | Bind rate |
+|---|---|
+| Below it, however far | 69% to 71% |
+| 0% to 5% above | 64.1% |
+| 5% to 10% above | 58.9% |
+| 10% to 15% above | 51.0% |
+| 15% to 20% above | 42.6% |
+| 20% to 30% above | 33.2% |
+| More than 30% above | 13.6% |
+
+Profit per quote is the chance that the client accepts, times the premium left after costs. Past
+claims (30.2% of premium) and commission (5.1%) are in the workbook. Other costs are not, so a price
+has to be good whether they are 0%, 15% or 30%. The program finds:
+
+- **the target**, the price that stays closest to the best profit in all three cases: 4% above the
+  usual premium (95% range 1% to 7%);
+- **the range that needs no change**, where the profit is at least 95% of the best in all three cases:
+  from the usual premium to 8% above it. The top of this range is not exact: its 95% range is 5% to
+  10%. 80 of the 652 lines to re-price lie below 10%, so the case for a cut is weaker there. The list
+  marks them with `close_call`.
+
+| Our price now | Smallest change | To the target | Bind rate, now and at the target |
+|---|---|---|---|
+| Below the usual premium, new quotes only | +9.5% | +13.9% | 70% to 63% |
+| 8% to 15% above | -2.8% | -6.4% | 53% to 63% |
+| 15% to 20% above | -7.9% | -11.3% | 43% to 63% |
+| 20% to 30% above | -12.5% | -15.7% | 32% to 63% |
+| 30% to 60% above | -19.6% | -22.5% | 16% to 63% |
+
+The 95% ranges come from drawing the clients again, each with all of its quotes, 1,000 times.
+
+## What else matters
+
+Nobody picks the fields. The program takes every column of the three sheets that is known before the
+client decides, 70 in all, including limit, deductible, type of excess, past claims and everything on
+buildings and natural hazards. A logistic regression starts with price, country, product and
+industry. The field that adds most is taken in and the rest are tested again, until none adds more
+than chance would.
+
+| Linked with | Field | Highest | Lowest |
+|---|---|---|---|
+| Acceptance, at the same price | Channel | Broker 69.2% | Mobile app 54.8% |
+| Our premium | Client size | Medium, 7.0% above average | Micro, 5.6% below |
+| Our premium | Channel | Broker, 5.0% above average | Website, 3.0% below |
+
+Limit and deductible go with neither. In real insurance they should, so this says something about the
+data, not about insurance.
+
+The limit, the deductible and past claims still serve as a check on who gets a cut: the list of open
+quotes shows them, and marks lines where the cut would not pay if the client's past claims repeat.
+
+## Does it hold for other clients?
+
+A result that only fits the clients it was worked out on is of no use. So every run splits the clients
+into five groups, leaves out one at a time, works everything out again on the other four, and tries the
+result on the group left out. All quotes of a client stay in the same group. Otherwise the same client
+would be on both sides, and the result would look better than it is.
+
+| Group left out | Target | No change needed | Profit for that group, share of its best |
+|---|---|---|---|
+| 1 | +5% | +1% to +9% | 97.9% |
+| 2 | +4% | 0% to +8% | 90.7% |
+| 3 | +3% | -1% to +6% | 96.3% |
+| 4 | +5% | +1% to +8% | 97.7% |
+| 5 | +7% | +3% to +9% | 94.3% |
+
+The best price of a group is itself picked on a fifth of the clients, so part of the gap is chance.
+
+The field search runs in the same way. All five runs find the channel and nothing else. The models are
+scored by how often they rank an accepted line above a lapsed one (50% is guessing):
+
+| Model | Clients it learned from | Clients left out |
+|---|---|---|
+| Price, country, product and industry | 63.8% | 63.5% |
+| With the channel | 66.0% | 65.7% |
+| Boosted trees with every field | 68.8% | 65.3% |
+
+The regression does as well on new clients as on old ones, so it is not overfitted. The trees are, a
+little, and still find nothing that the short list misses. On 500 made-up outcomes in which only price,
+country, product and industry count, the search named a field in 0.6% of cases.
+
+This does not show what causes a client to accept, or whether the pattern lasts: the split is by
+client, not by date. With 66%, the model is of use for patterns, not for a single quote.
+
+## Do the conclusions follow the data?
+
+The brief asks for a solution powered by a model, not for the output of a coding assistant. So the
+prompts explain the terms and how to word things honestly, but not what the figures show, and the
+text on the page is filled in from the results. To test this, the clients' decisions are replaced
+with made-up ones, so that the right answer is known and differs from the real one:
+
+```bash
+uv run python evaluation/check_conclusions.py
+```
+
+| Made-up pattern | What the system must say | Result |
+|---|---|---|
+| Every step down in price wins clients. A low deductible and one type of excess matter too | Below the usual premium a lower price still wins; low deductible wins; "Annual Aggregate" wins | All three said |
+| Price makes no difference, only client size does | No clear link with price; no reason to cut; medium clients accept most | All three said |
+
+A run costs $1.10 to $1.70. The first version of the prompt failed this test: a finding had been written
+into it, and the system repeated it although the made-up data showed the opposite. With the finding
+taken out, the system reaches it by itself on the real data and drops it on the made-up data.
+
+The next run got five of the six facts. In the second pattern, one chance result (47.2% against 50%)
+was read as a clear difference. About thirty such shares are looked at, so a few pass a 95% test by
+chance. A share now counts as clear only when it is more than three standard errors from 50%, and the
+model no longer gets the figures of the small groups, which halved the list. Then all six were said,
+and again in two later runs. The change was made after seeing the miss, so this shows that the system
+follows the data, not how often it errs.
+
+In the last real run, the check found six mistakes in the first draft. For example, it advised to
+re-price all 652 lines and also to leave 80 of them alone. The second draft had none.
+
+## What comes from the data, and what does not
+
+- **Worked out from the data on every run:** every figure, table and list on the page.
+- **Written by the model on every run:** the headline, findings, actions and limits.
+- **Fixed text:** headings and explanations of terms. They hold no findings. The prompts hold no
+  figures, and a test checks this.
+- **Set by a person,** in `config.toml` or in the code: which comparisons to make, the questions that
+  the findings should answer, the price bands, the 10% threshold of the review list, what counts as
+  close to the best profit (95%), the assumptions on other costs, and the date on which a quote counts
+  as expired (23 December 2026).
+- **Written by hand from the results:** this README and the slides. They do not change by themselves.
+
+Does another run give the same? We copied the code and the data to an empty folder, without the saved
+answers, and ran everything again. All 395 figures and both lists of quotes came out the same. About
+1.4% of the values read from the documents were copied in another form, such as `AUD 21,900` for
+`21,900`, with no effect on any figure. The findings had other words and the same message. With the
+`.cache` folder copied as well, the words are the same too.
+
+New quotes and documents in the same form need no change. Another country, product or column name does.
+
 ## Ways to count the bind rate
 
 One quote holds one to five coverage lines, each with its own status, and 38% of the lines are still
@@ -183,7 +348,14 @@ The level changes, the conclusion does not: in every row, dearer quotes bind les
   names, but the registration number differs on almost every quote and the city often does. So one
   name may cover several companies, and a competitor document cannot be tied to one of our quotes.
   The results describe clients as a group.
-- There is no claims or cost data, so the system cannot say whether a lower price is profitable.
+- A second model call checks the conclusions. It finds many mistakes but not surely all, so a person
+  should read them before they are used.
+- Profit figures are estimates. They use past claims and commission from the workbook, and assumptions
+  for other costs. Past claims may not repeat.
+- Before tax we look 8.5% cheaper than competitors in Australia and 4.4% cheaper in Malaysia. These
+  gaps are close to the sales tax there (10% and 6%). With our tax included, all three countries are
+  about 1% dearer. One of the sources may record tax in another way than it says. This needs an
+  answer from the owner of the data.
 - Competitor documents do not state the client's size. Larger clients pay us more, so some of their
   quotes may look dear for a good reason.
 - 60 competitor premiums do not say whether tax is included. They are taken as before tax. Leaving
@@ -197,6 +369,7 @@ The level changes, the conclusion does not: in every row, dearer quotes bind les
 
 - Have a person check the scan answers and a sample of the review list.
 - Flag dear prices on a random half of new quotes and compare their bind rate with the other half.
+- Ask the owner of the data how tax is recorded, then choose one yardstick for both lists.
 - Use separate steps to locate and classify products if new layouts cause errors.
 
 ## Development
